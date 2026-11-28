@@ -10,8 +10,8 @@ const TEAM = [
     name: "Olga Veguilla",
     role: "Diseño digital y dirección visual",
     text: "Da forma visual a las ideas: identidad, dirección de arte y webs que se reconocen de un vistazo.",
-    image: "/brand/umbral.webp",
-    alt: "Arquitectura de tonos cálidos; imagen conceptual del universo visual del estudio",
+    image: "/brand/olga-veguilla.jpg",
+    alt: "Olga Veguilla, diseño digital y dirección visual",
   },
   {
     name: "Saray Cruz",

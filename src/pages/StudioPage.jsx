@@ -344,8 +344,8 @@ export function JBStudioPage() {
       number: "01",
       intro: "Ideas que se construyen desde lo visual, con atención al concepto y al detalle.",
       specialties: ["Diseño digital", "Identidad visual", "Dirección de arte", "Experiencia de marca"],
-      image: "/brand/umbral.webp",
-      imageAlt: "Arquitectura de tonos cálidos; imagen conceptual del universo visual del estudio",
+      image: "/brand/olga-veguilla.jpg",
+      imageAlt: "Olga Veguilla, diseño digital y dirección visual",
     },
     {
       name: "Saray Cruz",
