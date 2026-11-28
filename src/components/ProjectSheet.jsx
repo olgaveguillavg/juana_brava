@@ -95,8 +95,8 @@ export function ProjectSheet() {
   function openCase(event) {
     event.preventDefault();
     // La entrada de la ficha pasa a apuntar a la ruleta: al volver del caso se aterriza ahí.
-    history.replaceState(null, "", "#!/?section=trabajo");
-    window.location.hash = "#!/proyectos/" + project.slug;
+    history.replaceState(null, "", "/#trabajo");
+    go("/proyectos/" + project.slug);
   }
 
   if (!project) return null;
@@ -134,7 +134,7 @@ export function ProjectSheet() {
               <p>{project.idea}</p>
             </div>
           </div>
-          <a className="project-sheet__more" href={"#!/proyectos/" + project.slug} onClick={openCase}>
+          <a className="project-sheet__more" href={"/proyectos/" + project.slug} onClick={openCase}>
             Saber más <Arrow />
           </a>
         </div>

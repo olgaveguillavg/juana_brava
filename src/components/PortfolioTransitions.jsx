@@ -77,10 +77,7 @@ export function PortfolioTransitions() {
         },
         m = () => a?.resized(),
         S = () => {
-          (location.hash.startsWith("#!") ? location.hash.slice(2).split("?")[0] : location.pathname).replace(
-            /\/$/,
-            "",
-          ) !== "/proyectos" && (a?.cancel(), (a = null));
+          location.pathname.replace(/\/$/, "") !== "/proyectos" && (a?.cancel(), (a = null));
         },
         A = () => {
           i.matches && a?.skip();

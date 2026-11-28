@@ -11,7 +11,7 @@ import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
 import { loadCloudIdeas } from "./data/cloudIdeas.js";
 import { projects } from "./data/projects.js";
-import { parseRoute } from "./lib/router.js";
+import { onRouteChange, parseRoute } from "./lib/router.js";
 import { startSmoothScroll } from "./lib/smoothScroll.js";
 import { CasePage } from "./pages/CasePage.jsx";
 import { JBContactPage } from "./pages/ContactPage.jsx";
@@ -60,7 +60,7 @@ export function App({ initialRoute }) {
   // Scroll suave con inercia (como en basicagency.com), activo mientras la página está montada.
   useEffect(() => startSmoothScroll(), []);
 
-  const [route, setRoute] = useState(() => initialRoute ?? parseRoute(window.location.hash));
+  const [route, setRoute] = useState(() => initialRoute ?? parseRoute(window.location));
   const current = useRef(route);
   current.current = route;
   const shown = useRef(null); // ruta cuya posición de scroll ya está aplicada
@@ -72,8 +72,12 @@ export function App({ initialRoute }) {
   }, []);
 
   useEffect(() => {
+    let lastHref = location.href;
     const onHashChange = () => {
-      const next = parseRoute(window.location.hash);
+      // Un cambio de historial que no cambia la dirección (la ficha del proyecto) no mueve la página.
+      if (location.href === lastHref) return;
+      lastHref = location.href;
+      const next = parseRoute(window.location);
       const previous = current.current;
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const samePage = next.path === previous.path;
@@ -95,8 +99,7 @@ export function App({ initialRoute }) {
       scrollToRoute(next, samePage && !reduced);
       shown.current = next;
     };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
+    return onRouteChange(onHashChange);
   }, []);
 
   useEffect(() => {
@@ -108,7 +111,7 @@ export function App({ initialRoute }) {
         ? idea.title.replace(/\.$/, "") + " — Juana Brava"
         : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
 
-    // Carga inicial con #!/…?section=…: coloca la página en su sección.
+    // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {
       const frame = requestAnimationFrame(() => scrollToRoute(route, false));
       shown.current = route;

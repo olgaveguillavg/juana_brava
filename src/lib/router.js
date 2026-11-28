@@ -1,6 +1,13 @@
+/*
+ * Navegación de la web con direcciones normales (/estudio, /proyectos/mara…), sin #! en medio.
+ * Cualquier cambio de página pasa por `go`, que actualiza la dirección y avisa a la web con el evento
+ * ROUTE_EVENT (el historial del navegador, con atrás y adelante, avisa con «popstate»).
+ */
+export const ROUTE_EVENT = "jb:route";
+
 const hashRouter = {
-  push(t) {
-    window.location.hash = "!" + t;
+  push(href) {
+    go(href);
   },
   prefetch() {},
 };
@@ -21,31 +28,38 @@ const MOVED = {
   "/proyectos/fuga": "/proyectos/segundo-telon",
 };
 
-export function parseRoute(t) {
-  if (!t.startsWith("#!"))
-    return {
-      path: "/",
-      section: t.replace(/^#/, ""),
-    };
-  let e = t.slice(2),
-    a = e.indexOf("?"),
-    l = (a < 0 ? e : e.slice(0, a)).replace(/\/+$/, "") || "/",
-    n = a < 0 ? "" : new URLSearchParams(e.slice(a + 1)).get("section") || "";
+// Ruta de la página actual, sin barra final: "/", "/estudio", "/proyectos/mara"…
+export function currentPath() {
+  return location.pathname.replace(/\/+$/, "") || "/";
+}
+
+// Ruta y sección (id del apartado al que se desplaza) de una dirección. Acepta un objeto con la forma de
+// `window.location` o una cadena (ruta, o ruta con #apartado).
+export function parseRoute(loc = window.location) {
+  const url = typeof loc === "string" ? new URL(loc, "https://juanabrava.com") : loc;
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const legacy = new URLSearchParams(url.search).get("section") || "";
+  const section = url.hash ? decodeURIComponent(url.hash.slice(1)) : legacy;
   return {
-    path: l === "/thinking" ? "/ideas" : (MOVED[l] ?? (l.startsWith("/") ? l : "/")),
-    section: n,
+    path: path === "/thinking" ? "/ideas" : (MOVED[path] ?? path),
+    section,
   };
 }
 
-function formatRoute(t) {
-  return "#!" + t.path + (t.section ? "?section=" + encodeURIComponent(t.section) : "");
+// Cambia de página (o de apartado) sin recargar. `href`: "/estudio", "/estudio#equipo" o "#equipo".
+export function go(href, { replace = false } = {}) {
+  const url = new URL(href, location.href);
+  if (replace) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
+  window.dispatchEvent(new Event(ROUTE_EVENT));
 }
 
-export function normalizeHref(t, e) {
-  if (t.startsWith("#!") || (!t.startsWith("/") && !t.startsWith("#"))) return t;
-  let a = t.indexOf("#");
-  return formatRoute({
-    path: (a < 0 ? t : t.slice(0, a)) || e,
-    section: a < 0 ? "" : t.slice(a + 1),
-  });
+// Avisa cuando cambia la página: con `go`, con atrás o adelante del navegador. Devuelve cómo dejar de escuchar.
+export function onRouteChange(handler) {
+  window.addEventListener("popstate", handler);
+  window.addEventListener(ROUTE_EVENT, handler);
+  return () => {
+    window.removeEventListener("popstate", handler);
+    window.removeEventListener(ROUTE_EVENT, handler);
+  };
 }

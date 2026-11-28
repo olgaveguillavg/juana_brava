@@ -1,4 +1,5 @@
 import { projects } from "../data/projects.js";
+import { currentPath, go, onRouteChange } from "./router.js";
 
 // En el HTML original las fotos eran data URIs; ahora son archivos, y img.src devuelve la URL absoluta.
 const absoluteUrl = (url) => (url ? new URL(url, document.baseURI).href : url);
@@ -17,14 +18,6 @@ const shadeOf = (heroSection) => {
 
 export // A single image connects the gallery and the fully prepared project hero.
 function JBEditorialOpening() {
-  const initialPath = location.pathname?.replace(/\/$/, "") || "/";
-  if (
-    !location.hash.startsWith("#!") &&
-    (initialPath === "/proyectos" || projects.some((project) => initialPath === "/proyectos/" + project.slug))
-  ) {
-    const section = location.hash.slice(1);
-    history.replaceState(null, "", "/#!" + initialPath + (section ? "?section=" + encodeURIComponent(section) : ""));
-  }
   let current = null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   // En móvil la cabecera del proyecto no es una foto a pantalla completa (va con márgenes, como en
@@ -171,10 +164,10 @@ function JBEditorialOpening() {
       }
       if (reduced.matches || narrow.matches || typeof HTMLElement.prototype.animate !== "function") return;
       const raw = link.getAttribute("href") || "";
-      const target = raw.startsWith("#!") ? raw : "#!" + new URL(raw, location.href).pathname;
-      const slug = target.match(/^#!\/proyectos\/([a-z0-9-]+)\/?$/)?.[1];
+      const target = new URL(raw, location.href).pathname.replace(/\/+$/, "");
+      const slug = target.match(/^\/proyectos\/([a-z0-9-]+)$/)?.[1];
       const project = projects.find((item) => item.slug === slug);
-      if (!project || target === location.hash) return;
+      if (!project || target === currentPath()) return;
       event.preventDefault();
       const abort = new AbortController(),
         effects = new Set();
@@ -190,6 +183,7 @@ function JBEditorialOpening() {
         navigated = false,
         skipped = false,
         done = false;
+      let unsubscribeRoute = () => {};
       current = abort;
       function animate(node, frames, options) {
         const animation = node.animate(frames, {
@@ -202,7 +196,7 @@ function JBEditorialOpening() {
       function navigate() {
         if (!navigated) {
           navigated = true;
-          window.location.hash = target;
+          go(target);
         }
       }
       function cleanup() {
@@ -220,7 +214,7 @@ function JBEditorialOpening() {
           app.inert = oldInert;
         }
         document.removeEventListener("keydown", key);
-        window.removeEventListener("hashchange", routeChanged);
+        unsubscribeRoute();
         window.removeEventListener("resize", resized);
         reduced.removeEventListener("change", preferenceChanged);
         if (current === abort) current = null;
@@ -241,7 +235,7 @@ function JBEditorialOpening() {
         }
       }
       function routeChanged() {
-        if (navigated && location.hash !== target) abort.abort();
+        if (navigated && currentPath() !== target) abort.abort();
       }
       function resized() {
         abort.abort();
@@ -251,7 +245,7 @@ function JBEditorialOpening() {
         if (reduced.matches) skip();
       }
       document.addEventListener("keydown", key);
-      window.addEventListener("hashchange", routeChanged);
+      unsubscribeRoute = onRouteChange(routeChanged);
       window.addEventListener("resize", resized);
       reduced.addEventListener("change", preferenceChanged);
       abort.signal.addEventListener("abort", cleanup, {
@@ -472,11 +466,12 @@ function JBEditorialOpening() {
       running = [],
       done = false,
       routeStarted = false;
-    const target = "#!/proyectos";
+      let unsubscribeRoute = () => {};
+    const target = "/proyectos";
     function navigate() {
       if (!routeStarted) {
         routeStarted = true;
-        if (!historyMode) location.hash = target;
+        if (!historyMode) go(target);
       }
     }
     function cleanup() {
@@ -495,7 +490,7 @@ function JBEditorialOpening() {
       app.inert = previousInert;
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("hashchange", onHashChange);
+      unsubscribeRoute();
       reduced.removeEventListener("change", onPreference);
       if (current === controller) current = null;
       const destinationLink = document.getElementById(slug)?.querySelector(".archive-card-link");
@@ -522,14 +517,14 @@ function JBEditorialOpening() {
       if (reduced.matches) fastFinish();
     }
     function onHashChange() {
-      if (routeStarted && location.hash !== target) {
+      if (routeStarted && currentPath() !== target) {
         controller.abort();
         cleanup();
       }
     }
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
-    window.addEventListener("hashchange", onHashChange);
+    unsubscribeRoute = onRouteChange(onHashChange);
     reduced.addEventListener("change", onPreference);
     signal.addEventListener("abort", cleanup, {
       once: true,
@@ -703,7 +698,7 @@ function JBEditorialOpening() {
   }
   window.JBHistoryZoomOut = function (fromPath) {
     const slug = fromPath?.match(/^\/proyectos\/([a-z0-9-]+)\/?$/)?.[1];
-    if (!slug || location.hash !== "#!/proyectos") return false;
+    if (!slug || currentPath() !== "/proyectos") return false;
     return JBReverseCase(slug, true);
   };
   document.addEventListener(
@@ -721,7 +716,7 @@ function JBEditorialOpening() {
         link.target === "_blank"
       )
         return;
-      const slug = location.hash.match(/^#!\/proyectos\/([a-z0-9-]+)\/?(?:\?.*)?$/)?.[1];
+      const slug = currentPath().match(/^\/proyectos\/([a-z0-9-]+)$/)?.[1];
       if (!slug || !projects.some((item) => item.slug === slug)) return;
       if (JBReverseCase(slug, false)) event.preventDefault();
     },

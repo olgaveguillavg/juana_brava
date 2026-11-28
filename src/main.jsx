@@ -1,71 +1,48 @@
 import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import { JBEditorialOpening } from "./lib/editorialOpening.js";
-import { normalizeHref, parseRoute } from "./lib/router.js";
+import { go } from "./lib/router.js";
 import "./styles/site.css";
 
-// Las páginas tienen dirección propia (/estudio, /ideas/…) para buscadores e IA; dentro de la web la
-// navegación sigue con #!. Se cambia la dirección sin recargar ni redirigir.
-const initialPath = location.pathname.replace(/\/$/, "");
-if (!location.hash.startsWith("#!") && initialPath) {
-  const section = location.hash.slice(1);
-  history.replaceState(null, "", "/#!" + initialPath + (section ? "?section=" + encodeURIComponent(section) : ""));
+// Direcciones antiguas con #! (por ejemplo juanabrava.com/#!/proyectos/mara) pasan a su dirección normal.
+if (location.hash.startsWith("#!")) {
+  const [path, query = ""] = location.hash.slice(2).split("?");
+  const section = new URLSearchParams(query).get("section");
+  history.replaceState(null, "", (path || "/") + (section ? "#" + section : ""));
 }
 
 const appRoot = document.getElementById("app");
 // El texto estático del HTML (para lectores sin JavaScript) se retira antes de montar la web.
 appRoot.replaceChildren();
 
-const normalizeAnchorHref = (t) => {
-  let e = t.getAttribute("href") || "",
-    a = normalizeHref(e, parseRoute(window.location.hash).path);
-  a !== e && t.setAttribute("href", a);
-};
-
-const anchorObserver = new MutationObserver((t) => {
-  for (let e of t) {
-    e.type === "attributes" && e.target instanceof HTMLAnchorElement && normalizeAnchorHref(e.target);
-    for (let a of e.addedNodes)
-      a instanceof HTMLAnchorElement && normalizeAnchorHref(a),
-        a instanceof Element && a.querySelectorAll("a[href]").forEach(normalizeAnchorHref);
-  }
-});
-
-anchorObserver.observe(appRoot, {
-  subtree: true,
-  childList: true,
-  attributes: true,
-  attributeFilter: ["href"],
-});
+// Transiciones de proyecto (van primero): si ya han gestionado un clic, no se hace nada más.
+JBEditorialOpening();
 
 "scrollRestoration" in history && (history.scrollRestoration = "manual");
 
-document.addEventListener(
+// Enlaces de la web: se resuelven aquí, sin recargar la página. Va al final de la cadena de clics para
+// respetar a quien ya haya gestionado el suyo (transiciones, ficha de proyecto).
+window.addEventListener(
   "click",
   (t) => {
-    let e = t.target?.closest?.("a[href]");
-    if (!e || e.download || t.button !== 0) return;
-    normalizeAnchorHref(e);
-    let a = e.getAttribute("href") || "";
-    if (!(!a.startsWith("#!") || t.ctrlKey || t.metaKey || t.shiftKey || t.altKey) && a === window.location.hash) {
-      t.preventDefault();
-      let l = parseRoute(a),
-        n = l.section ? document.getElementById(l.section) : null;
-      n
-        ? n.scrollIntoView({
-            block: "start",
-            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-          })
-        : window.scrollTo({
-            top: 0,
-            behavior: "instant",
-          });
+    if (t.defaultPrevented || t.button !== 0 || t.ctrlKey || t.metaKey || t.shiftKey || t.altKey) return;
+    const a = t.composedPath().find((node) => node instanceof HTMLAnchorElement);
+    // Los enlaces dentro de una ficha (shadow root) los resuelve la propia ficha.
+    if (!a || a.getRootNode() !== document || a.download || (a.target && a.target !== "_self")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || /\.[a-z0-9]+$/i.test(url.pathname) || url.pathname.startsWith("/cms")) return;
+    t.preventDefault();
+    const same = url.pathname === location.pathname && url.search === location.search;
+    if (same && url.hash === location.hash) {
+      // Ya estamos aquí: al inicio de la página o al apartado.
+      const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+      if (target) target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+      return;
     }
+    go(url.pathname + url.search + url.hash);
   },
-  true,
+  false,
 );
-// A single image connects the gallery and the fully prepared project hero.
-
-JBEditorialOpening();
 
 createRoot(appRoot).render(<App />);

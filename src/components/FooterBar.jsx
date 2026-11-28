@@ -10,8 +10,7 @@ const LINKS = [
 
 function currentPath() {
   if (typeof window === "undefined") return "/";
-  const match = window.location.hash.match(/^#!([^?]*)/);
-  return (match && match[1].replace(/\/+$/, "")) || "/";
+  return window.location.pathname.replace(/\/+$/, "") || "/";
 }
 
 /*

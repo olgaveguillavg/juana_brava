@@ -5,6 +5,7 @@
  * Al compilar (sin navegador) se pinta el contenido directamente, para buscadores e IA.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { go } from "../lib/router.js";
 import { createPortal } from "react-dom";
 import "../casos/fonts.css";
 
@@ -33,10 +34,12 @@ export function Ficha({ slug, Content, css, run, anchorOffset = 0, children }) {
     root.addEventListener(
       "click",
       (event) => {
-        const link = event.target.closest?.('a[href^="#"]');
+        const link = event.target.closest?.('a[href^="#"],a[href^="/"]');
         const href = link?.getAttribute("href");
-        if (!href || href.startsWith("#!")) return;
+        if (!href) return;
         event.preventDefault();
+        // Enlaces a otras páginas de la web (/estudio…): navegación normal.
+        if (href.startsWith("/")) return go(href);
         const target = root.getElementById(href.slice(1));
         if (!target) return;
         // `anchorOffset` deja libre la cabecera fija, como el scroll-padding-top del diseño original.

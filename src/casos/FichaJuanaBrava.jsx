@@ -761,7 +761,7 @@ export function FichaJuanaBrava() {
               <p>
                 Queremos ponernos al lado de marcas que también tengan ganas de ir a más. Si tienes un negocio que está creciendo, un servicio que merece darse a conocer o una idea que ya pide salir, cuéntanos qué quieres conseguir.
               </p>
-              <a className="cta" href="#!/">
+              <a className="cta" href="/">
                 Hablemos ↗
               </a>
             </div>

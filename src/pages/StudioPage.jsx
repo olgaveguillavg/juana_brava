@@ -280,8 +280,8 @@ function JBStudioProfileModal({ person, onClose }) {
 
 export function JBStudioPage() {
   const [open, setOpen] = useState(() => {
-      // Llegar con #!/estudio?section=servicio-N abre ese servicio.
-      const m = typeof window !== "undefined" && window.location.hash.match(/section=servicio-(\d+)/);
+      // Llegar con /estudio#servicio-N abre ese servicio.
+      const m = typeof window !== "undefined" && window.location.hash.match(/servicio-(\d+)/);
       return m ? Number(m[1]) : -1;
     }),
     [person, setPerson] = useState(null);
