@@ -3784,3 +3784,7 @@ html.has-ficha body::before { display: none; }
   .decision:not(:has(> span)) { grid-template-columns: 1fr; }
   .decision:not(:has(> span)) :is(h3, p) { grid-column: 1; }
 }
+
+/* El retrato de Olga: un cuadrado pequeño, sin fondo de color, como en Instagram o LinkedIn */
+.home-team__person figure:has(img[src*="olga-veguilla"]) { width: min(100%, 240px); background: none !important; }
+.home-team__person img[src*="olga-veguilla"] { width: 100% !important; aspect-ratio: 1 / 1 !important; object-position: 50% 14% !important; }
