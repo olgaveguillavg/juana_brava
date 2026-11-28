@@ -353,8 +353,8 @@ export function JBStudioPage() {
       number: "02",
       intro: "Encontrar la historia, darle estructura y llevarla a formatos que conecten con las personas.",
       specialties: ["Estrategia editorial", "Narrativa de marca", "Contenido", "Coordinación creativa"],
-      image: "/brand/bruma.webp",
-      imageAlt: "Arquitectura mediterránea y mar; imagen conceptual del universo visual del estudio",
+      image: "/brand/saray-cruz.jpg",
+      imageAlt: "Saray Cruz, estrategia editorial y contenido",
     },
   ];
   const heroImages = [

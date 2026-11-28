@@ -17,8 +17,8 @@ const TEAM = [
     name: "Saray Cruz",
     role: "Estrategia editorial y contenido",
     text: "Busca la historia que tiene cada marca, la ordena y la lleva a los formatos donde la gente la va a leer.",
-    image: "/brand/bruma.webp",
-    alt: "Arquitectura mediterránea y mar; imagen conceptual del universo visual del estudio",
+    image: "/brand/saray-cruz.jpg",
+    alt: "Saray Cruz, estrategia editorial y contenido",
   },
 ];
 
