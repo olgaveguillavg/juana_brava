@@ -3785,12 +3785,12 @@ html.has-ficha body::before { display: none; }
   .decision:not(:has(> span)) :is(h3, p) { grid-column: 1; }
 }
 
-/* Los retratos del equipo: un cuadrado pequeño, sin fondo de color, como en Instagram o LinkedIn */
-.home-team__person figure:has(img[src*="olga-veguilla"]), .home-team__person figure:has(img[src*="saray-cruz"]) { width: min(100%, 240px); background: none !important; }
+/* Los retratos del equipo de la portada: cuadrados completos, centrados en su columna y que nunca se salen de la pantalla */
+.home-team__person figure:has(img[src*="olga-veguilla"]), .home-team__person figure:has(img[src*="saray-cruz"]) { width: 100%; max-width: 380px; margin-inline: auto; background: none !important; }
 .home-team__person img[src*="olga-veguilla"], .home-team__person img[src*="saray-cruz"] { width: 100% !important; aspect-ratio: 1 / 1 !important; object-position: 50% 14% !important; }
-
-/* Equipo en la portada, en ordenador: las dos fichas centradas en la página, con la misma separación */
 @media (min-width: 761px) {
-  .home-team__list { grid-template-columns: repeat(2, 380px) !important; justify-content: center; column-gap: clamp(60px, 9vw, 180px) !important; }
-  .home-team__person figure:has(img[src*="olga-veguilla"]), .home-team__person figure:has(img[src*="saray-cruz"]) { width: 100%; }
+  .home-team__list { grid-template-columns: repeat(2, minmax(0, 380px)) !important; justify-content: center; column-gap: clamp(40px, 9vw, 180px) !important; }
+}
+@media (min-width: 1101px) {
+  .home-team__list { grid-template-columns: repeat(2, 380px) !important; }
 }
