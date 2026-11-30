@@ -49,7 +49,7 @@ export function SiteFooter({ signature = false }) {
                 <br />
                 Hagámosla.
               </h2>
-              <a className="footer-mail" href="mailto:juanabrava.agencia@gmail.com">juanabrava.agencia@gmail.com</a>
+              <a className="footer-mail" href="mailto:hola@juanabrava.com">hola@juanabrava.com</a>
               <a className="outline-link" href="/contacto">
                 {"Cuéntanos tu proyecto "}
                 <Arrow />

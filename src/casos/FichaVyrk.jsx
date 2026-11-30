@@ -30,7 +30,8 @@ export function FichaVyrk() {
           </div>
           {" "}
           <div className="hero-r case-hero">
-            <img className="case-hero-image" alt="La atleta saltando entre inflables transparentes con las VYRK R01 en primer plano" src="/casos/vyrk-r01/a06.jpg" />
+            <img className="case-hero-image" alt="La atleta saltando con la R01 en primer plano" src="/casos/vyrk-r01/v09.jpg" />
+            <div className="case-hero-shade" aria-hidden="true"></div>
           </div>
           {" "}
         </section>
@@ -81,10 +82,8 @@ export function FichaVyrk() {
         </div>
         {" "}
         <section className="full rv">
-          <video muted loop playsInline preload="metadata" poster="/casos/vyrk-r01/a07.jpg">
-            <source media="(max-width:700px)" src="/casos/vyrk-r01/a08.mp4" />
-            <source src="/casos/vyrk-r01/a09.mp4" />
-          </video>
+          <video className="vy-collage vy-collage--wide" muted loop playsInline autoPlay preload="metadata" poster="/casos/vyrk-r01/v03.jpg" src="/casos/vyrk-r01/vyrk-collage-16x9.mp4"></video>
+          <video className="vy-collage vy-collage--tall" muted loop playsInline autoPlay preload="metadata" poster="/casos/vyrk-r01/v03.jpg" src="/casos/vyrk-r01/vyrk-collage-4x5.mp4"></video>
         </section>
         {" "}
         {" "}
@@ -118,7 +117,7 @@ export function FichaVyrk() {
         </section>
         {" "}
         <figure className="pano rv">
-          <img alt="La atleta corriendo entre tubos inflables transparentes con las R01" loading="lazy" src="/casos/vyrk-r01/a10.jpg" />
+          <img alt="La atleta corriendo sobre el agua entre tubos inflables, con el claim Pressure to Move" loading="lazy" src="/casos/vyrk-r01/v17.jpg" />
         </figure>
         {" "}
         <section className="wrap row" id="arte">
@@ -217,15 +216,15 @@ export function FichaVyrk() {
         <div className="wrap g3">
           {" "}
           <figure className="rv">
-            <img alt="Cartel Pressure to Move con la atleta corriendo" loading="lazy" src="/casos/vyrk-r01/a14.jpg" />
+            <img alt="Cartel Pressure to Move con la atleta corriendo" loading="lazy" src="/casos/vyrk-r01/v06.jpg" />
           </figure>
           {" "}
           <figure className="rv">
-            <img alt="Cartel VYRK R01 con la atleta entre inflables" loading="lazy" src="/casos/vyrk-r01/a15.jpg" />
+            <img alt="Cartel VYRK R01 con la atleta entre inflables" loading="lazy" src="/casos/vyrk-r01/v02.jpg" />
           </figure>
           {" "}
           <figure className="rv">
-            <img alt="Cartel de producto con la R01 flotando entre burbujas" loading="lazy" src="/casos/vyrk-r01/a16.jpg" />
+            <img alt="Cartel de producto con la R01 flotando entre burbujas" loading="lazy" src="/casos/vyrk-r01/v08.jpg" />
           </figure>
           {" "}
         </div>
@@ -252,21 +251,21 @@ export function FichaVyrk() {
         </section>
         {" "}
         <figure className="wrap wide rv">
-          <img alt="Valla en un andén de metro con la atleta corriendo y el claim Pressure to Move" loading="lazy" src="/casos/vyrk-r01/a17.jpg" />
+          <img alt="Valla en un andén de metro con la atleta corriendo y el claim Pressure to Move" loading="lazy" src="/casos/vyrk-r01/v18.jpg" />
         </figure>
         {" "}
         <div className="wrap g-ext">
           {" "}
           <figure className="rv">
-            <img alt="Marquesina en una calle del Eixample con la atleta de pie a sangre" loading="lazy" src="/casos/vyrk-r01/a18.jpg" />
+            <img alt="Marquesina en una parada de autobús con la atleta de pie" loading="lazy" src="/casos/vyrk-r01/v13.jpg" />
           </figure>
           {" "}
           <figure className="rv">
-            <img alt="Medianera pintada con la atleta saltando y la R01 en primer plano" loading="lazy" src="/casos/vyrk-r01/a19.jpg" />
+            <img alt="Medianera pintada con la atleta saltando y la R01 en primer plano" loading="lazy" src="/casos/vyrk-r01/v14.jpg" />
           </figure>
           {" "}
           <figure className="rv">
-            <img alt="Mupi encerrado dentro de una cápsula inflable transparente gigante, con gente mirándolo" loading="lazy" src="/casos/vyrk-r01/a20.jpg" />
+            <img alt="Mupi encerrado dentro de una cápsula inflable transparente gigante, con gente mirándolo" loading="lazy" src="/casos/vyrk-r01/v11.jpg" />
           </figure>
           {" "}
         </div>
@@ -303,15 +302,15 @@ export function FichaVyrk() {
           </figure>
           {" "}
           <figure className="p2 rv">
-            <img alt="Manos abriendo la válvula de la bolsa inflable con la zapatilla dentro" loading="lazy" src="/casos/vyrk-r01/a22.jpg" />
+            <img alt="Manos abriendo la válvula de la bolsa inflable con la zapatilla dentro" loading="lazy" src="/casos/vyrk-r01/v05.jpg" />
           </figure>
           {" "}
           <figure className="p3 rv">
-            <img alt="Detalle de la lengüeta con la etiqueta azul VYRK R01 y el tirador lima" loading="lazy" src="/casos/vyrk-r01/a23.jpg" />
+            <img alt="Detalle de la lengüeta con la etiqueta azul VYRK R01 y el tirador lima" loading="lazy" src="/casos/vyrk-r01/v12.jpg" />
           </figure>
           {" "}
           <figure className="p4 rv">
-            <img alt="Macro de la mediasuela de la R01: cápsulas blancas y pieza lima translúcida" loading="lazy" src="/casos/vyrk-r01/a24.jpg" />
+            <img alt="Macro de la mediasuela de la R01: cápsulas blancas y pieza lima translúcida" loading="lazy" src="/casos/vyrk-r01/v07.jpg" />
           </figure>
           {" "}
         </div>
@@ -340,7 +339,7 @@ export function FichaVyrk() {
         <div className="wrap phases">
           {" "}
           <article className="rv">
-            <img alt="Story del teaser: el mundo inflable vacío con el texto Something is building pressure" loading="lazy" src="/casos/vyrk-r01/a25.jpg" />
+            <img alt="Story del teaser: el mundo inflable vacío con el texto Something is building pressure" loading="lazy" src="/casos/vyrk-r01/v16.jpg" />
             <p className="ph">
               {" Teaser"}
             </p>
@@ -354,7 +353,7 @@ export function FichaVyrk() {
           </article>
           {" "}
           <article className="rv">
-            <img alt="La atleta atándose las R01, pieza del reveal" loading="lazy" src="/casos/vyrk-r01/a26.jpg" />
+            <img alt="La atleta atándose las R01, pieza del reveal" loading="lazy" src="/casos/vyrk-r01/v10.jpg" />
             <p className="ph">
               {" Reveal"}
             </p>
@@ -364,7 +363,7 @@ export function FichaVyrk() {
           </article>
           {" "}
           <article className="rv">
-            <img alt="Pieza vertical del drop con la atleta de pie y el claim" loading="lazy" src="/casos/vyrk-r01/a27.jpg" />
+            <img alt="Zapatilla R01 flotando sobre fondo azul, para el drop" loading="lazy" src="/casos/vyrk-r01/v01.jpg" />
             <p className="ph">
               {" Drop"}
             </p>
@@ -455,16 +454,12 @@ export function FichaVyrk() {
           {" "}
         </section>
         {" "}
-        <section className="full rv">
-          <video muted loop playsInline preload="metadata" poster="/casos/vyrk-r01/a33.jpg" src="/casos/vyrk-r01/a34.mp4">
-          </video>
-        </section>
         {" "}
         <section className="end">
           {" "}
           <div className="wrap">
             {" "}
-            <p className="big rv">
+            <p className="big">
               La presión que te frena,
               <br />
               <span>
@@ -472,7 +467,7 @@ export function FichaVyrk() {
               </span>
             </p>
             {" "}
-            <div className="row end-row rv">
+            <div className="row end-row">
               <p className="side jb-vacio" aria-hidden="true">
               </p>
               {" "}

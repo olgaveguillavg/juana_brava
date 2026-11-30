@@ -3794,3 +3794,12 @@ html.has-ficha body::before { display: none; }
 @media (min-width: 1101px) {
   .home-team__list { grid-template-columns: repeat(2, 380px) !important; }
 }
+
+
+/* Portada: la foto de VYRK R01 se ve entera de arriba abajo (sin el zoom del paralaje, que le cortaba la cabeza) */
+.work-pick__img[src*="vyrk-r01/v09"] { transform: none !important; object-position: 50% 0%; }
+
+/* Contacto: la foto del teléfono, centrada en la cara y el auricular */
+.jbce-aside-photo img[src*="contacto-telefono"] { object-position: 68% 35%; }
+/* MARCÉN GT en los listados: se ve más del coche (antes quedaba cortado por abajo) */
+img[src*="marcen-gt/a06"] { object-position: 50% 64% !important; }

@@ -21,7 +21,7 @@ import { run as vyrkRun } from "./vyrk-r01.js";
 
 export const fichas = {
   "juana-brava": { Content: FichaJuanaBrava, css: juanaBravaCss, run: juanaBravaRun, header: "light" },
-  "vyrk-r01": { Content: FichaVyrk, css: vyrkCss, run: vyrkRun, header: "dark" },
+  "vyrk-r01": { Content: FichaVyrk, css: vyrkCss, run: vyrkRun, header: "light" },
   "soy-de-moto": { Content: FichaSoyDeMoto, css: motoCss, run: motoRun, anchorOffset: 100, header: "light" },
   "marcen-gt": { Content: FichaMarcen, css: marcenCss, run: marcenRun, header: "light" },
   "segundo-telon": { Content: FichaSegundoTelon, css: telonCss, run: telonRun, header: "light" },

@@ -11,6 +11,8 @@ const findHero = (slug) =>
   hasFicha(slug)
     ? document.querySelector('.jb-ficha[data-ficha="' + slug + '"]')?.shadowRoot?.querySelector(".case-hero-image")
     : document.querySelector("#app .case-" + slug + " .case-hero-image");
+// Filtro de color de una foto (las portadas de algunas fichas van oscurecidas): la copia que vuela lo imita.
+const filterOf = (img) => (img?.isConnected ? getComputedStyle(img).filter : "none") || "none";
 const shadeOf = (heroSection) => {
   const shade = heroSection.querySelector(".case-hero-shade");
   return shade ? getComputedStyle(shade).backgroundImage : "none";
@@ -145,7 +147,7 @@ function JBEditorialOpening() {
   document.addEventListener(
     "click",
     function (event) {
-      const link = event.target?.closest?.(".archive-card-link,.archive-row,.next-case");
+      const link = event.target?.closest?.(".archive-card-link,.archive-row,.next-case,.work-pick__link");
       if (
         !link ||
         event.defaultPrevented ||
@@ -253,7 +255,7 @@ function JBEditorialOpening() {
       });
       async function open() {
         let source =
-          link.querySelector(".editorial-cover img,.next-case-media img") ||
+          link.querySelector(".editorial-cover img,.next-case-media img,.work-pick__img") ||
           app.querySelector(".archive-index .index-preview .editorial-cover img");
         const sameImage = source && source.src === absoluteUrl(project.image) && source.complete && source.naturalWidth;
         if (!sameImage) {
@@ -266,7 +268,7 @@ function JBEditorialOpening() {
           await waitForHero(slug, abort.signal);
           return;
         }
-        const sourceCover = sameImage ? source.closest(".editorial-cover,.next-case-media") : null;
+        const sourceCover = sameImage ? source.closest(".editorial-cover,.next-case-media,.work-pick__frame") : null;
         const sourceRect = sourceCover?.getBoundingClientRect();
         const hasVisibleSource = sourceRect && sourceRect.width > 0 && sourceRect.height > 0;
         const width = window.innerWidth,
@@ -366,10 +368,12 @@ function JBEditorialOpening() {
               {
                 transform: imageTransform(origin),
                 opacity: hasVisibleSource ? 1 : 0,
+                filter: filterOf(source),
               },
               {
                 transform: imageTransform(destination),
                 opacity: 1,
+                filter: filterOf(hero),
               },
             ],
             {
@@ -578,6 +582,7 @@ function JBEditorialOpening() {
         height: vh,
       };
       const startPose = fittedImage(hero, hero.getBoundingClientRect());
+      const heroFilter = filterOf(hero);
       overlay = document.createElement("div");
       overlay.className = "jb-case-transition-overlay jb-case-transition-reverse";
       Object.assign(overlay.style, {
@@ -595,6 +600,7 @@ function JBEditorialOpening() {
         width: hero.naturalWidth + "px",
         height: hero.naturalHeight + "px",
         transform: imageTransform(startPose),
+        filter: heroFilter,
       });
       shade = document.createElement("div");
       shade.className = "jb-case-transition-shade";
@@ -655,9 +661,11 @@ function JBEditorialOpening() {
           [
             {
               transform: imageTransform(startPose),
+              filter: heroFilter,
             },
             {
               transform: imageTransform(endPose),
+              filter: filterOf(targetImage),
             },
           ],
           {
@@ -811,9 +819,11 @@ function JBEditorialOpening() {
             [
               {
                 transform: imageTransform(origin),
+                filter: filterOf(source),
               },
               {
                 transform: imageTransform(target),
+                filter: filterOf(hero),
               },
             ],
             {

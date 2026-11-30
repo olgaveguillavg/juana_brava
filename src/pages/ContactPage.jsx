@@ -2,7 +2,6 @@ import { Arrow } from "../components/Arrow.jsx";
 import { FooterBar } from "../components/FooterBar.jsx";
 import { useState } from "react";
 import { SlideText } from "../components/SlideText.jsx";
-import { projects } from "../data/projects.js";
 
 /*
  * Envío directo con Formspree (plan gratuito, unos 50 mensajes al mes).
@@ -12,9 +11,9 @@ import { projects } from "../data/projects.js";
 const FORMSPREE_ID = "";
 
 const JB_CONTACT_DETAILS = {
-  email: "juanabrava.agencia@gmail.com",
+  email: "hola@juanabrava.com",
   // El formulario abre el correo del usuario con el mensaje ya escrito, dirigido aquí.
-  newBusinessEmail: "juanabrava.agencia@gmail.com",
+  newBusinessEmail: "hola@juanabrava.com",
   phones: ["635 706 837", "696 859 131"],
   socials: [
     {
@@ -195,8 +194,8 @@ export function JBContactPage() {
             <aside className="jbce-aside">
               <figure className="jbce-aside-photo">
                 <img
-                  src={projects[0].image}
-                  alt="Imagen editorial del universo creativo de Juana Brava"
+                  src="/brand/contacto-telefono.jpg"
+                  alt="Chica con gafas rojas hablando por un teléfono azul de los setenta"
                   loading="eager"
                 />
               </figure>

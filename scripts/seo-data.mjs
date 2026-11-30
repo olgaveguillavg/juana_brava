@@ -11,7 +11,7 @@ export const AGENCY = {
   about:
     "Estudio creativo formado por Olga Veguilla y Saray Cruz. Creamos marcas con carácter y las llevamos a todos sus puntos de contacto: identidad visual, webs y tiendas online, campañas, contenidos y herramientas con IA.",
   city: "Barcelona",
-  email: "juanabrava.agencia@gmail.com",
+  email: "hola@juanabrava.com",
   phones: ["+34 635 706 837", "+34 696 859 131"],
   sameAs: ["https://www.instagram.com/agenciajuanabrava/", "https://www.linkedin.com/company/juana-brava/"],
   founders: [
