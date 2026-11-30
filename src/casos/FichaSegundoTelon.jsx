@@ -7,7 +7,7 @@ export function FichaSegundoTelon() {
         {" "}
         <section className="hero case-hero">
           {" "}
-          <img className="hero-img case-hero-image" alt="Escritorio de madera, teléfono de disco, máquina de escribir, lámpara y butaca verde en la nave de Segundo Telón" src="/casos/segundo-telon/a06.jpg" />
+          <img className="hero-img case-hero-image" alt="La nave de Segundo Telón con muebles, lámparas y estanterías llenas de objetos" src="/casos/segundo-telon/a37.jpg" />
           {" "}
           <div className="hero-shade case-hero-shade">
           </div>
@@ -370,7 +370,7 @@ export function FichaSegundoTelon() {
         {" "}
         <section className="end">
           {" "}
-          <img alt="La nave de Segundo Telón con mesas, sillas y estanterías llenas de objetos" loading="lazy" src="/casos/segundo-telon/a37.jpg" />
+          <img alt="Escritorio de madera, teléfono de disco, máquina de escribir, lámpara y butaca verde en la nave de Segundo Telón" loading="lazy" src="/casos/segundo-telon/a06.jpg" />
           {" "}
           <div className="wrap end-in rv">
             <h2>

@@ -109,6 +109,21 @@ function convertBlocks(blocks) {
   return result;
 }
 
+// Proyectos retirados de la web: si una nota del CMS los menciona, esos bloques no se enseñan (ni la
+// paleta que acompaña a su foto, ni el ladillo que se quede sin texto).
+const RETIRED = new RegExp("[P]ulso(?![a-z])|brand.pulso");
+
+function withoutRetired(blocks) {
+  let removed = false;
+  const kept = blocks.filter((block) => {
+    removed = RETIRED.test(JSON.stringify(block)) || (removed && block.type === "swatches");
+    return !removed;
+  });
+  return kept.filter(
+    (block, i) => block.type !== "h2" || kept.length === blocks.length || (kept[i + 1] && kept[i + 1].type !== "h2"),
+  );
+}
+
 function toNote(row) {
   const c = row.contenido;
   const at = new Date(row.publicada_el || Date.now());
@@ -124,7 +139,7 @@ function toNote(row) {
     image: fileUrl(c.cover),
     imageAlt: c.coverAlt,
     caption: c.coverCaption,
-    body: convertBlocks(c.blocks),
+    body: withoutRetired(convertBlocks(c.blocks)),
   };
 }
 

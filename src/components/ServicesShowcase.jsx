@@ -20,10 +20,6 @@ const SLIDES = [
     src: "/brand/extra/estudio-film-1.webp",
     alt: "Una persona con chaqueta roja camina frente a una fachada blanca con un gran círculo rojo",
   },
-  {
-    src: "/brand/pulso.webp",
-    alt: "Carteles de Pulso en amarillo ácido, negro y burdeos sobre una pared azul",
-  },
 ];
 const SLIDE_MS = 4200;
 

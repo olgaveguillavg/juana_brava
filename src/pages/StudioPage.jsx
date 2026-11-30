@@ -292,8 +292,8 @@ export function JBStudioPage() {
       short: "Que tu marca tenga algo propio que decir. Y una manera inconfundible de decirlo.",
       detail: services[0].text,
       labels: ["Concepto", "Identidad visual", "Dirección de arte", "Campañas"],
-      image: "/brand/pulso.webp",
-      alt: "Cartelería gráfica amarilla y negra del proyecto Pulso",
+      image: "/brand/extra/lab-art.webp",
+      alt: "Una mujer con abrigo rojo pasa junto a carteles rojos y en blanco y negro pegados en una pared",
     },
     {
       number: "02",
@@ -371,8 +371,8 @@ export function JBStudioPage() {
       alt: "Composición azul y violeta de un producto de belleza",
     },
     {
-      src: "/brand/pulso.webp",
-      alt: "Cartel amarillo y negro de una campaña gráfica",
+      src: "/brand/extra/estudio-film-1.webp",
+      alt: "Una persona con chaqueta roja camina frente a una fachada blanca con un gran círculo rojo",
     },
     {
       src: "/brand/umbral.webp",

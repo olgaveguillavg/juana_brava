@@ -17,7 +17,8 @@ const ARCHIVE_FILTERS = [
   },
 ];
 
-export const projects = [
+// Todos los proyectos. Los que llevan `hidden: true` aún no se enseñan (ni listados ni página propia).
+const allProjects = [
   {
     slug: "juana-brava",
     name: "Juana Brava",
@@ -84,6 +85,101 @@ export const projects = [
     views: ["Identidad","Web","Móvil"],
   },
   {
+    slug: "marcen-gt",
+    name: "MARCÉN GT",
+    sector: "Automoción",
+    discipline: "Estrategia / Copy / Dirección de arte / Campaña",
+    categories: ["campaign","identity"],
+    type: "concept",
+    image: "/casos/marcen-gt/a06.jpg",
+    wide: "/casos/marcen-gt/a06.jpg",
+    alt: "El MARCÉN GT tapado con una funda de satén burdeos",
+    accent: "#641f30",
+    background: "#ffffff",
+    lead: "Un gran turismo eléctrico que nadie había visto, en un mercado lleno de SUV. Le buscamos un sitio: delante.",
+    challenge: "Vender un coupé a quien ya tiene un SUV.",
+    challengeMore: [
+      "Nos imaginamos un encargo: MARCÉN, una marca nueva, lanza su primer modelo, el MARCÉN GT, un gran turismo eléctrico de dos puertas en burdeos. El coche ya estaba diseñado. Nos pedían todo lo demás: qué decir, a quién y cómo presentarlo.",
+      "El comprador tiene entre 35 y 55 años y viene del coche familiar. Sabe lo que es práctico. Lo que no sabe es que echa de menos conducir algo que le apetezca.",
+      "El MARCÉN GT tiene dos puertas y cuatro plazas justas. No gana en maletero ni en asientos. Así que no podíamos venderlo por lo que tiene, sino por cómo te hace sentir: un poco por delante del resto.",
+    ],
+    idea: "Delante se está mejor.",
+    ideaMore: [
+      "Trabajamos dos territorios creativos, los llevamos a cartel y, al final, le dimos la vuelta a la campaña: antes de enseñar el coche, lo tapamos.",
+    ],
+    scope: ["Estrategia","Territorios creativos","Copy","Dirección de arte","Exterior","Lanzamiento"],
+    ficha: true,
+    decisions: [
+      { title: "El punto débil, a favor", text: "Dos puertas y plazas justas: en lugar de disimularlo, la campaña habla de ir delante." },
+      { title: "Antes de enseñarlo, taparlo", text: "El lanzamiento empieza con el coche bajo satén burdeos, el piloto encendido y una fecha." },
+      { title: "Un solo coche en cada imagen", text: "Fijamos unas vistas de estudio como referencia y descartamos las pruebas que lo convertían en otro." },
+    ],
+    views: ["Identidad","Web","Móvil"],
+  },
+  {
+    slug: "soy-de-moto",
+    name: "Soy de Moto",
+    sector: "Taller de motos",
+    discipline: "Diseño web / Dirección de arte / Desarrollo digital / IA",
+    categories: ["digital"],
+    type: "client",
+    image: "/casos/soy-de-moto/a29.jpg",
+    wide: "/casos/soy-de-moto/a29.jpg",
+    alt: "Moto naranja y negra en el taller de Soy de Moto",
+    accent: "#c94b00",
+    background: "#0f0d0c",
+    lead: "Soy de Moto acababa de abrir. Diseñamos su web desde cero y la publicamos en menos de una semana.",
+    challenge: "Una web nueva para un taller que acababa de abrir, en menos de una semana.",
+    challengeMore: [
+      "Cuando el propietario de Soy de Moto nos contactó, acababa de abrir el taller. Quería que la gente pudiera conocer el negocio, ver qué servicios ofrecían y pedir cita. También tenía planes para vender motos de segunda mano y lanzar merchandising. Nos pidió que construyéramos esas partes desde el principio, aunque todavía no fueran a estar disponibles para el público. Y había que hacerlo rápido: la web tenía que estar lista en menos de una semana.",
+    ],
+    idea: "Primero el taller. Lo demás, preparado para cuando toque.",
+    ideaMore: [
+      "Una web que presenta quiénes son antes de pedir nada, con los servicios en primer plano y la cita siempre al alcance.",
+    ],
+    scope: ["Arquitectura de la web","Dirección de arte","Prototipado","Producción visual","Desarrollo y publicación"],
+    ficha: true,
+    decisions: [
+      { title: "Pensar en quien llega nuevo", text: "Qué hacen, quién atiende, cómo trabajan y cómo pedir cita: esas preguntas ordenan lo que se ve primero." },
+      { title: "Un universo propio", text: "Fotografía, textos y composición hablan del mismo negocio que alguien encuentra al cruzar la puerta." },
+      { title: "Preparado para crecer", text: "La compraventa y el merchandising quedaron desarrollados y ocultos hasta que el cliente quiera activarlos." },
+    ],
+    views: ["Identidad","Web","Móvil"],
+  },
+  {
+    slug: "segundo-telon",
+    name: "Segundo Telón",
+    sector: "Alquiler de atrezo",
+    discipline: "Identidad / Web / Catálogo con reserva / Dosier",
+    categories: ["identity","digital"],
+    type: "concept",
+    image: "/casos/segundo-telon/a37.jpg",
+    wide: "/casos/segundo-telon/a37.jpg",
+    alt: "Escritorio de madera con teléfono de disco, máquina de escribir y lámpara",
+    accent: "#d92819",
+    background: "#ffffff",
+    lead: "Un almacén de atrezo que solo se podía conocer por fotos de móvil. Le hicimos una marca y una tienda de alquiler online.",
+    challenge: "Que una productora entienda el fondo sin visitar la nave.",
+    challengeMore: [
+      "Nos imaginamos a Inés, que lleva con dos personas más una nave con unas 3.000 piezas de atrezo. Hasta ahora, cada productora conocía el fondo por fotos sueltas enviadas por el móvil.",
+      {"quote":"«Quiero que una productora que no nos conoce entienda qué tenemos antes de comprar todo el atrezo para usarlo dos días. Y dejar claro que alquilamos.»"},
+      "Había una condición más: la web no podía dar más trabajo del que quitara. Y tenía que estar lista en diez semanas, antes de una ronda de visitas a productoras.",
+    ],
+    idea: "Una tienda online en la que no se compra nada.",
+    ideaMore: [
+      "Se busca, se elige, se marcan las fechas y se envía la solicitud, como al reservar un hotel. La marca nace del nombre: un II que es a la vez un segundo, un telón que se abre y una pausa para cambiar el decorado.",
+    ],
+    scope: ["Identidad visual","Diseño y desarrollo web","Catálogo con reserva por fechas","Versión móvil","Dosier para productoras"],
+    ficha: true,
+    decisions: [
+      { title: "Alquilar, no vender", text: "El botón dice «Reservar» y abre un calendario, como el de un hotel. En ningún sitio aparece un precio de compra." },
+      { title: "Fechas por pieza", text: "El teléfono se va cuatro días y la lámpara una semana. La solicitud las resume juntas, sin llenarse de calendarios." },
+      { title: "Una consulta que llega completa", text: "Proyecto, logística, piezas y referencias, en cuatro pasos. Menos correos de ida y vuelta." },
+      { title: "Una selección que lo dice", text: "El catálogo enseña una parte del fondo y termina invitando a preguntar por lo que no aparece." },
+    ],
+    views: ["Identidad","Web","Móvil"],
+  },
+  {
     slug: "nacar",
     name: "Nácar",
     sector: "Belleza",
@@ -115,36 +211,7 @@ export const projects = [
     ],
     scope: ["Dirección de arte", "Concepto de e-commerce", "Diseño de colección", "Composición de campaña"],
     views: ["Portada", "Colección", "Móvil"],
-  },
-  {
-    slug: "soy-de-moto",
-    name: "Soy de Moto",
-    sector: "Taller de motos",
-    discipline: "Diseño web / Dirección de arte / Desarrollo digital / IA",
-    categories: ["digital"],
-    type: "client",
-    image: "/casos/soy-de-moto/a11.jpg",
-    wide: "/casos/soy-de-moto/a11.jpg",
-    alt: "Moto naranja y negra en el taller de Soy de Moto",
-    accent: "#c94b00",
-    background: "#0f0d0c",
-    lead: "Soy de Moto acababa de abrir. Diseñamos su web desde cero y la publicamos en menos de una semana.",
-    challenge: "Una web nueva para un taller que acababa de abrir, en menos de una semana.",
-    challengeMore: [
-      "Cuando el propietario de Soy de Moto nos contactó, acababa de abrir el taller. Quería que la gente pudiera conocer el negocio, ver qué servicios ofrecían y pedir cita. También tenía planes para vender motos de segunda mano y lanzar merchandising. Nos pidió que construyéramos esas partes desde el principio, aunque todavía no fueran a estar disponibles para el público. Y había que hacerlo rápido: la web tenía que estar lista en menos de una semana.",
-    ],
-    idea: "Primero el taller. Lo demás, preparado para cuando toque.",
-    ideaMore: [
-      "Una web que presenta quiénes son antes de pedir nada, con los servicios en primer plano y la cita siempre al alcance.",
-    ],
-    scope: ["Arquitectura de la web","Dirección de arte","Prototipado","Producción visual","Desarrollo y publicación"],
-    ficha: true,
-    decisions: [
-      { title: "Pensar en quien llega nuevo", text: "Qué hacen, quién atiende, cómo trabajan y cómo pedir cita: esas preguntas ordenan lo que se ve primero." },
-      { title: "Un universo propio", text: "Fotografía, textos y composición hablan del mismo negocio que alguien encuentra al cruzar la puerta." },
-      { title: "Preparado para crecer", text: "La compraventa y el merchandising quedaron desarrollados y ocultos hasta que el cliente quiera activarlos." },
-    ],
-    views: ["Identidad","Web","Móvil"],
+    hidden: true,
   },
   {
     slug: "mara",
@@ -178,71 +245,7 @@ export const projects = [
     ],
     scope: ["Concepto de personaje", "Dirección visual", "Composición de campaña", "Adaptación de formatos"],
     views: ["Retrato", "Campaña", "Vertical"],
-  },
-  {
-    slug: "marcen-gt",
-    name: "MARCÉN GT",
-    sector: "Automoción",
-    discipline: "Estrategia / Copy / Dirección de arte / Campaña",
-    categories: ["campaign","identity"],
-    type: "concept",
-    image: "/casos/marcen-gt/a06.jpg",
-    wide: "/casos/marcen-gt/a06.jpg",
-    alt: "El MARCÉN GT tapado con una funda de satén burdeos",
-    accent: "#641f30",
-    background: "#ffffff",
-    lead: "Un gran turismo eléctrico que nadie había visto, en un mercado lleno de SUV. Le buscamos un sitio: delante.",
-    challenge: "Vender un coupé a quien ya tiene un SUV.",
-    challengeMore: [
-      "Nos imaginamos un encargo: MARCÉN, una marca nueva, lanza su primer modelo, el MARCÉN GT, un gran turismo eléctrico de dos puertas en burdeos. El coche ya estaba diseñado. Nos pedían todo lo demás: qué decir, a quién y cómo presentarlo.",
-      "El comprador tiene entre 35 y 55 años y viene del coche familiar. Sabe lo que es práctico. Lo que no sabe es que echa de menos conducir algo que le apetezca.",
-      "El MARCÉN GT tiene dos puertas y cuatro plazas justas. No gana en maletero ni en asientos. Así que no podíamos venderlo por lo que tiene, sino por cómo te hace sentir: un poco por delante del resto.",
-    ],
-    idea: "Delante se está mejor.",
-    ideaMore: [
-      "Trabajamos dos territorios creativos, los llevamos a cartel y, al final, le dimos la vuelta a la campaña: antes de enseñar el coche, lo tapamos.",
-    ],
-    scope: ["Estrategia","Territorios creativos","Copy","Dirección de arte","Exterior","Lanzamiento"],
-    ficha: true,
-    decisions: [
-      { title: "El punto débil, a favor", text: "Dos puertas y plazas justas: en lugar de disimularlo, la campaña habla de ir delante." },
-      { title: "Antes de enseñarlo, taparlo", text: "El lanzamiento empieza con el coche bajo satén burdeos, el piloto encendido y una fecha." },
-      { title: "Un solo coche en cada imagen", text: "Fijamos unas vistas de estudio como referencia y descartamos las pruebas que lo convertían en otro." },
-    ],
-    views: ["Identidad","Web","Móvil"],
-  },
-  {
-    slug: "segundo-telon",
-    name: "Segundo Telón",
-    sector: "Alquiler de atrezo",
-    discipline: "Identidad / Web / Catálogo con reserva / Dosier",
-    categories: ["identity","digital"],
-    type: "concept",
-    image: "/casos/segundo-telon/a06.jpg",
-    wide: "/casos/segundo-telon/a06.jpg",
-    alt: "Escritorio de madera con teléfono de disco, máquina de escribir y lámpara",
-    accent: "#d92819",
-    background: "#ffffff",
-    lead: "Un almacén de atrezo que solo se podía conocer por fotos de móvil. Le hicimos una marca y una tienda de alquiler online.",
-    challenge: "Que una productora entienda el fondo sin visitar la nave.",
-    challengeMore: [
-      "Nos imaginamos a Inés, que lleva con dos personas más una nave con unas 3.000 piezas de atrezo. Hasta ahora, cada productora conocía el fondo por fotos sueltas enviadas por el móvil.",
-      {"quote":"«Quiero que una productora que no nos conoce entienda qué tenemos antes de comprar todo el atrezo para usarlo dos días. Y dejar claro que alquilamos.»"},
-      "Había una condición más: la web no podía dar más trabajo del que quitara. Y tenía que estar lista en diez semanas, antes de una ronda de visitas a productoras.",
-    ],
-    idea: "Una tienda online en la que no se compra nada.",
-    ideaMore: [
-      "Se busca, se elige, se marcan las fechas y se envía la solicitud, como al reservar un hotel. La marca nace del nombre: un II que es a la vez un segundo, un telón que se abre y una pausa para cambiar el decorado.",
-    ],
-    scope: ["Identidad visual","Diseño y desarrollo web","Catálogo con reserva por fechas","Versión móvil","Dosier para productoras"],
-    ficha: true,
-    decisions: [
-      { title: "Alquilar, no vender", text: "El botón dice «Reservar» y abre un calendario, como el de un hotel. En ningún sitio aparece un precio de compra." },
-      { title: "Fechas por pieza", text: "El teléfono se va cuatro días y la lámpara una semana. La solicitud las resume juntas, sin llenarse de calendarios." },
-      { title: "Una consulta que llega completa", text: "Proyecto, logística, piezas y referencias, en cuatro pasos. Menos correos de ida y vuelta." },
-      { title: "Una selección que lo dice", text: "El catálogo enseña una parte del fondo y termina invitando a preguntar por lo que no aparece." },
-    ],
-    views: ["Identidad","Web","Móvil"],
+    hidden: true,
   },
   {
     slug: "pulso",
@@ -276,10 +279,13 @@ export const projects = [
     ],
     scope: ["Sistema de identidad", "Cartelería conceptual", "Campaña visual", "Propuesta web"],
     views: ["Web", "Cartel", "Móvil"],
+    hidden: true,
   },
 ];
 
-export const featuredProjects = ["vyrk-r01", "nacar", "soy-de-moto", "mara", "marcen-gt", "segundo-telon", "pulso"].map((t) =>
+export const projects = allProjects.filter((p) => !p.hidden);
+
+export const featuredProjects = ["vyrk-r01", "marcen-gt", "soy-de-moto", "segundo-telon", "juana-brava"].map((t) =>
   projects.find((e) => e.slug === t),
 );
 
@@ -295,22 +301,22 @@ export const nextProject = (t) => projects[(projects.findIndex((e) => e.slug ===
 export const services = [
   {
     name: "Identidad y dirección de arte",
-    work: ["pulso", "marcen-gt", "segundo-telon"],
+    work: ["marcen-gt", "segundo-telon", "juana-brava"],
     text: "Concepto, identidad visual y campañas. Damos forma a la marca y al lenguaje que conecta todas sus piezas.",
   },
   {
     name: "Web y producto digital",
-    work: ["soy-de-moto", "segundo-telon", "nacar"],
+    work: ["soy-de-moto", "segundo-telon"],
     text: "Arquitectura, diseño y desarrollo de webs, tiendas y experiencias digitales. De la primera idea a la puesta en marcha.",
   },
   {
     name: "Contenido y posicionamiento",
-    work: ["nacar", "vyrk-r01"],
+    work: ["vyrk-r01", "juana-brava"],
     text: "Estrategia editorial, textos y producción audiovisual. Contenidos conectados con SEO, búsqueda y campañas.",
   },
   {
     name: "IA y automatización",
-    work: ["mara"],
+    work: ["vyrk-r01", "marcen-gt"],
     text: "Imagen generativa, personajes virtuales y asistentes. Conectamos las herramientas digitales con el trabajo diario.",
   },
 ];

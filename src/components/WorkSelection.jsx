@@ -10,7 +10,7 @@ import { PORTFOLIO_END_EVENT, PORTFOLIO_LEAVE_EVENT } from "../lib/portfolioFlig
  * izquierda como el resto de la página, cada uno con su nombre, lo que hicimos y el sector. Paralaje contenido, como en las webs de
  * estudio de referencia:
  *  - cada foto se desliza un poco dentro de su marco al hacer scroll;
- *  - la columna derecha avanza algo más rápido que la izquierda.
+ *  - las dos columnas se desplazan en el mismo sentido (la derecha algo más), así se escalonan.
  *
  * «+ proyectos» mantiene SIEMPRE la transición de la portada: las fotos se recogen en un paquete junto al
  * enlace y vuelan a su sitio en Proyectos (PortfolioTransitions + portfolioFlight.js, que reconocen
@@ -18,16 +18,16 @@ import { PORTFOLIO_END_EVENT, PORTFOLIO_LEAVE_EVENT } from "../lib/portfolioFlig
  */
 const LEFT = [
   { slug: "vyrk-r01", variant: "wide" },
-  { slug: "mara", variant: "tall" },
+  { slug: "soy-de-moto", variant: "tall" },
 ];
 const RIGHT = [
-  { slug: "pulso", variant: "portrait" },
-  { slug: "nacar", variant: "square" },
+  { slug: "marcen-gt", variant: "portrait" },
+  { slug: "segundo-telon", variant: "wide" },
 ];
 // Desplazamiento de la columna derecha respecto a la izquierda (px por pantalla de scroll).
 const COLUMN_SPEED = 70;
 // Recorrido de cada foto dentro de su marco (% de su alto). La foto está ampliada para no dejar huecos.
-const IMAGE_TRAVEL = 6;
+const IMAGE_TRAVEL = 2.5;
 
 function Pick({ slug, variant }) {
   const p = projects.find((item) => item.slug === slug);
@@ -36,7 +36,7 @@ function Pick({ slug, variant }) {
     <li className={"work-pick work-pick--" + variant} data-project={p.slug}>
       <a className="work-pick__link" href={projectPath(p)}>
         <div className="work-pick__frame reveal">
-          <img className="work-pick__img" src={p.image} alt={p.alt || p.name} loading="lazy" />
+          <img className="work-pick__img" data-top={p.slug === "vyrk-r01" ? "" : undefined} src={p.image} alt={p.alt || p.name} loading="lazy" />
         </div>
         <div className="work-pick__caption reveal">
           <h3>{p.name}</h3>
@@ -56,6 +56,7 @@ export function WorkSelection() {
     const section = sectionRef.current;
     if (!section || matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const right = section.querySelector(".work-sel__col--right");
+    const left = section.querySelector(".work-sel__col--left");
     const images = [...section.querySelectorAll(".work-pick__img")];
     const narrow = matchMedia("(max-width: 760px)");
     let frame = 0;
@@ -67,11 +68,15 @@ export function WorkSelection() {
       // Columna derecha: algo más rápida que la página (en móvil, una sola columna, no se mueve).
       const sectionProgress = (box.top + box.height / 2 - vh / 2) / vh;
       right.style.transform = narrow.matches ? "" : `translate3d(0, ${(sectionProgress * COLUMN_SPEED).toFixed(1)}px, 0)`;
+      // Columna izquierda: el mismo movimiento que la derecha, algo más suave, para que las dos se muevan igual.
+      left.style.transform = narrow.matches ? "" : `translate3d(0, ${(sectionProgress * COLUMN_SPEED * 0.55).toFixed(1)}px, 0)`;
       // Cada foto, dentro de su marco: de -recorrido a +recorrido mientras cruza la pantalla.
       for (const img of images) {
         const r = img.parentElement.getBoundingClientRect();
         const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-        img.style.transform = `translate3d(0, ${(p * -IMAGE_TRAVEL).toFixed(2)}%, 0) scale(1.16)`;
+        // VYRK (la cabeza va pegada arriba): se amplía desde arriba y solo sube, para no cortarla de más.
+        const shift = img.dataset.top !== undefined ? -((p + 1) / 2) * IMAGE_TRAVEL * 2 : p * -IMAGE_TRAVEL;
+        img.style.transform = `translate3d(0, ${shift.toFixed(2)}%, 0) scale(1.06)`;
       }
     };
     const schedule = () => {

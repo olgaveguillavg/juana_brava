@@ -3231,7 +3231,7 @@ html[data-project-transition] .projects-float__center h2 { opacity: 0; transitio
 .work-pick--tall .work-pick__frame, .work-pick--portrait .work-pick__frame { aspect-ratio: 4 / 5; }
 .work-pick--square { width: 84%; }
 .work-pick--square .work-pick__frame { aspect-ratio: 1; }
-.work-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); will-change: transform; }
+.work-pick__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); will-change: transform; }
 .work-pick__caption { margin-top: 16px; display: grid; gap: 4px; }
 .work-pick__caption h3 { font-size: var(--fs-card); line-height: 1.08; letter-spacing: -.035em; font-weight: 400; transition: color .25s ease; }
 .work-pick__caption p { font-size: var(--fs-body); line-height: 1.4; }
@@ -3797,9 +3797,15 @@ html.has-ficha body::before { display: none; }
 
 
 /* Portada: la foto de VYRK R01 se ve entera de arriba abajo (sin el zoom del paralaje, que le cortaba la cabeza) */
-.work-pick__img[src*="vyrk-r01/v09"] { transform: none !important; object-position: 50% 0%; }
+.work-pick__img[src*="vyrk-r01/v09"] { transform-origin: 50% 0; object-position: 46% 0%; }
+/* Portada: encuadre de cada foto dentro de su cuadro */
+.work-pick__img[src*="soy-de-moto/a29"] { object-position: 8% 50%; }
+.work-pick__img[src*="segundo-telon/a37"] { object-position: 55% 50%; }
 
 /* Contacto: la foto del teléfono, centrada en la cara y el auricular */
 .jbce-aside-photo img[src*="contacto-telefono"] { object-position: 68% 35%; }
 /* MARCÉN GT en los listados: se ve más del coche (antes quedaba cortado por abajo) */
 img[src*="marcen-gt/a06"] { object-position: 50% 64% !important; }
+
+/* Portada: VYRK algo más contenida para que no se coma al resto (solo ordenador) */
+@media (min-width: 761px) { .work-sel__col--left .work-pick--wide { width: 82%; } }

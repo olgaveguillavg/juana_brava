@@ -352,3 +352,6 @@ main{overflow:clip;}
 .experience{padding-top:70px}
 .result h2{font-size:clamp(48px,13.6vw,74px)}
 }
+
+/* Portada en móvil: se ve el logo de la camiseta del mecánico */
+@media(max-width:800px){.hero-visual>img{object-position:9% 50%}}

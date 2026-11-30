@@ -8,7 +8,7 @@ export function FichaSoyDeMoto() {
         <section aria-labelledby="case-title" className="hero case-hero" id="inicio">
           {" "}
           <div className="hero-visual" id="hero-visual">
-            <img className="case-hero-image" alt="Moto naranja y negra en el taller de Soy de Moto, imagen de la portada de su web" fetchPriority="high" src="/casos/soy-de-moto/a11.jpg" />
+            <img className="case-hero-image" alt="Mecánico de Soy de Moto, con el logo en la camiseta, trabajando en una moto naranja y negra" fetchPriority="high" src="/casos/soy-de-moto/a29.jpg" />
           </div>
           <div className="hero-shade case-hero-shade">
           </div>
@@ -406,7 +406,7 @@ export function FichaSoyDeMoto() {
         {" "}
         <section className="result" id="resultado">
           <div className="result-image">
-            <img alt="Mecánico de Soy de Moto trabajando en el taller" loading="lazy" src="/casos/soy-de-moto/a29.jpg" />
+            <img alt="Moto naranja y negra en el taller de Soy de Moto" loading="lazy" src="/casos/soy-de-moto/a11.jpg" />
           </div>
           <div className="inner wrap">
             <h2 className="reveal">
