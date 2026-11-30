@@ -456,6 +456,7 @@ export function FichaVyrk() {
         {" "}
         {" "}
         <section className="end">
+          <img alt="La atleta corriendo sobre el agua entre tubos inflables, con el claim Pressure to Move" loading="lazy" src="/casos/vyrk-r01/cierre.jpg" />
           {" "}
           <div className="wrap">
             {" "}

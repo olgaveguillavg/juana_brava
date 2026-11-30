@@ -141,10 +141,12 @@ export function App({ initialRoute }) {
         <main id="contenido" className="case-page case-ficha" data-tone={ficha.header} style={{ "--case-accent": project.accent }}>
           <CaseReturn />
           <Ficha slug={project.slug} {...ficha}>
-            <div slot="dossier" className="ficha-dossier">
-              <CaseStory project={project} />
-              <CaseDecisions project={project} />
-            </div>
+            {project.challenge ? (
+              <div slot="dossier" className="ficha-dossier">
+                <CaseStory project={project} />
+                <CaseDecisions project={project} />
+              </div>
+            ) : null}
           </Ficha>
           <NextCase project={project} />
         </main>

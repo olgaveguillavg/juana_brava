@@ -22,7 +22,7 @@ const LEFT = [
 ];
 const RIGHT = [
   { slug: "marcen-gt", variant: "portrait" },
-  { slug: "segundo-telon", variant: "wide" },
+  { slug: "yara", variant: "portrait" },
 ];
 // Desplazamiento de la columna derecha respecto a la izquierda (px por pantalla de scroll).
 const COLUMN_SPEED = 70;
@@ -36,7 +36,7 @@ function Pick({ slug, variant }) {
     <li className={"work-pick work-pick--" + variant} data-project={p.slug}>
       <a className="work-pick__link" href={projectPath(p)}>
         <div className="work-pick__frame reveal">
-          <img className="work-pick__img" data-top={p.slug === "vyrk-r01" ? "" : undefined} src={p.image} alt={p.alt || p.name} loading="lazy" />
+          <img className="work-pick__img" data-top={p.slug === "vyrk-r01" || p.slug === "yara" ? "" : undefined} src={p.image} alt={p.alt || p.name} loading="lazy" />
         </div>
         <div className="work-pick__caption reveal">
           <h3>{p.name}</h3>

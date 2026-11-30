@@ -140,3 +140,11 @@ h2{line-height:1.18;letter-spacing:-.025em}
 .vy-collage{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;background:var(--soft)}
 .vy-collage--tall{display:none}
 @media(max-width:760px){.vy-collage--wide{display:none}.vy-collage--tall{display:block}}
+
+/* Portada a pantalla completa: en pantallas anchas se recorta por abajo, nunca la cabeza */
+.hero-r img{object-position:50% 0}
+/* Cierre con foto a pantalla completa, como en las demás fichas */
+.end{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.end>img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;filter:brightness(.38)}
+.end>.wrap{position:relative;z-index:2}
+.end .jb-vacio+.main{min-width:0}

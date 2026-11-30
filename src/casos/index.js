@@ -8,6 +8,7 @@ import { FichaMarcen } from "./FichaMarcen.jsx";
 import { FichaSegundoTelon } from "./FichaSegundoTelon.jsx";
 import { FichaSoyDeMoto } from "./FichaSoyDeMoto.jsx";
 import { FichaVyrk } from "./FichaVyrk.jsx";
+import { FichaYara } from "./FichaYara.jsx";
 import juanaBravaCss from "./juana-brava.css?inline";
 import { run as juanaBravaRun } from "./juana-brava.js";
 import marcenCss from "./marcen-gt.css?inline";
@@ -17,6 +18,8 @@ import { run as telonRun } from "./segundo-telon.js";
 import motoCss from "./soy-de-moto.css?inline";
 import { run as motoRun } from "./soy-de-moto.js";
 import vyrkCss from "./vyrk-r01.css?inline";
+import yaraCss from "./yara.css?inline";
+import { run as yaraRun } from "./yara.js";
 import { run as vyrkRun } from "./vyrk-r01.js";
 
 export const fichas = {
@@ -25,4 +28,5 @@ export const fichas = {
   "soy-de-moto": { Content: FichaSoyDeMoto, css: motoCss, run: motoRun, anchorOffset: 100, header: "light" },
   "marcen-gt": { Content: FichaMarcen, css: marcenCss, run: marcenRun, header: "light" },
   "segundo-telon": { Content: FichaSegundoTelon, css: telonCss, run: telonRun, header: "light" },
+  yara: { Content: FichaYara, css: yaraCss, run: yaraRun, header: "light" },
 };

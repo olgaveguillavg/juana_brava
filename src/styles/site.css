@@ -3809,3 +3809,9 @@ img[src*="marcen-gt/a06"] { object-position: 50% 64% !important; }
 
 /* Portada: VYRK algo más contenida para que no se coma al resto (solo ordenador) */
 @media (min-width: 761px) { .work-sel__col--left .work-pick--wide { width: 82%; } }
+/* VYRK como «siguiente proyecto»: se recorta por abajo, no la cabeza */
+.next-case-media img[src*="vyrk-r01/v09"] { object-position: 50% 0%; }
+/* Yara (retrato 4:5) en los recuadros 4:3 de listados y «siguiente proyecto»: se centra en la cara */
+.project-cover img[src*="yara/hero-nueva"], .next-case-media img[src*="yara/hero-nueva"], .work-pick__img[src*="yara/hero-nueva"], .archive-card img[src*="yara/hero-nueva"] { object-position: 50% 0%; }
+/* Yara en la portada: como VYRK, la cabeza va arriba; se amplía desde arriba para no cortarla */
+.work-pick__img[src*="yara/hero-nueva"] { transform-origin: 50% 0; }
