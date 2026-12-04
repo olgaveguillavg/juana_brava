@@ -1100,6 +1100,19 @@ function useAsset(assetId){
   }
   closeModal();render();
 }
+// Reduce las fotos antes de subirlas (máx. 2000 px de ancho, WebP): así la web carga rápido. Si no se puede, se sube la original.
+async function compressImage(file){
+  if(file.type==='image/gif'||file.type==='image/webp'&&file.size<350*1024)return file;
+  try{
+    const bitmap=await createImageBitmap(file);
+    const scale=Math.min(1,2000/bitmap.width);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));
+    return blob&&blob.type==='image/webp'&&blob.size<file.size?blob:file;
+  }catch{return file;}
+}
 async function uploadAsset(form){
   if(uploading||!activeUpload)return;
   const file=form.querySelector('#upload-file').files[0];
@@ -1113,7 +1126,8 @@ async function uploadAsset(form){
   const submit=form.querySelector('button[type=submit]');
   uploading=true;submit.disabled=true;
   try{
-    await api('/storage/v1/object/ideas/'+id,{method:'POST',headers:{'Content-Type':file.type},body:file});
+    const upload=kind==='image'?await compressImage(file):file;
+    await api('/storage/v1/object/ideas/'+id,{method:'POST',headers:{'Content-Type':upload.type},body:upload});
     await api('/rest/v1/archivos',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({id,tipo:kind,nombre:file.name,tamano:file.size})});
     data.assets.push({id,kind,name:file.name,size:file.size});
     uploading=false;

@@ -3815,3 +3815,19 @@ img[src*="marcen-gt/a06"] { object-position: 50% 64% !important; }
 .project-cover img[src*="yara/hero-nueva"], .next-case-media img[src*="yara/hero-nueva"], .work-pick__img[src*="yara/hero-nueva"], .archive-card img[src*="yara/hero-nueva"] { object-position: 50% 0%; }
 /* Yara en la portada: como VYRK, la cabeza va arriba; se amplía desde arriba para no cortarla */
 .work-pick__img[src*="yara/hero-nueva"] { transform-origin: 50% 0; }
+
+/* Ideas: las mismas animaciones que Proyectos. La foto se asienta al aparecer, se acerca un poco al pasar el
+   ratón, los filtros aparecen con la página y las primeras entradas llegan una detrás de otra. */
+.idx-row__media img, .idx-opinion__media img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+.idx-row:hover .idx-row__media img, .idx-row:focus-visible .idx-row__media img,
+.idx-opinion:hover .idx-opinion__media img, .idx-opinion:focus-visible .idx-opinion__media img { transform: scale(1.055); }
+[data-motion=ready] .idx-list .reveal.is-revealed .idx-row__media img,
+[data-motion=ready] .idx-list .reveal.is-revealed .idx-opinion__media img { animation: image-settle 1.05s .15s cubic-bezier(.22, 1, .36, 1) both; }
+[data-motion=ready] .idx-list > .reveal.is-revealed:nth-child(2) { animation-delay: .08s; }
+[data-motion=ready] .idx-list > .reveal.is-revealed:nth-child(3) { animation-delay: .16s; }
+[data-page-entry] .idx-filters { animation: bd-fade-in .65s var(--ease-out-bd, cubic-bezier(.22, 1, .36, 1)) .35s both; }
+@media (prefers-reduced-motion: reduce) {
+  .idx-row__media img, .idx-opinion__media img { transition: none; animation: none !important; }
+  .idx-row:hover .idx-row__media img, .idx-opinion:hover .idx-opinion__media img { transform: none; }
+  [data-page-entry] .idx-filters { animation: none; }
+}

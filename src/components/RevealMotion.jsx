@@ -12,13 +12,13 @@ export function RevealMotion() {
   return (
     useIsomorphicLayoutEffect(() => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const items = [...document.querySelectorAll(".reveal")];
       let frame = 0;
 
       const update = () => {
         frame = 0;
         const vh = window.innerHeight;
-        for (const el of items) {
+        // Se vuelven a buscar los elementos cada vez: los que se añaden después (filtros de Ideas…) también cuentan.
+        for (const el of document.querySelectorAll(".reveal")) {
           const r = el.getBoundingClientRect();
           const shown = el.classList.contains("is-revealed");
           if (!shown && r.top < vh * 0.94 && r.bottom > 0) el.classList.add("is-revealed");
@@ -34,6 +34,8 @@ export function RevealMotion() {
       // La entrada de la página solo vale unos instantes: así los cambios posteriores (vista lista, filtros…) no repiten el fundido.
       const entryTimer = setTimeout(() => delete document.documentElement.dataset.pageEntry, 2400);
       update();
+      const watcher = new MutationObserver(schedule);
+      watcher.observe(document.getElementById("app") ?? document.body, { childList: true, subtree: true });
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
 
@@ -52,6 +54,7 @@ export function RevealMotion() {
 
       return () => {
         clearTimeout(entryTimer);
+        watcher.disconnect();
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
         window.removeEventListener("scroll", u);

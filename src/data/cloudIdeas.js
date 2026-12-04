@@ -9,9 +9,19 @@ const CLOUD_URL = "https://jkksnyueshgqnjaodukj.supabase.co";
 const CLOUD_KEY = "sb_publishable_63Uodmg8t0ADdV3jplKUKg_CxjcztNW";
 const ZONE = "Europe/Madrid";
 
+// Imágenes que pesaban varios MB: la web guarda una copia ligera (public/ideas/<id>.webp) con la misma
+// calidad visible, y se usa en lugar de la original. Las que se suban desde el CMS ya se comprimen al subirlas.
+const LIGHT_COPIES = new Set(["8aed7ef2-38df-4a6f-ad0c-02d0072cfc05","09177122-ae52-426b-b11b-6cd9da9a48ac","68e74f8b-9745-4709-a1a4-7d254aac6410","cc9f5cf4-d911-43a1-a63c-5f8393c3b0fb"]);
+
 // Los archivos subidos desde el CMS llevan un identificador; las fotos propias de la web, su dirección.
 const fileUrl = (id) =>
-  !id ? "" : id.startsWith("/") ? id : CLOUD_URL + "/storage/v1/object/public/ideas/" + encodeURIComponent(id);
+  !id
+    ? ""
+    : id.startsWith("/")
+      ? id
+      : LIGHT_COPIES.has(id)
+        ? "/ideas/" + id + ".webp"
+        : CLOUD_URL + "/storage/v1/object/public/ideas/" + encodeURIComponent(id);
 
 const safeUrl = (raw) => {
   try {

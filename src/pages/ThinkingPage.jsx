@@ -12,14 +12,21 @@ const TYPES = {
   process: { label: "Proceso", filter: "Procesos", color: "#e5c8c8" },
 };
 
-function IdeaRow({ idea }) {
+// Las primeras fotos del listado se cargan en cuanto se abre la página; el resto, al acercarse.
+const imgProps = (index) => ({
+  loading: index < 4 ? "eager" : "lazy",
+  fetchPriority: index < 2 ? "high" : "auto",
+  decoding: "async",
+});
+
+function IdeaRow({ idea, index }) {
   const title = idea.title.replace(/\.$/, "");
   if (idea.type === "opinion") {
     const quote = idea.body.find((block) => block.type === "quote")?.text ?? idea.excerpt;
     return (
       <a className="idx-opinion reveal" href={ideaPath(idea)}>
         <span className="idx-opinion__media">
-          <img src={idea.image} alt="" loading="lazy" />
+          <img src={idea.image} alt="" {...imgProps(index)} />
         </span>
         <span className="idx-opinion__copy">
           <span className="idx-title idx-title--big">{title}</span>
@@ -38,7 +45,7 @@ function IdeaRow({ idea }) {
         <span className="idx-title">{title}</span>
       </span>
       <span className="idx-row__media">
-        <img src={idea.image} alt="" loading="lazy" />
+        <img src={idea.image} alt="" {...imgProps(index)} />
       </span>
       <span className="idx-row__copy">
         <span className="idx-text">{idea.excerpt}</span>
@@ -79,9 +86,10 @@ export function JBThinkingPage() {
             </button>
           ))}
         </div>
-        <section className="idx-list" aria-label="Entradas de Ideas">
-          {list.map((idea) => (
-            <IdeaRow key={idea.slug} idea={idea} />
+        {/* key={filter}: al cambiar de filtro la lista se monta de nuevo y sus entradas vuelven a animarse (si no, las que se repiten no se mueven). */}
+        <section key={filter} className="idx-list" aria-label="Entradas de Ideas">
+          {list.map((idea, index) => (
+            <IdeaRow key={idea.slug} idea={idea} index={index} />
           ))}
         </section>
       </main>
