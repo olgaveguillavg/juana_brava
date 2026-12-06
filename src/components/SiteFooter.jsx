@@ -110,6 +110,7 @@ export function SiteFooter({ signature = false }) {
               maxLength={3e3}
               placeholder="Qué quieres hacer y qué te gustaría conseguir…"
             />
+            <p style={{fontSize:"0.85rem",lineHeight:1.5}}>El archivo se crea en tu dispositivo. Si decides compartirlo con nosotras, trataremos tus datos para atender tu proyecto. Consulta la <a href="/legal/privacidad.html" style={{textDecoration:"underline"}}>política de privacidad</a>.</p>
             <button className="solid-link" type="submit">
               {"Descargar briefing "}
               <Arrow dir="s" />
