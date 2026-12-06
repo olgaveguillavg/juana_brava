@@ -6,6 +6,9 @@ const LINKS = [
   ["Estudio", "/estudio"],
   ["Ideas", "/ideas"],
   ["Contacto", "/contacto"],
+  ["Aviso legal", "/legal/aviso-legal.html"],
+  ["Privacidad", "/legal/privacidad.html"],
+  ["Cookies", "/legal/cookies.html"],
 ];
 
 function currentPath() {
