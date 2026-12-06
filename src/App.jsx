@@ -11,7 +11,7 @@ import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
 import { loadCloudIdeas } from "./data/cloudIdeas.js";
 import { projects } from "./data/projects.js";
-import { onRouteChange, parseRoute } from "./lib/router.js";
+import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
 import { startSmoothScroll } from "./lib/smoothScroll.js";
 import { CasePage } from "./pages/CasePage.jsx";
 import { JBContactPage } from "./pages/ContactPage.jsx";
@@ -38,6 +38,19 @@ function headerFor(path) {
   if (path === "/contacto") return { tone: "dark", active: "contact" };
   if (path === "/proyectos" || path.startsWith("/proyectos/")) return { tone: "dark", active: "projects" };
   return { tone: "dark", active: "" };
+}
+
+// Vuelve a una posición guardada. Se repite un instante después por si la página aún estaba creciendo.
+function restoreScroll(y) {
+  const apply = () => {
+    const lenis = window.__jbLenis;
+    lenis?.resize();
+    lenis?.scrollTo(y, { immediate: true, force: true });
+    window.scrollTo({ top: y, behavior: "instant" });
+  };
+  apply();
+  requestAnimationFrame(() => Math.abs(window.scrollY - y) > 2 && apply());
+  setTimeout(() => window.scrollY < y - 2 && apply(), 350);
 }
 
 function scrollToRoute(route, animated) {
@@ -73,10 +86,27 @@ export function App({ initialRoute }) {
 
   useEffect(() => {
     let lastHref = location.href;
-    const onHashChange = () => {
+    activateEntry();
+    // La posición de la página se va guardando mientras se baja o se sube.
+    let saveTimer = 0;
+    const onScroll = () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(rememberScroll, 150);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pagehide", rememberScroll);
+    const onHashChange = (event) => {
       // Un cambio de historial que no cambia la dirección (la ficha del proyecto) no mueve la página.
       if (location.href === lastHref) return;
       lastHref = location.href;
+      // Atrás o adelante del navegador: se guarda dónde estaba la página que se deja y se recupera la de destino.
+      const fromHistory = event?.type === "popstate";
+      if (fromHistory) {
+        clearTimeout(saveTimer);
+        rememberScroll();
+      }
+      activateEntry();
+      const saved = fromHistory ? rememberedScroll() : null;
       const next = parseRoute(window.location);
       const previous = current.current;
       const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -96,10 +126,17 @@ export function App({ initialRoute }) {
 
       // El contenido cambia al instante, debajo de la cortinilla; la entrada la resuelve el CSS.
       flushSync(() => setRoute(next));
-      scrollToRoute(next, samePage && !reduced);
+      if (saved !== null && !next.section) restoreScroll(saved);
+      else scrollToRoute(next, samePage && !reduced);
       shown.current = next;
     };
-    return onRouteChange(onHashChange);
+    const stop = onRouteChange(onHashChange);
+    return () => {
+      stop();
+      clearTimeout(saveTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", rememberScroll);
+    };
   }, []);
 
   useEffect(() => {

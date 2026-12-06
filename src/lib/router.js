@@ -46,11 +46,69 @@ export function parseRoute(loc = window.location) {
   };
 }
 
+/*
+ * Posición de cada página del historial. Al volver (atrás del navegador, o un enlace a la página de la que
+ * venías) la web se queda exactamente donde estabas, en lugar de subir arriba del todo. Cada entrada del
+ * historial lleva una clave (`jbKey`) y la página de la que se vino (`from`); las posiciones se guardan en
+ * la sesión del navegador.
+ */
+const SCROLL_STORE = "jb-scroll";
+let seq = Date.now();
+let activeKey = null;
+const scrollMemory = (() => {
+  try {
+    return JSON.parse(sessionStorage.getItem(SCROLL_STORE)) || {};
+  } catch {
+    return {};
+  }
+})();
+
+function entryKey() {
+  const state = history.state;
+  if (state?.jbKey) return state.jbKey;
+  const jbKey = String(++seq);
+  history.replaceState({ ...(state || {}), jbKey }, "", location.href);
+  return jbKey;
+}
+
+// Guarda la posición de la página que está en pantalla.
+export function rememberScroll() {
+  if (!activeKey) return;
+  scrollMemory[activeKey] = Math.round(window.scrollY);
+  try {
+    sessionStorage.setItem(SCROLL_STORE, JSON.stringify(scrollMemory));
+  } catch {}
+}
+
+// La entrada del historial que se muestra ahora pasa a ser la activa.
+export function activateEntry() {
+  activeKey = entryKey();
+}
+
+// Posición guardada de la entrada actual del historial (null si no se ha visitado antes).
+export function rememberedScroll() {
+  const key = history.state?.jbKey;
+  return key && Object.prototype.hasOwnProperty.call(scrollMemory, key) ? scrollMemory[key] : null;
+}
+
 // Cambia de página (o de apartado) sin recargar. `href`: "/estudio", "/estudio#equipo" o "#equipo".
+// Si el destino es la página de la que se vino, se vuelve atrás en el historial: así recupera su posición.
 export function go(href, { replace = false } = {}) {
   const url = new URL(href, location.href);
-  if (replace) history.replaceState(null, "", url);
-  else history.pushState(null, "", url);
+  const here = location.pathname + location.search;
+  const target = url.pathname + url.search;
+  if (!replace && !url.hash && target !== here && history.state?.from === target) {
+    rememberScroll();
+    history.back();
+    return;
+  }
+  if (replace) {
+    history.replaceState({ jbKey: history.state?.jbKey ?? String(++seq), from: history.state?.from }, "", url);
+  } else {
+    rememberScroll();
+    history.pushState({ jbKey: String(++seq), from: here }, "", url);
+  }
+  activeKey = history.state.jbKey;
   window.dispatchEvent(new Event(ROUTE_EVENT));
 }
 

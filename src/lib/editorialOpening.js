@@ -619,11 +619,14 @@ function JBEditorialOpening() {
         return;
       }
       const article = targetImage.closest(".archive-card");
-      // Make the corresponding item visible before computing the reverse FLIP.
-      article?.scrollIntoView({
-        block: "center",
-        behavior: "instant",
-      });
+      // La lista vuelve a donde estaba; solo si la tarjeta del proyecto no se ve, se centra en pantalla.
+      const box = article?.getBoundingClientRect();
+      if (box && (box.bottom < 0 || box.top > window.innerHeight)) {
+        article.scrollIntoView({
+          block: "center",
+          behavior: "instant",
+        });
+      }
       await nextFrame(signal);
       await readyImage(targetImage, signal, 1800).catch(() => {});
       if (signal.aborted) return;
