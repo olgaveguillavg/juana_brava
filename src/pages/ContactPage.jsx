@@ -172,6 +172,7 @@ export function JBContactPage() {
                     required
                   />
                 </label>
+                <p style={{fontSize:"0.85rem",lineHeight:1.5}}>Usamos los datos que nos envíes para responder a tu consulta y, cuando proceda, preparar una propuesta. El formulario abre tu aplicación de correo. Responsables propuestos: Olga Veguilla y Saray Cruz (Juana Brava). Puedes ejercer tus derechos en hola@juanabrava.com. Consulta la <a href="/legal/privacidad.html" style={{textDecoration:"underline"}}>política de privacidad</a>.</p>
                 <div className="jbce-form-send">
                   <p>
                     {FORMSPREE_ID
