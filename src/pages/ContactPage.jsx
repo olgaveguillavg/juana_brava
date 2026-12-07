@@ -4,11 +4,11 @@ import { useState } from "react";
 import { SlideText } from "../components/SlideText.jsx";
 
 /*
- * Envío directo con Formspree (plan gratuito, unos 50 mensajes al mes).
- * Pega aquí el código del formulario de formspree.io (lo que va después de /f/ en su dirección,
- * por ejemplo "xyzabcde"). Mientras esté vacío, el formulario abre la aplicación de correo.
+ * Envío directo con Web3Forms (gratis, 250 mensajes al mes): cada mensaje llega a hola@juanabrava.com.
+ * Pega aquí la clave de acceso que envía web3forms.com al crearla con ese correo. Es pública por diseño
+ * (solo sirve para enviar a ese correo). Mientras esté vacía, el formulario abre la aplicación de correo.
  */
-const FORMSPREE_ID = "";
+const WEB3FORMS_KEY = "026126fa-1e8e-465c-a824-1128bd6de782";
 
 const JB_CONTACT_DETAILS = {
   email: "hola@juanabrava.com",
@@ -53,16 +53,29 @@ export function JBContactPage() {
       "Mensaje:",
       description,
     ].join("\n");
-    if (FORMSPREE_ID) {
+    // Trampa para bots: un campo invisible que las personas no rellenan.
+    if (data.get("botcheck")) return;
+    if (WEB3FORMS_KEY) {
       setSending(true);
       setMessage("");
       try {
-        const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, _replyto: email, _subject: subject, asunto: topic, mensaje: description }),
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject,
+            from_name: "Web de Juana Brava",
+            replyto: email,
+            Nombre: name,
+            Email: email,
+            Asunto: topic || "Proyecto sin especificar",
+            Mensaje: description,
+            botcheck: false,
+          }),
         });
-        if (!res.ok) throw new Error(String(res.status));
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) throw new Error(String(res.status));
         form.reset();
         setMessage("¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.");
       } catch {
@@ -134,6 +147,8 @@ export function JBContactPage() {
           <section className="jbce-columns" aria-label="Formulario y vías de contacto">
             <div className="jbce-form-column">
               <form className="jbce-form" onSubmit={submit}>
+                {/* Invisible para las personas: si un bot lo marca, el mensaje no se envía. */}
+                <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
                 <div className="jbce-form-row">
                   <label>
                     <span>Nombre *</span>
@@ -174,7 +189,7 @@ export function JBContactPage() {
                 </label>
                 <div className="jbce-form-send">
                   <p>
-                    {FORMSPREE_ID
+                    {WEB3FORMS_KEY
                       ? "* Campos obligatorios."
                       : JB_CONTACT_DETAILS.newBusinessEmail
                       ? "* Campos obligatorios. Se abrirá tu correo con el mensaje listo para enviar."
