@@ -3,6 +3,7 @@
  * comportamiento (.js) en esta carpeta, sus archivos en public/casos/<proyecto>/ y su entrada aquí
  * y en `data/projects.js` (con `ficha: true`).
  */
+import "./fonts.css";
 import { FichaJuanaBrava } from "./FichaJuanaBrava.jsx";
 import { FichaMarcen } from "./FichaMarcen.jsx";
 import { FichaSegundoTelon } from "./FichaSegundoTelon.jsx";
