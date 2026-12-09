@@ -26,7 +26,7 @@ try {
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
-  await addPublishedIdeas();
+  await addPublishedIdeas({ strict: true });
 
   const org = { "@id": SITE + "/#organizacion" };
   const breadcrumb = (items) => ({
