@@ -8,7 +8,7 @@ import { PortfolioTransitions } from "./components/PortfolioTransitions.jsx";
 import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
-import { findIdea } from "./data/ideas.js";
+import { findIdea, ideas } from "./data/ideas.js";
 import { projects, projectTypeLabel } from "./data/projects.js";
 import { PAGES, articleMetadata, projectMetadata } from "./data/pageSeo.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
@@ -87,10 +87,18 @@ export function App({ initialRoute }) {
     };
     // Ideas needs current CMS data immediately. Elsewhere wait until after
     // load to avoid competing with the first viewport; navigation cancels the wait.
-    if (route.path === "/ideas" || route.path.startsWith("/ideas/")) { start(); return; }
-    const afterLoad = () => { timer = setTimeout(start, 1200); };
+    const isIdeas = route.path === "/ideas" || route.path.startsWith("/ideas/");
+    // A public build snapshot already supplies the initial view. If it is
+    // absent, fetch immediately; otherwise let the critical image load first.
+    if (isIdeas && (!ideas.length || (route.path !== "/ideas" && !findIdea(route.path.slice(7))))) {
+      start(); return;
+    }
+    const afterLoad = () => { clearTimeout(timer); timer = setTimeout(start, isIdeas ? 0 : 1200); };
     if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad, {once:true});
+    else {
+      window.addEventListener("load", afterLoad, {once:true});
+      if (isIdeas) timer = setTimeout(start, 1500);
+    }
     return () => { clearTimeout(timer); window.removeEventListener("load", afterLoad); };
   }, [route.path]);
 

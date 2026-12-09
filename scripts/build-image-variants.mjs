@@ -30,6 +30,22 @@ async function source(src){
  for await(const part of response.body){total+=part.byteLength;if(total>8*1024*1024)throw Error("Public image too large");parts.push(part)}
  return Buffer.concat(parts);
 }
+// Compare decoded pixels at original resolution. PSNR is a technical
+// guardrail, not a substitute for human comparison on the final screen.
+async function fullResolutionCandidate(input,initialQuality){
+ const baseline=await sharp(input).toColourspace("srgb").removeAlpha().raw().toBuffer();
+ for(const quality of [...new Set([initialQuality,90,88,86].filter(q=>q<=initialQuality))]){
+  const buffer=await sharp(input).keepIccProfile().webp({quality,effort:5}).toBuffer();
+  if(buffer.length>input.length*0.90)continue;
+  const decoded=await sharp(buffer).toColourspace("srgb").removeAlpha().raw().toBuffer();
+  if(decoded.length!==baseline.length)continue;
+  let sum=0;for(let i=0;i<baseline.length;i++){const d=baseline[i]-decoded[i];sum+=d*d}
+  const mse=sum/baseline.length;
+  const psnr=mse===0?100:10*Math.log10(255*255/mse);
+  if(psnr>=40)return {buffer,quality,psnr:Math.round(psnr*100)/100};
+ }
+ return null;
+}
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 const manifest={};const report=[];
 for(const [src,widths,quality] of inputs){
@@ -41,17 +57,24 @@ for(const [src,widths,quality] of inputs){
   const hash=createHash("sha256").update(input).digest("hex").slice(0,16);
   const variants=[];
   for(const w of [...new Set([...widths.map(n=>Math.min(n,meta.width)),meta.width])].sort((a,b)=>a-b)){
-   const buffer=await sharp(input,{limitInputPixels:40000000})
-     .resize({width:w,withoutEnlargement:true})
-     .keepIccProfile()
-     .webp(src.includes("logo-horizontal")?{lossless:true,effort:5}:{quality,effort:5})
-     .toBuffer();
+   let buffer,validation;
+   if(w===meta.width&&!meta.hasAlpha&&!src.includes("logo-horizontal")){
+    const candidate=await fullResolutionCandidate(input,quality);
+    if(!candidate)continue; // keep the original at full resolution
+    buffer=candidate.buffer;validation={quality:candidate.quality,psnr:candidate.psnr};
+   }else{
+    buffer=await sharp(input,{limitInputPixels:40000000})
+      .resize({width:w,withoutEnlargement:true})
+      .keepIccProfile()
+      .webp(src.includes("logo-horizontal")?{lossless:true,effort:5}:{quality,effort:5})
+      .toBuffer();
+   }
    if(buffer.length>=input.length)continue;
    const check=await sharp(buffer).metadata();
    if(check.width!==w||Math.abs(check.height-meta.height*w/meta.width)>1||Boolean(check.hasAlpha)!==Boolean(meta.hasAlpha))continue;
    const path="/_jb-media/"+hash+"-"+w+".webp";
    await writeFile("public"+path,buffer);
-   variants.push({src:path,width:w,bytes:buffer.length});
+   variants.push({src:path,width:w,bytes:buffer.length,...(validation||{})});
   }
   if(!variants.some(v=>v.width===meta.width))variants.push({src,width:meta.width,bytes:input.length});
   if(variants.some(v=>v.src!==src))manifest[src]={width:meta.width,height:meta.height,variants};
