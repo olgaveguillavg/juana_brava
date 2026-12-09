@@ -3,13 +3,17 @@
  * Cualquier cambio de página pasa por `go`, que actualiza la dirección y avisa a la web con el evento
  * ROUTE_EVENT (el historial del navegador, con atrás y adelante, avisa con «popstate»).
  */
+import { needsFichas,fichasReady,loadFichas } from "../casos/registry.js";
+import {createNavigationGate} from "./navigationGate.js";
 export const ROUTE_EVENT = "jb:route";
+const assetGate=createNavigationGate({requires:needsFichas,ready:fichasReady,load:loadFichas});
+if(typeof window!=="undefined")window.addEventListener("popstate",assetGate.cancel);
 
 const hashRouter = {
   push(href) {
     go(href);
   },
-  prefetch() {},
+  prefetch(href) { if(needsFichas(parseRoute(new URL(href,location.href)).path))return loadFichas().catch(()=>{}); },
 };
 
 export function useRouter() {
@@ -95,6 +99,12 @@ export function rememberedScroll() {
 // Si el destino es la página de la que se vino, se vuelve atrás en el historial: así recupera su posición.
 export function go(href, { replace = false } = {}) {
   const url = new URL(href, location.href);
+  return assetGate.run(parseRoute(url).path,()=>commitNavigation(url,replace),()=>{
+    // Native navigation keeps the prerendered fallback accessible if a chunk fails.
+    if(replace)location.replace(url.href);else location.assign(url.href);
+  });
+}
+function commitNavigation(url,replace) {
   const here = location.pathname + location.search;
   const target = url.pathname + url.search;
   if (!replace && !url.hash && target !== here && history.state?.from === target) {

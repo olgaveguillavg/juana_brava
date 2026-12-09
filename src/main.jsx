@@ -2,7 +2,8 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import { seedPublicIdeas } from "./data/publicIdeasSeed.js";
 import { JBEditorialOpening } from "./lib/editorialOpening.js";
-import { go } from "./lib/router.js";
+import { go, parseRoute } from "./lib/router.js";
+import {needsFichas,loadFichas} from "./casos/registry.js";
 import "./styles/site.css";
 
 // Direcciones antiguas con #! (por ejemplo juanabrava.com/#!/proyectos/mara) pasan a su dirección normal.
@@ -15,6 +16,7 @@ if (location.hash.startsWith("#!")) {
 // Use the public content already shipped with this page before React mounts.
 const seed = document.getElementById("jb-public-ideas");
 if (seed) { seedPublicIdeas(seed.textContent); seed.remove(); }
+function mountApp() {
 const appRoot = document.getElementById("app");
 // El texto estático del HTML (para lectores sin JavaScript) se retira antes de montar la web.
 appRoot.replaceChildren();
@@ -49,4 +51,18 @@ window.addEventListener(
   false,
 );
 
+// Prefetch only on intent; do not download all case layouts at startup.
+const prefetchCase=event=>{
+ const link=event.target?.closest?.("a[href]");
+ if(!link||link.download||link.target&&link.target!=="_self")return;
+ const url=new URL(link.href,location.href);
+ if(url.origin===location.origin&&needsFichas(parseRoute(url).path))loadFichas().catch(()=>{});
+};
+window.addEventListener("pointerover",prefetchCase,{passive:true});
+window.addEventListener("pointerdown",prefetchCase,{passive:true});
+window.addEventListener("focusin",prefetchCase);
 createRoot(appRoot).render(<App />);
+}
+if(needsFichas(parseRoute().path)){
+ loadFichas().then(mountApp).catch(()=>document.documentElement.classList.remove("js"));
+}else mountApp();

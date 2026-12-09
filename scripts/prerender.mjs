@@ -25,6 +25,8 @@ const jsonLd = (data) => '<script type="application/ld+json">' + JSON.stringify(
 // Omit lastmod until a reliable, per-page significant-change date is available.
 
 try {
+  const { loadFichas } = await vite.ssrLoadModule("/src/casos/registry.js");
+  await loadFichas();
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");

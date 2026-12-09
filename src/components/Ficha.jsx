@@ -7,7 +7,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { go } from "../lib/router.js";
 import { createPortal } from "react-dom";
-import "../casos/fonts.css";
 
 const useBrowserLayoutEffect = typeof window === "undefined" ? () => {} : useLayoutEffect;
 

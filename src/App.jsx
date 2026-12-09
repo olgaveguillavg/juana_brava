@@ -1,5 +1,5 @@
 import { Arrow } from "./components/Arrow.jsx";
-import { fichas } from "./casos/index.js";
+import { fichas } from "./casos/registry.js";
 import { Ficha } from "./components/Ficha.jsx";
 import { CaseDecisions, CaseReturn, CaseStory, NextCase } from "./components/CaseSections.jsx";
 import { Fragment, useEffect, useRef, useState } from "react";
