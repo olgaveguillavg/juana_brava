@@ -12,6 +12,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { AGENCY, PAGES, SITE, organizationSchema } from "./seo-data.mjs";
+import { makeBuildSnapshot } from "./indexnow-snapshot.mjs";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -26,7 +27,7 @@ try {
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
-  await addPublishedIdeas();
+  await addPublishedIdeas({ strict: true });
 
   const org = { "@id": SITE + "/#organizacion" };
   const breadcrumb = (items) => ({
@@ -81,6 +82,7 @@ try {
     pages.map((p) => '<li><a href="' + p.path + '">' + escapeHtml(p.title) + "</a></li>").join("") +
     "</ul></nav>";
 
+  const publicEntries = [];
   for (const page of pages) {
     const markup = renderToStaticMarkup(createElement(App, { initialRoute: { path: page.path, section: "" } }))
       // Las fotos de esta copia no deben descargarse para quien sí ve la web.
@@ -108,10 +110,11 @@ try {
       .replace(/<title>[^<]*<\/title>/, () => "<title>" + escapeHtml(page.title) + "</title>")
       .replace(/(<meta name="description" content=")[^"]*"/, (m, start) => start + escapeHtml(page.description) + '"')
       .replace("</head>", () => "    " + head + "\n  </head>")
-      .replace('<div id="app"></div>', () => '<div id="app"><div class="static">' + markup + nav + "</div></div>");
+      .replace('<div id="app"></div>', () => '<div id="app"><div class="static"><!-- jb-public-content:start -->' + markup + "<!-- jb-public-content:end -->" + nav + "</div></div>");
     const dir = "dist" + (page.path === "/" ? "" : page.path);
     await mkdir(dir, { recursive: true });
     await writeFile(dir + "/index.html", html);
+    publicEntries.push({url,html});
   }
 
   await writeFile(
@@ -142,6 +145,9 @@ try {
       section("Proyectos", pages.filter((p) => p.path.startsWith("/proyectos/"))) +
       section("Ideas (artículos)", pages.filter((p) => p.path.startsWith("/ideas/"))),
   );
+  const snapshot = makeBuildSnapshot(publicEntries);
+  await writeFile("dist/indexnow-snapshot.json", JSON.stringify(snapshot, null, 2) + "\n");
+  console.log("IndexNow snapshot: " + snapshot.pages.length + " public URLs (no submission)");
   console.log("SEO generado para " + pages.length + " páginas.");
 } finally {
   await vite.close();

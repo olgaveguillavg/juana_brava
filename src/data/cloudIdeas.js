@@ -154,17 +154,28 @@ function toNote(row) {
 }
 
 // `ideas` se actualiza en su sitio. Devuelve true si había notas publicadas.
-export async function addPublishedIdeas() {
+export async function addPublishedIdeas({ strict = false, fetcher = fetch } = {}) {
   try {
-    const res = await fetch(CLOUD_URL + "/rest/v1/ideas_publicas?select=*", { headers: { apikey: CLOUD_KEY } });
-    if (!res.ok) return false;
-    const notes = (await res.json()).filter((row) => row.contenido?.slug).map(toNote);
+    const res = await fetcher(CLOUD_URL + "/rest/v1/ideas_publicas?select=*", { headers: { apikey: CLOUD_KEY } });
+    if (!res.ok) throw new Error("CMS request failed");
+    const rows = await res.json();
+    if (!Array.isArray(rows)) throw new Error("Invalid CMS response");
+    if (strict) {
+      // This site currently has published articles and no local article fallback.
+      // An intentionally empty public collection needs a separate reviewed change.
+      const slugs = rows.map(row => row?.contenido?.slug);
+      if (!slugs.length || slugs.some(slug => typeof slug !== "string" || !/^[a-z0-9-]+$/.test(slug)) || new Set(slugs).size !== slugs.length) {
+        throw new Error("Empty or invalid public CMS collection");
+      }
+    }
+    const notes = rows.filter((row) => row.contenido?.slug).map(toNote);
     if (!notes.length) return false;
     const merged = [...notes, ...ideas.filter((local) => !notes.some((n) => n.slug === local.slug))];
     merged.sort((a, b) => b.iso.localeCompare(a.iso));
     ideas.splice(0, ideas.length, ...merged);
     return true;
   } catch {
+    if (strict) throw new Error("No se pudo verificar el contenido público del CMS: compilación cancelada.");
     // Sin conexión, la web sigue mostrando las notas incluidas en el código.
     return false;
   }

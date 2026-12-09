@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/indexnow-plan.test.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node --test tests/indexnow-plan.test.mjs tests/indexnow-snapshot.test.mjs tests/cloud-ideas-build.test.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
