@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/cloud-ideas-build.test.mjs tests/page-seo.test.mjs tests/public-ideas-seed.test.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node --test tests/cloud-ideas-build.test.mjs tests/page-seo.test.mjs tests/public-ideas-seed.test.mjs tests/responsive-images.test.mjs && node scripts/build-image-variants.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "sharp": "0.35.5"
   }
 }

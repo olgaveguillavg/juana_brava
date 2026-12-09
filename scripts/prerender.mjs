@@ -14,6 +14,7 @@ import { createServer } from "vite";
 import { AGENCY, PAGES, SITE, organizationSchema } from "./seo-data.mjs";
 import { articleMetadata, projectMetadata } from "../src/data/pageSeo.js";
 import { serializePublicIdeas } from "../src/data/publicIdeasSeed.js";
+import { criticalResourceHints } from "./critical-resource-hints.mjs";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -97,6 +98,7 @@ try {
     const head = [
       "<script>document.documentElement.classList.add('js')</script>",
       "<style>.js #app>.static{display:none}</style>",
+      criticalResourceHints(page.path,ideas),
       '<link rel="canonical" href="' + url + '" />',
       '<meta name="robots" content="index, follow, max-image-preview:large" />',
       '<meta property="og:site_name" content="' + AGENCY.name + '" />',

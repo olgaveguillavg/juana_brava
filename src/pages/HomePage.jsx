@@ -1,3 +1,4 @@
+import { responsiveImage,HERO_SRC,HERO_SIZES } from "../data/responsiveImages.js";
 import { HomeObjective } from "../components/HomeObjective.jsx";
 import { HomeTeam } from "../components/HomeTeam.jsx";
 import { ServicesShowcase } from "../components/ServicesShowcase.jsx";
@@ -16,7 +17,9 @@ export function HomePage() {
         <section className="hero" aria-label="El universo visual de Juana Brava">
           <img
             className="hero-image"
-            src="/brand/hero.jpg"
+            src={HERO_SRC}
+            {...responsiveImage(HERO_SRC,HERO_SIZES)}
+            loading="eager"
             alt="Campaña conceptual de Juana Brava: gafas rojas, chaqueta roja y blanca y cielo azul"
             width="1672"
             height="941"

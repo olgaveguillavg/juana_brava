@@ -1,3 +1,4 @@
+import { responsiveImage,IDEA_SIZES } from "../data/responsiveImages.js";
 import { useState } from "react";
 import { Arrow } from "../components/Arrow.jsx";
 import { FooterBar } from "../components/FooterBar.jsx";
@@ -12,10 +13,10 @@ const TYPES = {
   process: { label: "Proceso", filter: "Procesos", color: "#e5c8c8" },
 };
 
-// Las primeras fotos del listado se cargan en cuanto se abre la página; el resto, al acercarse.
+// Solo la primera foto compite por prioridad alta; las demás se cargan al acercarse.
 const imgProps = (index) => ({
-  loading: index < 4 ? "eager" : "lazy",
-  fetchPriority: index < 2 ? "high" : "auto",
+  loading: index === 0 ? "eager" : "lazy",
+  fetchPriority: index === 0 ? "high" : "auto",
   decoding: "async",
 });
 
@@ -26,7 +27,7 @@ function IdeaRow({ idea, index }) {
     return (
       <a className="idx-opinion reveal" href={ideaPath(idea)}>
         <span className="idx-opinion__media">
-          <img src={idea.image} alt="" {...imgProps(index)} />
+          <img src={idea.image} {...responsiveImage(idea.image,IDEA_SIZES)} alt="" {...imgProps(index)} />
         </span>
         <span className="idx-opinion__copy">
           <span className="idx-title idx-title--big">{title}</span>
@@ -45,7 +46,7 @@ function IdeaRow({ idea, index }) {
         <span className="idx-title">{title}</span>
       </span>
       <span className="idx-row__media">
-        <img src={idea.image} alt="" {...imgProps(index)} />
+        <img src={idea.image} {...responsiveImage(idea.image,IDEA_SIZES)} alt="" {...imgProps(index)} />
       </span>
       <span className="idx-row__copy">
         <span className="idx-text">{idea.excerpt}</span>

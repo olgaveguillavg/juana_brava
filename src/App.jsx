@@ -9,7 +9,6 @@ import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
-import { loadCloudIdeas } from "./data/cloudIdeas.js";
 import { projects, projectTypeLabel } from "./data/projects.js";
 import { PAGES, articleMetadata, projectMetadata } from "./data/pageSeo.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
@@ -76,9 +75,24 @@ export function App({ initialRoute }) {
 
   // Notas publicadas desde el CMS: cuando llegan, se vuelve a pintar Ideas.
   const [ideasVersion, setIdeasVersion] = useState(0);
+  const cloudStarted = useRef(false);
   useEffect(() => {
-    loadCloudIdeas(() => setIdeasVersion((v) => v + 1));
-  }, []);
+    let timer;
+    const start = () => {
+      if (cloudStarted.current) return;
+      cloudStarted.current = true;
+      import("./data/cloudIdeas.js")
+        .then(({loadCloudIdeas}) => loadCloudIdeas(() => setIdeasVersion(v => v + 1)))
+        .catch(() => { cloudStarted.current = false; setIdeasVersion(v => v + 1); });
+    };
+    // Ideas needs current CMS data immediately. Elsewhere wait until after
+    // load to avoid competing with the first viewport; navigation cancels the wait.
+    if (route.path === "/ideas" || route.path.startsWith("/ideas/")) { start(); return; }
+    const afterLoad = () => { timer = setTimeout(start, 1200); };
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, {once:true});
+    return () => { clearTimeout(timer); window.removeEventListener("load", afterLoad); };
+  }, [route.path]);
 
   useEffect(() => {
     let lastHref = location.href;
@@ -214,7 +228,7 @@ export function App({ initialRoute }) {
     <>
       <SiteHeader {...(ficha ? { tone: ficha.header, active: "projects" } : headerFor(route.path))} />
       <Fragment key={route.path}>{page}</Fragment>
-      <RevealMotion key={route.path + "-motion-" + ideasVersion} />
+      <RevealMotion key={route.path + "-motion"} />
       <PortfolioTransitions />
     </>
   );
