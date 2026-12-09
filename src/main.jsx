@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
+import { seedPublicIdeas } from "./data/publicIdeasSeed.js";
 import { JBEditorialOpening } from "./lib/editorialOpening.js";
 import { go } from "./lib/router.js";
 import "./styles/site.css";
@@ -11,6 +12,9 @@ if (location.hash.startsWith("#!")) {
   history.replaceState(null, "", (path || "/") + (section ? "#" + section : ""));
 }
 
+// Use the public content already shipped with this page before React mounts.
+const seed = document.getElementById("jb-public-ideas");
+if (seed) { seedPublicIdeas(seed.textContent); seed.remove(); }
 const appRoot = document.getElementById("app");
 // El texto estático del HTML (para lectores sin JavaScript) se retira antes de montar la web.
 appRoot.replaceChildren();
