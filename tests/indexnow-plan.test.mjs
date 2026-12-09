@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {planIndexNow} from "../scripts/indexnow-plan.mjs";
+const origin="https://www.juanabrava.com";
+const page=(path,n="a")=>({url:origin+path,hash:n.repeat(64)});
+const snapshot=(...pages)=>({origin,complete:true,pages:[page("/"),...pages]});
+test("no change means no URLs",()=>{const a=snapshot(page("/ideas/a"));assert.deepEqual(planIndexNow(a,a).urlList,[])});
+test("new, changed and removed only",()=>{const a=snapshot(page("/ideas/old"),page("/ideas/edit"),page("/ideas/same"));const b=snapshot(page("/ideas/new"),page("/ideas/edit","b"),page("/ideas/same"));const p=planIndexNow(a,b);assert.deepEqual(p.added,[origin+"/ideas/new"]);assert.deepEqual(p.changed,[origin+"/ideas/edit"]);assert.deepEqual(p.removed,[origin+"/ideas/old"]);assert.equal(p.urlList.length,3)});
+test("fails closed on incomplete snapshots",()=>{assert.throws(()=>planIndexNow({...snapshot(),complete:false},snapshot()));assert.throws(()=>planIndexNow(snapshot(),{origin,complete:true,pages:[]}))});
+test("rejects foreign, private, query, duplicate and malformed entries",()=>{for(const bad of [{url:"https://preview.vercel.app/ideas/a",hash:"a".repeat(64)},page("/cms.html"),page("/ideas/a?draft=1"),page("/"),{url:origin+"/ideas/a",hash:"not-a-hash"}])assert.throws(()=>planIndexNow(snapshot(),snapshot(bad)))});
