@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planDraftEdit} from '../scripts/assistant-cms-draft.mjs';
+const row={id:'fixture',actualizada_el:'2026-12-09T12:00:00Z',contenido:{title:'Antes',slug:'ficticio',blocks:[{kind:'text',html:'<p>Ficticio</p>'}]},publicada:{title:'Publicado'},programada:null,programada_para:null};
+const req={id:'fixture',expectedUpdatedAt:row.actualizada_el,changes:{title:'Después',seoDesc:'Descripción ficticia'}};
+test('draft-only preview preserves published row and blocks',()=>{const before=JSON.stringify(row);const p=planDraftEdit(row,req);assert.equal(p.mode,'dry-run');assert.equal(p.proposedContent.title,'Después');assert.deepEqual(p.proposedContent.blocks,row.contenido.blocks);assert.equal(p.proposedContent.slug,'ficticio');assert.equal(JSON.stringify(row),before);assert(!('publicada' in p));});
+test('rejects stale version and wrong target',()=>{assert.throws(()=>planDraftEdit(row,{...req,expectedUpdatedAt:'2026-12-08T12:00:00Z'}));assert.throws(()=>planDraftEdit(row,{...req,id:'other'}));});
+test('rejects scheduled publication',()=>{assert.throws(()=>planDraftEdit({...row,programada_para:'2026-12-10T12:00:00Z'},req));});
+test('rejects slug, blocks, published content, arbitrary HTML and prototype fields',()=>{for(const changes of [{slug:'otro'},{blocks:[]},{publicada:{}},{title:'<script>'},JSON.parse('{"__proto__":"bad"}')])assert.throws(()=>planDraftEdit(row,{...req,changes}));});
+test('unchanged values produce empty diff',()=>{assert.deepEqual(planDraftEdit(row,{...req,changes:{title:'Antes'}}).changes,[]);});
