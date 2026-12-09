@@ -1,6 +1,9 @@
 // GA4: basic consent mode, no tag or network request before explicit acceptance.
 // Preview deployments never send production measurements.
 export const MEASUREMENT_ID = "G-ZKFPJB1YKG";
+// Legal identity and privacy review pending: deliberate release lock.
+export const ANALYTICS_RELEASE_APPROVED = false;
+export const CONTACT_FORM_RELEASE_APPROVED = false;
 export const CONSENT_KEY = "jb.analytics.consent.v1";
 export const SETTINGS_EVENT = "jb:cookie-settings";
 const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
@@ -25,11 +28,11 @@ export function safePage(path) {
     /^(\/|\/(?:proyectos|ideas|estudio|contacto)|\/(?:ideas|proyectos)\/[a-z0-9-]+)$/.test(path)
     ? path : null;
 }
-export function createAnalytics(w, doc) {
+export function createAnalytics(w, doc, { releaseApproved = ANALYTICS_RELEASE_APPROVED } = {}) {
   let started = false, previous = null;
   const disabled = "ga-disable-" + MEASUREMENT_ID;
   w[disabled] = true;
-  const allowed = () => production(w) && readConsent(w) === "accepted";
+  const allowed = () => releaseApproved === true && production(w) && readConsent(w) === "accepted";
   function start() {
     if (!allowed()) return false;
     if (started) return !w[disabled];

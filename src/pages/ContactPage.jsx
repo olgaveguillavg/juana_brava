@@ -1,5 +1,5 @@
 import { Arrow } from "../components/Arrow.jsx";
-import { trackLead } from "../lib/analytics.js";
+import { CONTACT_FORM_RELEASE_APPROVED, trackLead } from "../lib/analytics.js";
 import { FooterBar } from "../components/FooterBar.jsx";
 import { useState } from "react";
 import { SlideText } from "../components/SlideText.jsx";
@@ -33,6 +33,7 @@ export function JBContactPage() {
   const [sending, setSending] = useState(false);
   async function submit(ev) {
     ev.preventDefault();
+    if (!CONTACT_FORM_RELEASE_APPROVED) return;
     const form = ev.currentTarget;
     const data = new FormData(form),
       name = String(data.get("name") || "").trim(),
@@ -148,7 +149,7 @@ export function JBContactPage() {
           </div>
           <section className="jbce-columns" aria-label="Formulario y vías de contacto">
             <div className="jbce-form-column">
-              <form className="jbce-form" onSubmit={submit}>
+              {CONTACT_FORM_RELEASE_APPROVED ? <form className="jbce-form" onSubmit={submit}>
                 {/* Invisible para las personas: si un bot lo marca, el mensaje no se envía. */}
                 <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: "none" }} />
                 <div className="jbce-form-row">
@@ -206,7 +207,7 @@ export function JBContactPage() {
                     {message}
                   </p>
                 ) : null}
-              </form>
+              </form> : <p className="jbce-status">El formulario está temporalmente desactivado mientras completamos la información de privacidad.</p>}
             </div>
             <aside className="jbce-aside">
               <figure className="jbce-aside-photo">

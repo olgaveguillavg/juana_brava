@@ -1,5 +1,5 @@
 import { Arrow } from "./Arrow.jsx";
-import { SETTINGS_EVENT } from "../lib/analytics.js";
+import { ANALYTICS_RELEASE_APPROVED, SETTINGS_EVENT } from "../lib/analytics.js";
 
 const LINKS = [
   ["Inicio", "/"],
@@ -31,7 +31,7 @@ export function FooterBar() {
           </a>
         ))}
       </nav>
-      <button type="button" className="jb-cookie-settings" onClick={() => window.dispatchEvent(new Event(SETTINGS_EVENT))}>Cookies</button>
+      {(ANALYTICS_RELEASE_APPROVED || (typeof window !== "undefined" && window.location.origin !== "https://www.juanabrava.com")) && <button type="button" className="jb-cookie-settings" onClick={() => window.dispatchEvent(new Event(SETTINGS_EVENT))}>Cookies</button>}
       <a className="footer-bar__top" href="#inicio">
         {"Volver arriba "}
         <Arrow dir="n" />
