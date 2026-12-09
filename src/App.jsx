@@ -10,7 +10,8 @@ import { SiteFooter } from "./components/SiteFooter.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
 import { loadCloudIdeas } from "./data/cloudIdeas.js";
-import { projects } from "./data/projects.js";
+import { projects, projectTypeLabel } from "./data/projects.js";
+import { PAGES, articleMetadata, projectMetadata } from "./data/pageSeo.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
 import { startSmoothScroll } from "./lib/smoothScroll.js";
 import { CasePage } from "./pages/CasePage.jsx";
@@ -21,12 +22,7 @@ import { JBStudioPage } from "./pages/StudioPage.jsx";
 import { NotePage } from "./pages/NotePage.jsx";
 import { JBThinkingPage } from "./pages/ThinkingPage.jsx";
 
-const PAGE_TITLES = {
-  "/proyectos": "Proyectos — Juana Brava",
-  "/ideas": "Ideas — Juana Brava",
-  "/estudio": "Estudio — Juana Brava",
-  "/contacto": "Contacto — Juana Brava",
-};
+const PAGE_METADATA = new Map(PAGES.map(page => [page.path, page]));
 
 // La cabecera es única y permanente: cambia de color y de enlace activo, pero nunca se vuelve a montar
 // ni se anima al cambiar de página (como en basicagency.com).
@@ -142,11 +138,17 @@ export function App({ initialRoute }) {
   useEffect(() => {
     const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
     const idea = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
-    document.title = project
-      ? project.name + " — Juana Brava"
-      : idea
-        ? idea.title.replace(/\.$/, "") + " — Juana Brava"
-        : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
+    const metadata = project ? projectMetadata(project, projectTypeLabel(project))
+      : idea ? articleMetadata(idea)
+      : PAGE_METADATA.get(route.path);
+    // Keep the prerendered article's metadata while its public CMS data loads.
+    if (metadata) {
+      document.title = metadata.title;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
+    } else if (!route.path.startsWith("/ideas/") || ideasVersion > 0) {
+      document.title = "Página no disponible — Juana Brava";
+      document.querySelector('meta[name="description"]')?.setAttribute("content", "");
+    }
 
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {

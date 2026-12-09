@@ -146,6 +146,8 @@ function toNote(row) {
     date: new Intl.DateTimeFormat("es-ES", { timeZone: ZONE, day: "numeric", month: "short", year: "numeric" }).format(at),
     title: c.title,
     excerpt: c.deck,
+    seoTitle: typeof c.seoTitle === "string" ? c.seoTitle.trim() : "",
+    seoDesc: typeof c.seoDesc === "string" ? c.seoDesc.trim() : "",
     image: fileUrl(c.cover),
     imageAlt: c.coverAlt,
     caption: c.coverCaption,

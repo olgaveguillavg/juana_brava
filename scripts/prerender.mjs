@@ -12,6 +12,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { AGENCY, PAGES, SITE, organizationSchema } from "./seo-data.mjs";
+import { articleMetadata, projectMetadata } from "../src/data/pageSeo.js";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -48,10 +49,10 @@ try {
           : [{ "@type": p.kind || "WebPage", "@id": SITE + p.path, url: SITE + p.path, name: p.title, description: p.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org }, breadcrumb([{ name: p.name, path: p.path }])],
     })),
     ...projects.map((p) => {
-      const description = (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
+      const { title, description } = projectMetadata(p, projectTypeLabel(p));
       return {
         path: "/proyectos/" + p.slug,
-        title: p.name + " — Juana Brava",
+        title,
         description,
         image: p.image,
         llms: projectTypeLabel(p) + ". " + p.sector + " · " + p.discipline + ". " + p.lead,
@@ -63,8 +64,7 @@ try {
     }),
     ...ideas.map((n) => ({
       path: "/ideas/" + n.slug,
-      title: n.title.replace(/\.$/, "") + " — Juana Brava",
-      description: n.excerpt,
+      ...articleMetadata(n),
       image: n.image,
       type: "article",
       llms: n.excerpt,
