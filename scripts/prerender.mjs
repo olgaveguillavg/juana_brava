@@ -19,7 +19,7 @@ const escapeHtml = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const absolute = (url) => (!url ? SITE + "/og.jpg" : url.startsWith("http") ? url : SITE + url);
 const jsonLd = (data) => '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
-const today = new Date().toISOString().slice(0, 10);
+// Omit lastmod until a reliable, per-page significant-change date is available.
 
 try {
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
@@ -54,7 +54,7 @@ try {
         title: p.name + " — Juana Brava",
         description,
         image: p.image,
-        llms: p.sector + " · " + p.discipline + ". " + p.lead,
+        llms: projectTypeLabel(p) + ". " + p.sector + " · " + p.discipline + ". " + p.lead,
         schema: [
           { "@type": "CreativeWork", "@id": SITE + "/proyectos/" + p.slug, url: SITE + "/proyectos/" + p.slug, name: p.name, headline: p.lead, description, genre: p.discipline, keywords: [p.sector, ...p.discipline.split(" / "), ...(p.scope || [])].join(", "), image: absolute(p.image), creator: org, inLanguage: "es-ES" },
           breadcrumb([{ name: "Proyectos", path: "/proyectos" }, { name: p.name, path: "/proyectos/" + p.slug }]),
@@ -120,7 +120,7 @@ try {
       pages
         .map(
           (p) =>
-            "  <url><loc>" + SITE + p.path + "</loc><lastmod>" + today + "</lastmod>" +
+            "  <url><loc>" + escapeHtml(SITE + p.path) + "</loc>" +
             (p.image ? "<image:image><image:loc>" + escapeHtml(absolute(p.image)) + "</image:loc></image:image>" : "") +
             "</url>",
         )
