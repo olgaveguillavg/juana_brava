@@ -1,0 +1,13 @@
+/* Scoped to the cookie notice; does not change the page or site layout. */
+.jb-cookie-notice{--jb-cookie-red:#9c2425;position:fixed;z-index:10000;bottom:1rem;left:1rem;right:1rem;max-width:760px;margin:auto;background:#fff;color:#26201d;border:1px solid var(--jb-cookie-red);border-radius:16px;box-shadow:0 10px 40px #0002;padding:clamp(16px,3vw,28px);font-size:14px;line-height:1.5;max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain}
+.jb-cookie-notice h2{font-family:Anton,sans-serif;font-size:clamp(24px,3.8vw,36px);text-transform:uppercase;font-weight:400;margin:0 0 10px;line-height:1.12;color:var(--jb-cookie-red)}
+.jb-cookie-notice p{margin:8px 0;color:inherit}
+.jb-cookie-notice summary{cursor:pointer;text-decoration:underline;width:fit-content}
+.jb-cookie-notice a{color:inherit;text-decoration:underline}
+.jb-cookie-actions{display:grid;grid-template-columns:1fr 1fr 1.65fr;gap:10px;margin-top:18px}
+.jb-cookie-actions button{background:#fff;color:var(--jb-cookie-red);border:1px solid var(--jb-cookie-red);border-radius:999px;font:inherit;font-weight:600;letter-spacing:.045em;text-transform:uppercase;font-size:12px;min-height:44px;padding:8px 12px;cursor:pointer}
+.jb-cookie-actions button:hover{background:#f9eeee}
+.jb-cookie-actions button:focus-visible,.jb-cookie-notice summary:focus-visible,.jb-cookie-settings:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.jb-cookie-settings{background:none;color:inherit;border:0;padding:0;cursor:pointer;font:inherit;text-decoration:underline}
+.jb-cookie-preview{font-size:12px;font-weight:600}
+@media(max-width:600px){.jb-cookie-actions{grid-template-columns:1fr 1fr}.jb-cookie-configure{grid-column:1/-1}}
