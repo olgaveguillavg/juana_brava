@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node --test tests/cloud-ideas-build.test.mjs tests/page-seo.test.mjs && vite build && node scripts/prerender.mjs",
+    "build": "node --test tests/cloud-ideas-build.test.mjs tests/page-seo.test.mjs tests/public-ideas-seed.test.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

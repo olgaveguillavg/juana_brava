@@ -156,23 +156,24 @@ function toNote(row) {
 }
 
 // `ideas` se actualiza en su sitio. Devuelve true si había notas publicadas.
-export async function addPublishedIdeas({ strict = false, fetcher = fetch } = {}) {
+export async function addPublishedIdeas({ strict = false, replacePublished = false, fetcher = fetch } = {}) {
   try {
     const res = await fetcher(CLOUD_URL + "/rest/v1/ideas_publicas?select=*", { headers: { apikey: CLOUD_KEY } });
     if (!res.ok) throw new Error("CMS request failed");
     const rows = await res.json();
     if (!Array.isArray(rows)) throw new Error("Invalid CMS response");
-    if (strict) {
+    if (strict || replacePublished) {
       // This site currently has published articles and no local article fallback.
       // An intentionally empty public collection needs a separate reviewed change.
       const slugs = rows.map(row => row?.contenido?.slug);
-      if (!slugs.length || slugs.some(slug => typeof slug !== "string" || !/^[a-z0-9-]+$/.test(slug)) || new Set(slugs).size !== slugs.length) {
+      if ((strict && !slugs.length) || slugs.some(slug => typeof slug !== "string" || !/^[a-z0-9-]+$/.test(slug)) || new Set(slugs).size !== slugs.length) {
         throw new Error("Empty or invalid public CMS collection");
       }
     }
     const notes = rows.filter((row) => row.contenido?.slug).map(toNote);
-    if (!notes.length) return false;
-    const merged = [...notes, ...ideas.filter((local) => !notes.some((n) => n.slug === local.slug))];
+    if (!notes.length && !replacePublished) return false;
+    // A successful public CMS response is authoritative, even if a note was withdrawn.
+    const merged = replacePublished ? notes : [...notes, ...ideas.filter((local) => !notes.some((n) => n.slug === local.slug))];
     merged.sort((a, b) => b.iso.localeCompare(a.iso));
     ideas.splice(0, ideas.length, ...merged);
     return true;
@@ -185,6 +186,6 @@ export async function addPublishedIdeas({ strict = false, fetcher = fetch } = {}
 
 // Avisa a la aplicación cuando termina la consulta, haya notas o no, para que vuelva a pintar.
 export async function loadCloudIdeas(onDone) {
-  await addPublishedIdeas();
+  await addPublishedIdeas({ replacePublished: true });
   onDone();
 }

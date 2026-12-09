@@ -13,6 +13,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { AGENCY, PAGES, SITE, organizationSchema } from "./seo-data.mjs";
 import { articleMetadata, projectMetadata } from "../src/data/pageSeo.js";
+import { serializePublicIdeas } from "../src/data/publicIdeasSeed.js";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -75,6 +76,7 @@ try {
     })),
   ];
 
+  const publicIdeasSeed = serializePublicIdeas(ideas);
   const template = await readFile("dist/index.html", "utf8");
   const nav =
     '<nav aria-label="Mapa de la web"><ul>' +
@@ -89,6 +91,9 @@ try {
       .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ')
       .replace(/<link rel="preload"[^>]*>/g, "");
     const url = SITE + page.path;
+    const seedScript = page.path === "/ideas" || page.path.startsWith("/ideas/")
+      ? '<script type="application/json" id="jb-public-ideas">' + publicIdeasSeed + "</script>"
+      : "";
     const head = [
       "<script>document.documentElement.classList.add('js')</script>",
       "<style>.js #app>.static{display:none}</style>",
@@ -108,7 +113,7 @@ try {
       .replace(/<title>[^<]*<\/title>/, () => "<title>" + escapeHtml(page.title) + "</title>")
       .replace(/(<meta name="description" content=")[^"]*"/, (m, start) => start + escapeHtml(page.description) + '"')
       .replace("</head>", () => "    " + head + "\n  </head>")
-      .replace('<div id="app"></div>', () => '<div id="app"><div class="static">' + markup + nav + "</div></div>");
+      .replace('<div id="app"></div>', () => '<div id="app"><div class="static">' + markup + nav + "</div></div>" + seedScript);
     const dir = "dist" + (page.path === "/" ? "" : page.path);
     await mkdir(dir, { recursive: true });
     await writeFile(dir + "/index.html", html);
