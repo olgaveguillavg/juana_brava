@@ -1,4 +1,6 @@
 import { Arrow } from "./components/Arrow.jsx";
+import { CookieConsent } from "./components/CookieConsent.jsx";
+import { trackPage } from "./lib/analytics.js";
 import { fichas } from "./casos/index.js";
 import { Ficha } from "./components/Ficha.jsx";
 import { CaseDecisions, CaseReturn, CaseStory, NextCase } from "./components/CaseSections.jsx";
@@ -148,6 +150,8 @@ export function App({ initialRoute }) {
         ? idea.title.replace(/\.$/, "") + " — Juana Brava"
         : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
 
+    if (project || idea || route.path === "/" || PAGE_TITLES[route.path]) trackPage(route.path);
+
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {
       const frame = requestAnimationFrame(() => scrollToRoute(route, false));
@@ -214,6 +218,7 @@ export function App({ initialRoute }) {
       <Fragment key={route.path}>{page}</Fragment>
       <RevealMotion key={route.path + "-motion-" + ideasVersion} />
       <PortfolioTransitions />
+      <CookieConsent path={project || note || route.path === "/" || PAGE_TITLES[route.path] ? route.path : null} />
     </>
   );
 }

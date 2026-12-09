@@ -1,0 +1,10 @@
+# GA4 — implementación en revisión (NO fusionar aún)
+ID público de medición: G-ZKFPJB1YKG. La etiqueta no se carga antes de aceptar. Las previews no envían datos. Solo mide páginas válidas y el evento generate_lead cuando Web3Forms confirma éxito; no envía campos de formulario. La aceptación/rechazo son equivalentes, revocables en el pie. Consentimiento de publicidad denegado.
+
+Antes de publicar:
+1. Completar y revisar aviso legal, privacidad y política de cookies con identidad legal real del responsable, tratamiento, base jurídica, destinatarios, transferencias, conservación, derechos y contacto. El aviso en preview es provisional; no declarar cumplimiento legal verificado. Confirmar otros scripts/cookies y proveedores, incluido Web3Forms.
+2. En GA4, desactivar medición mejorada (especialmente cambios de historial y formularios) para evitar duplicados y captura de URLs/campos; desactivar recogida de datos facilitados por usuarios, Google Signals y funciones publicitarias; revisar redacción de parámetros, retención y uso compartido. No vincular Ads automáticamente.
+3. Ejecutar node --test tests/analytics.test.mjs y npm run build. Revisar visualmente móvil/desktop, contraste, teclado y footer. Pruebas browser: no requests Google ni cookies _ga antes de aceptar o al rechazar; consentimiento persistente, retirada, varias pestañas, caducidad; confirmar solo una vista por ruta. Preview bloquea medición real; usar entorno de prueba aislado o mocks de navegador para comprobar red. No enviar formularios reales en pruebas.
+4. Confirmar el cambio con la agencia antes de producción. Verificar DebugView/tiempo real con una visita de prueba consentida; marcar generate_lead como evento clave; comprobar deduplicación y ausencia de PII. No activar Ads ni introducir costes.
+
+Referencias: https://support.google.com/analytics/answer/14009635 ; https://support.google.com/analytics/answer/12131703 ; https://www.aepd.es/preguntas-frecuentes/17-internet-y-redes-sociales/FAQ-1707-importancia-de-las-cookies-en-la-proteccion-de-datos

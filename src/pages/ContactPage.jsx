@@ -1,4 +1,5 @@
 import { Arrow } from "../components/Arrow.jsx";
+import { trackLead } from "../lib/analytics.js";
 import { FooterBar } from "../components/FooterBar.jsx";
 import { useState } from "react";
 import { SlideText } from "../components/SlideText.jsx";
@@ -76,6 +77,7 @@ export function JBContactPage() {
         });
         const result = await res.json().catch(() => ({}));
         if (!res.ok || !result.success) throw new Error(String(res.status));
+        trackLead();
         form.reset();
         setMessage("¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.");
       } catch {

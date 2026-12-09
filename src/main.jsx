@@ -3,6 +3,7 @@ import { App } from "./App.jsx";
 import { JBEditorialOpening } from "./lib/editorialOpening.js";
 import { go } from "./lib/router.js";
 import "./styles/site.css";
+import "./styles/cookie-consent.css";
 
 // Direcciones antiguas con #! (por ejemplo juanabrava.com/#!/proyectos/mara) pasan a su dirección normal.
 if (location.hash.startsWith("#!")) {
