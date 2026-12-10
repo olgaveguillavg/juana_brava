@@ -12,7 +12,11 @@
  *   { type: "swatches", colors }            muestrario de colores ({ name, hex, ink })
  *   { type: "steps", steps }                pasos numerados ({ title, text, src, alt })
  */
-export const ideas = [];
+// El prerender inserta una semilla mínima antes de cargar React. Así «Ideas» y cada artículo
+// aparecen en el primer render mientras se actualiza el CMS en segundo plano.
+const initialIdeas =
+  typeof window !== "undefined" && Array.isArray(window.__JB_IDEAS_SEED__) ? window.__JB_IDEAS_SEED__ : [];
+export const ideas = [...initialIdeas];
 
 export const findIdea = (slug) => ideas.find((n) => n.slug === slug);
 export const ideaPath = (n) => "/ideas/" + n.slug;
