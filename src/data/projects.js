@@ -21,6 +21,7 @@ const ARCHIVE_FILTERS = [
 const allProjects = [
   {
     slug: "juana-brava",
+    serviceHref: "/servicios/branding",
     name: "Juana Brava",
     sector: "Agencia creativa",
     discipline: "Identidad / Web / Campañas / Contenido / Dirección de arte",
@@ -53,6 +54,7 @@ const allProjects = [
   },
   {
     slug: "vyrk-r01",
+    serviceHref: "/servicios/branding",
     name: "VYRK R01",
     sector: "Calzado deportivo",
     discipline: "Estrategia / Dirección de arte / Campaña / IA",
@@ -86,6 +88,7 @@ const allProjects = [
   },
   {
     slug: "marcen-gt",
+    serviceHref: "/servicios/branding",
     name: "MARCÉN GT",
     sector: "Automoción",
     discipline: "Estrategia / Copy / Dirección de arte / Campaña",
@@ -118,6 +121,7 @@ const allProjects = [
   },
   {
     slug: "soy-de-moto",
+    serviceHref: "/servicios/diseno-web",
     name: "Soy de Moto",
     sector: "Taller de motos",
     discipline: "Diseño web / Dirección de arte / Desarrollo digital / IA",
@@ -148,6 +152,7 @@ const allProjects = [
   },
   {
     slug: "segundo-telon",
+    serviceHref: "/servicios/diseno-web",
     name: "Segundo Telón",
     sector: "Alquiler de atrezo",
     discipline: "Identidad / Web / Catálogo con reserva / Dosier",
@@ -181,6 +186,7 @@ const allProjects = [
   },
   {
     slug: "yara",
+    serviceHref: "/servicios/ia-automatizacion",
     name: "YARA",
     sector: "Moda, belleza y lifestyle",
     discipline: "Avatar IA",
