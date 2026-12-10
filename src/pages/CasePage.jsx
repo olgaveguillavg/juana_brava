@@ -1,4 +1,5 @@
 import { CaseExperience } from "../components/CaseExperience.jsx";
+import { RelatedServiceLink } from "../components/RelatedServiceLink.jsx";
 import { CaseDecisions, CaseReturn, CaseStory, NextCase } from "../components/CaseSections.jsx";
 import { SlideText } from "../components/SlideText.jsx";
 import { SiteFooter } from "../components/SiteFooter.jsx";
@@ -33,6 +34,7 @@ export function CasePage({ params: t }) {
           </div>
         </section>
         <CaseStory project={e} />
+        <RelatedServiceLink path={e.serviceHref} />
         <CaseDecisions project={e} note="Qué da sentido a la propuesta" />
         <figure className="case-campaign">
           <img src={e.wide} alt={e.alt} width="1900" height="760" loading="lazy" />
