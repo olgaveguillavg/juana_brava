@@ -288,6 +288,7 @@ export function JBStudioPage() {
   const serviceData = [
     {
       number: "01",
+      href: "/servicios/branding",
       name: "Identidad y dirección de arte",
       short: "Que tu marca tenga algo propio que decir. Y una manera inconfundible de decirlo.",
       detail: services[0].text,
@@ -297,6 +298,7 @@ export function JBStudioPage() {
     },
     {
       number: "02",
+      href: "/servicios/diseno-web",
       name: "Web y producto digital",
       short: "Experiencias que se sienten tan bien como funcionan.",
       detail: services[1].text,
@@ -306,6 +308,7 @@ export function JBStudioPage() {
     },
     {
       number: "03",
+      href: "/servicios/contenido-posicionamiento",
       name: "Contenido y posicionamiento",
       short: "Ideas que toman forma en palabras, imágenes y movimiento.",
       detail: services[2].text,
@@ -315,6 +318,7 @@ export function JBStudioPage() {
     },
     {
       number: "04",
+      href: "/servicios/ia-automatizacion",
       name: "IA y automatización",
       short: "Nuevas herramientas. El criterio sigue siendo nuestro.",
       detail: services[3].text,
@@ -474,6 +478,7 @@ export function JBStudioPage() {
                             <span key={x}>{x}</span>
                           ))}
                         </div>
+                        <a className="jbv2-service-cta" href={item.href}>Ver servicio <Arrow /></a>
                       </div>
                     </div>
                   </div>
