@@ -21,26 +21,6 @@ const absolute = (url) => (!url ? SITE + "/og.jpg" : url.startsWith("http") ? ur
 const jsonLd = (data) => '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
 const today = new Date().toISOString().slice(0, 10);
 
-// Semilla mínima para que React muestre desde el primer render lo que ya ha servido el prerender.
-// En el listado solo viajan los campos visibles; en una ficha, solo el artículo correspondiente.
-const clientIdeaSeed = (page) => {
-  if (page.path === "/ideas") {
-    return ideas.map((n) => ({
-      slug: n.slug,
-      type: n.type,
-      title: n.title,
-      excerpt: n.excerpt,
-      image: n.image,
-      body: (n.body || []).filter((block) => block.type === "quote").slice(0, 1),
-    }));
-  }
-  if (page.path.startsWith("/ideas/")) {
-    const slug = page.path.slice("/ideas/".length);
-    return ideas.filter((n) => n.slug === slug);
-  }
-  return [];
-};
-
 try {
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
@@ -49,6 +29,26 @@ try {
   const { servicePages } = await vite.ssrLoadModule("/src/data/servicePages.js");
   const { PAGE_META_OVERRIDES } = await vite.ssrLoadModule("/src/data/pageMetadata.js");
   await addPublishedIdeas();
+
+  // Semilla mínima para que React muestre desde el primer render lo que ya ha servido el prerender.
+  // En el listado solo viajan los campos visibles; en una ficha, solo el artículo correspondiente.
+  const clientIdeaSeed = (page) => {
+    if (page.path === "/ideas") {
+      return ideas.map((n) => ({
+        slug: n.slug,
+        type: n.type,
+        title: n.title,
+        excerpt: n.excerpt,
+        image: n.image,
+        body: (n.body || []).filter((block) => block.type === "quote").slice(0, 1),
+      }));
+    }
+    if (page.path.startsWith("/ideas/")) {
+      const slug = page.path.slice("/ideas/".length);
+      return ideas.filter((n) => n.slug === slug);
+    }
+    return [];
+  };
 
   const org = { "@id": SITE + "/#organizacion" };
   const breadcrumb = (items) => ({
