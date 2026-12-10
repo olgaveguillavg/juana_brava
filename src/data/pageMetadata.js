@@ -1,3 +1,12 @@
+export const IDEA_SERVICE_LINKS = {
+  "diferenciacion-de-marca-todas-iguales": "/servicios/branding",
+  "ia-criterio-y-direccion-de-arte": "/servicios/ia-automatizacion",
+  "juana-brava-nuestro-primer-cliente-dificil": "/servicios/branding",
+  "la-ia-no-nos-ha-quitado-el-trabajo-nos-ha-vuelto-mas-exigentes": "/servicios/ia-automatizacion",
+  "la-identidad-no-termina-en-el-logo": "/servicios/branding",
+  "webs-que-cuentan-antes-de-vender": "/servicios/diseno-web",
+};
+
 export const PAGE_META_OVERRIDES = {
   "/ideas/diferenciacion-de-marca-todas-iguales": {
     title: "Diferenciación de marca: cómo dejar de parecer iguales",
