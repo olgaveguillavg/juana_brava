@@ -26,6 +26,8 @@ try {
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
+  const { servicePages } = await vite.ssrLoadModule("/src/data/servicePages.js");
+  const { PAGE_META_OVERRIDES } = await vite.ssrLoadModule("/src/data/pageMetadata.js");
   await addPublishedIdeas();
 
   const org = { "@id": SITE + "/#organizacion" };
@@ -48,10 +50,11 @@ try {
           : [{ "@type": p.kind || "WebPage", "@id": SITE + p.path, url: SITE + p.path, name: p.title, description: p.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org }, breadcrumb([{ name: p.name, path: p.path }])],
     })),
     ...projects.map((p) => {
-      const description = (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
+      const path = "/proyectos/" + p.slug;
+      const description = PAGE_META_OVERRIDES[path]?.description || (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
       return {
-        path: "/proyectos/" + p.slug,
-        title: p.name + " — Juana Brava",
+        path,
+        title: PAGE_META_OVERRIDES[path]?.title || p.name + " — Juana Brava",
         description,
         image: p.image,
         llms: p.sector + " · " + p.discipline + ". " + p.lead,
@@ -61,10 +64,12 @@ try {
         ],
       };
     }),
-    ...ideas.map((n) => ({
-      path: "/ideas/" + n.slug,
-      title: n.title.replace(/\.$/, "") + " — Juana Brava",
-      description: n.excerpt,
+    ...ideas.map((n) => {
+      const path = "/ideas/" + n.slug;
+      return {
+      path,
+      title: PAGE_META_OVERRIDES[path]?.title || n.title.replace(/\.$/, "") + " — Juana Brava",
+      description: PAGE_META_OVERRIDES[path]?.description || n.excerpt,
       image: n.image,
       type: "article",
       llms: n.excerpt,
@@ -72,8 +77,20 @@ try {
         { "@type": "BlogPosting", "@id": SITE + "/ideas/" + n.slug, url: SITE + "/ideas/" + n.slug, headline: n.title.replace(/\.$/, ""), description: n.excerpt, datePublished: n.iso, image: absolute(n.image), author: org, publisher: org, articleSection: n.topic, inLanguage: "es-ES" },
         breadcrumb([{ name: "Ideas", path: "/ideas" }, { name: n.title.replace(/\.$/, ""), path: "/ideas/" + n.slug }]),
       ],
-    })),
+    };
+    }),
   ];
+
+  pages.push(...servicePages.map((page) => ({
+    ...page,
+    name: page.title.split(" | ")[0],
+    llms: page.intro,
+    schema: [
+      { "@type": "WebPage", "@id": SITE + page.path, url: SITE + page.path, name: page.title, description: page.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org },
+      { "@type": "Service", name: page.title.split(" | ")[0], description: page.description, serviceType: page.h1, provider: org, areaServed: [{ "@type": "City", name: "Barcelona" }, { "@type": "Country", name: "España" }] },
+      breadcrumb([{ name: "Servicios", path: "/estudio" }, { name: page.title.split(" | ")[0], path: page.path }]),
+    ],
+  })));
 
   const template = await readFile("dist/index.html", "utf8");
   const nav =
@@ -133,12 +150,13 @@ try {
     "dist/llms.txt",
     "# " + AGENCY.name + "\n\n> " + AGENCY.summary + "\n\n" + AGENCY.about + "\n" +
       "\n## Datos\n\n" +
-      "- Ubicación: " + AGENCY.city + ", España. Trabajamos con marcas de toda España y en remoto.\n" +
+      "- Ubicación: " + AGENCY.city + ", España. Trabajamos con marcas en Barcelona, en toda España y también en proyectos internacionales.\n" +
       "- Equipo: " + AGENCY.founders.map((f) => f.name + " (" + f.role.toLowerCase() + ")").join(" y ") + ".\n" +
       "- Contacto: " + AGENCY.email + " · " + AGENCY.phones.join(" · ") + " · " + SITE + "/contacto\n" +
       "- Redes: " + AGENCY.sameAs.join(" · ") + "\n" +
       "\n## Servicios\n\n" + AGENCY.services.map((s) => "- " + s.name + ": " + s.text).join("\n") + "\n" +
-      "\n## Páginas\n\n" + PAGES.map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
+      "\n## Páginas\n\n" + pages.filter((p) => p.path.startsWith("/servicios/")).map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
+      PAGES.map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
       section("Proyectos", pages.filter((p) => p.path.startsWith("/proyectos/"))) +
       section("Ideas (artículos)", pages.filter((p) => p.path.startsWith("/ideas/"))),
   );
