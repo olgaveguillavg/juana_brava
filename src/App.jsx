@@ -9,6 +9,9 @@ import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
+import { findServicePage } from "./data/servicePages.js";
+import { PAGE_META_OVERRIDES } from "./data/pageMetadata.js";
+import { ServicePage } from "./pages/ServicePage.jsx";
 import { loadCloudIdeas } from "./data/cloudIdeas.js";
 import { projects } from "./data/projects.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
@@ -26,6 +29,10 @@ const PAGE_TITLES = {
   "/ideas": "Ideas — Juana Brava",
   "/estudio": "Estudio — Juana Brava",
   "/contacto": "Contacto — Juana Brava",
+  "/servicios/branding": "Branding e identidad visual en Barcelona | Juana Brava",
+  "/servicios/diseno-web": "Diseño web y e-commerce en Barcelona | Juana Brava",
+  "/servicios/contenido-posicionamiento": "Contenido y SEO para marcas en Barcelona | Juana Brava",
+  "/servicios/ia-automatizacion": "IA generativa para marcas | Juana Brava Barcelona",
 };
 
 // La cabecera es única y permanente: cambia de color y de enlace activo, pero nunca se vuelve a montar
@@ -142,11 +149,14 @@ export function App({ initialRoute }) {
   useEffect(() => {
     const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
     const idea = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
-    document.title = project
-      ? project.name + " — Juana Brava"
-      : idea
-        ? idea.title.replace(/\.$/, "") + " — Juana Brava"
-        : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
+    const service = findServicePage(route.path);
+    document.title = PAGE_META_OVERRIDES[route.path]?.title ?? (service
+      ? service.title
+      : project
+        ? project.name + " — Juana Brava"
+        : idea
+          ? idea.title.replace(/\\.$/, "") + " — Juana Brava"
+          : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona"));
 
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {
@@ -158,6 +168,7 @@ export function App({ initialRoute }) {
 
   const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
   const note = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
+  const servicePage = findServicePage(route.path);
   // Los proyectos con ficha propia comparten la estructura de los casos (misma cabecera, «Proyectos»,
   // punto de partida, decisiones y siguiente proyecto) alrededor de su diseño. El color de la cabecera lo
   // marca la portada de cada ficha.
@@ -191,6 +202,8 @@ export function App({ initialRoute }) {
       </>
     ) : project ? (
       <CasePage params={{ slug: project.slug }} />
+    ) : servicePage ? (
+      <ServicePage page={servicePage} />
     ) : note ? (
       <NotePage note={note} />
     ) : route.path.startsWith("/ideas/") && ideasVersion === 0 ? (
