@@ -156,7 +156,7 @@ export function App({ initialRoute }) {
       : project
         ? project.name + " — Juana Brava"
         : idea
-          ? idea.title.replace(/\.$/, "") + " — Juana Brava"
+          ? (idea.seoTitle || idea.title.replace(/\.$/, "") + " — Juana Brava")
           : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona"));
 
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
