@@ -21,6 +21,26 @@ const absolute = (url) => (!url ? SITE + "/og.jpg" : url.startsWith("http") ? ur
 const jsonLd = (data) => '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
 const today = new Date().toISOString().slice(0, 10);
 
+// Semilla mínima para que React muestre desde el primer render lo que ya ha servido el prerender.
+// En el listado solo viajan los campos visibles; en una ficha, solo el artículo correspondiente.
+const clientIdeaSeed = (page) => {
+  if (page.path === "/ideas") {
+    return ideas.map((n) => ({
+      slug: n.slug,
+      type: n.type,
+      title: n.title,
+      excerpt: n.excerpt,
+      image: n.image,
+      body: (n.body || []).filter((block) => block.type === "quote").slice(0, 1),
+    }));
+  }
+  if (page.path.startsWith("/ideas/")) {
+    const slug = page.path.slice("/ideas/".length);
+    return ideas.filter((n) => n.slug === slug);
+  }
+  return [];
+};
+
 try {
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
@@ -101,6 +121,10 @@ try {
     "</ul></nav>";
 
   for (const page of pages) {
+    const ideaSeedScript =
+      '<script>window.__JB_IDEAS_SEED__ = ' +
+      JSON.stringify(clientIdeaSeed(page)).replace(/</g, "\\u003c") +
+      ';</script>';
     const markup = renderToStaticMarkup(createElement(App, { initialRoute: { path: page.path, section: "" } }))
       // Las fotos de esta copia no deben descargarse para quien sí ve la web.
       .replace(/<video[\s\S]*?<\/video>/g, "")
@@ -109,6 +133,7 @@ try {
       .replace(/<link rel="preload"[^>]*>/g, "");
     const url = SITE + page.path;
     const head = [
+      ideaSeedScript,
       "<script>document.documentElement.classList.add('js')</script>",
       "<style>.js #app>.static{display:none}</style>",
       '<link rel="canonical" href="' + url + '" />',
