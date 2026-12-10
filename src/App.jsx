@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 import { PortfolioTransitions } from "./components/PortfolioTransitions.jsx";
 import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
+import { RelatedServiceLink } from "./components/RelatedServiceLink.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
 import { findServicePage } from "./data/servicePages.js";
@@ -192,6 +193,7 @@ export function App({ initialRoute }) {
             {project.challenge ? (
               <div slot="dossier" className="ficha-dossier">
                 <CaseStory project={project} />
+                <RelatedServiceLink path={project.serviceHref} />
                 <CaseDecisions project={project} />
               </div>
             ) : null}
