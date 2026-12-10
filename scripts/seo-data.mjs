@@ -26,47 +26,7 @@ export const AGENCY = {
   ],
 };
 
-export const PAGES = [
-  {
-    path: "/",
-    name: "Inicio",
-    title: "Juana Brava · Agencia creativa en Barcelona",
-    description:
-      "Juana Brava es una agencia creativa en Barcelona: identidad de marca, dirección de arte, diseño web, contenido e IA para marcas que quieren diferenciarse.",
-  },
-  {
-    path: "/proyectos",
-    name: "Proyectos",
-    kind: "CollectionPage",
-    title: "Proyectos — Juana Brava",
-    description:
-      "Proyectos de Juana Brava, agencia creativa en Barcelona: identidad visual, webs, e-commerce, campañas, contenido y dirección de arte.",
-  },
-  {
-    path: "/estudio",
-    name: "Estudio",
-    kind: "AboutPage",
-    title: "Estudio — Juana Brava",
-    description:
-      "Conoce Juana Brava, estudio creativo en Barcelona formado por Olga Veguilla y Saray Cruz: identidad, diseño web, contenido e IA.",
-  },
-  {
-    path: "/ideas",
-    name: "Ideas",
-    kind: "CollectionPage",
-    title: "Ideas — Juana Brava",
-    description:
-      "Ideas de Juana Brava: notas, procesos y opiniones sobre marca, diseño web, contenido e inteligencia artificial.",
-  },
-  {
-    path: "/contacto",
-    name: "Contacto",
-    kind: "ContactPage",
-    title: "Contacto — Juana Brava",
-    description:
-      "Contacta con Juana Brava, agencia creativa en Barcelona. Cuéntanos tu proyecto de marca, web, contenido o IA.",
-  },
-];
+export { PAGES } from "../src/data/pageSeo.js";
 
 // Ficha de la agencia (schema.org): qué es, dónde está, quién la forma, qué hace y cómo contactar.
 export function organizationSchema() {
