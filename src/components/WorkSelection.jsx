@@ -1,3 +1,4 @@
+import { responsiveImage,WORK_SIZES } from "../data/responsiveImages.js";
 import { useEffect, useRef } from "react";
 import { projectPath, projects } from "../data/projects.js";
 import { PORTFOLIO_END_EVENT, PORTFOLIO_LEAVE_EVENT } from "../lib/portfolioFlight.js";
@@ -36,7 +37,7 @@ function Pick({ slug, variant }) {
     <li className={"work-pick work-pick--" + variant} data-project={p.slug}>
       <a className="work-pick__link" href={projectPath(p)}>
         <div className="work-pick__frame reveal">
-          <img className="work-pick__img" data-top={p.slug === "vyrk-r01" || p.slug === "yara" ? "" : undefined} src={p.image} alt={p.alt || p.name} loading="lazy" />
+          <img className="work-pick__img" data-top={p.slug === "vyrk-r01" || p.slug === "yara" ? "" : undefined} src={p.image} {...responsiveImage(p.image,WORK_SIZES)} alt={p.alt || p.name} loading="lazy" decoding="async" />
         </div>
         <div className="work-pick__caption reveal">
           <h3>{p.name}</h3>

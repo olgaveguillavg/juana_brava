@@ -8,9 +8,9 @@ import { PortfolioTransitions } from "./components/PortfolioTransitions.jsx";
 import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
-import { findIdea } from "./data/ideas.js";
-import { loadCloudIdeas } from "./data/cloudIdeas.js";
-import { projects } from "./data/projects.js";
+import { findIdea, ideas } from "./data/ideas.js";
+import { projects, projectTypeLabel } from "./data/projects.js";
+import { PAGES, articleMetadata, projectMetadata } from "./data/pageSeo.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
 import { startSmoothScroll } from "./lib/smoothScroll.js";
 import { CasePage } from "./pages/CasePage.jsx";
@@ -21,12 +21,7 @@ import { JBStudioPage } from "./pages/StudioPage.jsx";
 import { NotePage } from "./pages/NotePage.jsx";
 import { JBThinkingPage } from "./pages/ThinkingPage.jsx";
 
-const PAGE_TITLES = {
-  "/proyectos": "Proyectos — Juana Brava",
-  "/ideas": "Ideas — Juana Brava",
-  "/estudio": "Estudio — Juana Brava",
-  "/contacto": "Contacto — Juana Brava",
-};
+const PAGE_METADATA = new Map(PAGES.map(page => [page.path, page]));
 
 // La cabecera es única y permanente: cambia de color y de enlace activo, pero nunca se vuelve a montar
 // ni se anima al cambiar de página (como en basicagency.com).
@@ -80,9 +75,32 @@ export function App({ initialRoute }) {
 
   // Notas publicadas desde el CMS: cuando llegan, se vuelve a pintar Ideas.
   const [ideasVersion, setIdeasVersion] = useState(0);
+  const cloudStarted = useRef(false);
   useEffect(() => {
-    loadCloudIdeas(() => setIdeasVersion((v) => v + 1));
-  }, []);
+    let timer;
+    const start = () => {
+      if (cloudStarted.current) return;
+      cloudStarted.current = true;
+      import("./data/cloudIdeas.js")
+        .then(({loadCloudIdeas}) => loadCloudIdeas(() => setIdeasVersion(v => v + 1)))
+        .catch(() => { cloudStarted.current = false; setIdeasVersion(v => v + 1); });
+    };
+    // Ideas needs current CMS data immediately. Elsewhere wait until after
+    // load to avoid competing with the first viewport; navigation cancels the wait.
+    const isIdeas = route.path === "/ideas" || route.path.startsWith("/ideas/");
+    // A public build snapshot already supplies the initial view. If it is
+    // absent, fetch immediately; otherwise let the critical image load first.
+    if (isIdeas && (!ideas.length || (route.path !== "/ideas" && !findIdea(route.path.slice(7))))) {
+      start(); return;
+    }
+    const afterLoad = () => { clearTimeout(timer); timer = setTimeout(start, isIdeas ? 0 : 1200); };
+    if (document.readyState === "complete") afterLoad();
+    else {
+      window.addEventListener("load", afterLoad, {once:true});
+      if (isIdeas) timer = setTimeout(start, 1500);
+    }
+    return () => { clearTimeout(timer); window.removeEventListener("load", afterLoad); };
+  }, [route.path]);
 
   useEffect(() => {
     let lastHref = location.href;
@@ -142,11 +160,17 @@ export function App({ initialRoute }) {
   useEffect(() => {
     const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
     const idea = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
-    document.title = project
-      ? project.name + " — Juana Brava"
-      : idea
-        ? idea.title.replace(/\.$/, "") + " — Juana Brava"
-        : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
+    const metadata = project ? projectMetadata(project, projectTypeLabel(project))
+      : idea ? articleMetadata(idea)
+      : PAGE_METADATA.get(route.path);
+    // Keep the prerendered article's metadata while its public CMS data loads.
+    if (metadata) {
+      document.title = metadata.title;
+      document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
+    } else if (!route.path.startsWith("/ideas/") || ideasVersion > 0) {
+      document.title = "Página no disponible — Juana Brava";
+      document.querySelector('meta[name="description"]')?.setAttribute("content", "");
+    }
 
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {
@@ -212,7 +236,7 @@ export function App({ initialRoute }) {
     <>
       <SiteHeader {...(ficha ? { tone: ficha.header, active: "projects" } : headerFor(route.path))} />
       <Fragment key={route.path}>{page}</Fragment>
-      <RevealMotion key={route.path + "-motion-" + ideasVersion} />
+      <RevealMotion key={route.path + "-motion"} />
       <PortfolioTransitions />
     </>
   );

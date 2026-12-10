@@ -12,6 +12,10 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 import { AGENCY, PAGES, SITE, organizationSchema } from "./seo-data.mjs";
+import { articleMetadata, projectMetadata } from "../src/data/pageSeo.js";
+import { serializePublicIdeas } from "../src/data/publicIdeasSeed.js";
+import { criticalResourceHints } from "./critical-resource-hints.mjs";
+import { makeBuildSnapshot } from "./indexnow-snapshot.mjs";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -19,14 +23,14 @@ const escapeHtml = (value) =>
   String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const absolute = (url) => (!url ? SITE + "/og.jpg" : url.startsWith("http") ? url : SITE + url);
 const jsonLd = (data) => '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
-const today = new Date().toISOString().slice(0, 10);
+// Omit lastmod until a reliable, per-page significant-change date is available.
 
 try {
   const { App } = await vite.ssrLoadModule("/src/App.jsx");
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
-  await addPublishedIdeas();
+  await addPublishedIdeas({ strict: true });
 
   const org = { "@id": SITE + "/#organizacion" };
   const breadcrumb = (items) => ({
@@ -48,13 +52,13 @@ try {
           : [{ "@type": p.kind || "WebPage", "@id": SITE + p.path, url: SITE + p.path, name: p.title, description: p.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org }, breadcrumb([{ name: p.name, path: p.path }])],
     })),
     ...projects.map((p) => {
-      const description = (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
+      const { title, description } = projectMetadata(p, projectTypeLabel(p));
       return {
         path: "/proyectos/" + p.slug,
-        title: p.name + " — Juana Brava",
+        title,
         description,
         image: p.image,
-        llms: p.sector + " · " + p.discipline + ". " + p.lead,
+        llms: projectTypeLabel(p) + ". " + p.sector + " · " + p.discipline + ". " + p.lead,
         schema: [
           { "@type": "CreativeWork", "@id": SITE + "/proyectos/" + p.slug, url: SITE + "/proyectos/" + p.slug, name: p.name, headline: p.lead, description, genre: p.discipline, keywords: [p.sector, ...p.discipline.split(" / "), ...(p.scope || [])].join(", "), image: absolute(p.image), creator: org, inLanguage: "es-ES" },
           breadcrumb([{ name: "Proyectos", path: "/proyectos" }, { name: p.name, path: "/proyectos/" + p.slug }]),
@@ -63,8 +67,7 @@ try {
     }),
     ...ideas.map((n) => ({
       path: "/ideas/" + n.slug,
-      title: n.title.replace(/\.$/, "") + " — Juana Brava",
-      description: n.excerpt,
+      ...articleMetadata(n),
       image: n.image,
       type: "article",
       llms: n.excerpt,
@@ -75,12 +78,14 @@ try {
     })),
   ];
 
+  const publicIdeasSeed = serializePublicIdeas(ideas);
   const template = await readFile("dist/index.html", "utf8");
   const nav =
     '<nav aria-label="Mapa de la web"><ul>' +
     pages.map((p) => '<li><a href="' + p.path + '">' + escapeHtml(p.title) + "</a></li>").join("") +
     "</ul></nav>";
 
+  const publicEntries = [];
   for (const page of pages) {
     const markup = renderToStaticMarkup(createElement(App, { initialRoute: { path: page.path, section: "" } }))
       // Las fotos de esta copia no deben descargarse para quien sí ve la web.
@@ -89,9 +94,13 @@ try {
       .replace(/<img (?![^>]*loading=)/g, '<img loading="lazy" ')
       .replace(/<link rel="preload"[^>]*>/g, "");
     const url = SITE + page.path;
+    const seedScript = page.path === "/ideas" || page.path.startsWith("/ideas/")
+      ? '<script type="application/json" id="jb-public-ideas">' + publicIdeasSeed + "</script>"
+      : "";
     const head = [
       "<script>document.documentElement.classList.add('js')</script>",
       "<style>.js #app>.static{display:none}</style>",
+      criticalResourceHints(page.path,ideas),
       '<link rel="canonical" href="' + url + '" />',
       '<meta name="robots" content="index, follow, max-image-preview:large" />',
       '<meta property="og:site_name" content="' + AGENCY.name + '" />',
@@ -108,10 +117,11 @@ try {
       .replace(/<title>[^<]*<\/title>/, () => "<title>" + escapeHtml(page.title) + "</title>")
       .replace(/(<meta name="description" content=")[^"]*"/, (m, start) => start + escapeHtml(page.description) + '"')
       .replace("</head>", () => "    " + head + "\n  </head>")
-      .replace('<div id="app"></div>', () => '<div id="app"><div class="static">' + markup + nav + "</div></div>");
+      .replace('<div id="app"></div>', () => '<div id="app"><div class="static"><!-- jb-public-content:start -->' + markup + "<!-- jb-public-content:end -->" + nav + "</div></div>" + seedScript);
     const dir = "dist" + (page.path === "/" ? "" : page.path);
     await mkdir(dir, { recursive: true });
     await writeFile(dir + "/index.html", html);
+    publicEntries.push({url,html});
   }
 
   await writeFile(
@@ -120,7 +130,7 @@ try {
       pages
         .map(
           (p) =>
-            "  <url><loc>" + SITE + p.path + "</loc><lastmod>" + today + "</lastmod>" +
+            "  <url><loc>" + escapeHtml(SITE + p.path) + "</loc>" +
             (p.image ? "<image:image><image:loc>" + escapeHtml(absolute(p.image)) + "</image:loc></image:image>" : "") +
             "</url>",
         )
@@ -142,6 +152,9 @@ try {
       section("Proyectos", pages.filter((p) => p.path.startsWith("/proyectos/"))) +
       section("Ideas (artículos)", pages.filter((p) => p.path.startsWith("/ideas/"))),
   );
+  const snapshot = makeBuildSnapshot(publicEntries);
+  await writeFile("dist/indexnow-snapshot.json", JSON.stringify(snapshot, null, 2) + "\n");
+  console.log("IndexNow snapshot: " + snapshot.pages.length + " public URLs (no submission)");
   console.log("SEO generado para " + pages.length + " páginas.");
 } finally {
   await vite.close();
