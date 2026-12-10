@@ -1,6 +1,6 @@
 # Borrador SEO/GEO: páginas de servicio de Juana Brava
 
-**Estado:** propuesta de contenido para revisión. No forma parte del sitio publicado.  
+**Estado:** contenido implementado en una rama de revisión para validar antes de publicar. No forma parte del sitio publicado.  
 **Mercado e idioma:** Barcelona y España · español.  
 **Base factual:** JB_02 Servicios, JB_03 Portfolio, JB_07 Growth, contenido público del repositorio y auditoría OpenSEO del 09/12/2026.  
 **Límite de datos:** Search Console ofrece una muestra inicial muy pequeña y no valida volúmenes de búsqueda. Las consultas de cada página son hipótesis de intención comercial; no se atribuyen volumen, dificultad ni posición.
