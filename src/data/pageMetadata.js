@@ -16,6 +16,18 @@ export const PAGE_META_OVERRIDES = {
     title: "Dirección de arte con IA generativa: nuestro criterio",
     description: "Cómo integramos la IA generativa en la dirección de arte: criterio visual, selección de propuestas y decisiones creativas.",
   },
+  "/ideas/la-identidad-no-termina-en-el-logo": {
+    title: "La identidad de marca va más allá del logo",
+    description: "Tipografía, color e imágenes construyen una identidad reconocible en cada formato, incluso cuando el logo no aparece.",
+  },
+  "/ideas/webs-que-cuentan-antes-de-vender": {
+    title: "Diseño web para tiendas online | Juana Brava",
+    description: "Cómo usar imágenes, ritmo y jerarquía para contar una marca en la web. Segundo Telón muestra cómo combinar un catálogo de alquiler con escenas de uso.",
+  },
+  "/ideas/disenar-movimiento-con-intencion": {
+    title: "Animación web: movimiento con intención",
+    description: "Cómo el movimiento, las transiciones y la navegación pueden ayudar a entender el recorrido de una web.",
+  },
   "/ideas/la-ia-no-nos-ha-quitado-el-trabajo-nos-ha-vuelto-mas-exigentes": {
     title: "La IA no nos ha quitado el trabajo: nos exige más",
     description: "Qué cambia cuando la IA acelera la producción creativa: más opciones y más criterio para elegir.",
