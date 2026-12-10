@@ -7,7 +7,7 @@ export function ServicePage({ page }) {
       <main id="contenido" className="jb-service-page">
         <header className="jb-service-hero wrap">
           <nav className="jb-service-breadcrumb" aria-label="Ruta de navegación">
-            <a href="/">Inicio</a><span aria-hidden="true">/</span><span>Servicios</span>
+            <a href="/">Inicio</a><span aria-hidden="true">/</span><a href="/estudio#capacidades">Servicios</a>
           </nav>
           <p className="eyebrow">Juana Brava · Estudio creativo independiente de Barcelona</p>
           <h1>{page.h1}</h1>
