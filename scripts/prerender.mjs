@@ -66,17 +66,17 @@ try {
     }),
     ...ideas.map((n) => {
       const path = "/ideas/" + n.slug;
-      const title = PAGE_META_OVERRIDES[path]?.title || n.title.replace(/\.$/, "") + " — Juana Brava";
-      const description = PAGE_META_OVERRIDES[path]?.description || n.excerpt;
+      const title = PAGE_META_OVERRIDES[path]?.title || n.seoTitle || n.title.replace(/\.$/, "") + " — Juana Brava";
+      const description = PAGE_META_OVERRIDES[path]?.description || n.seoDescription || n.excerpt;
       return {
       path,
       title,
       description,
       image: n.image,
       type: "article",
-      llms: n.excerpt,
+      llms: n.geoSummary || n.excerpt,
       schema: [
-        { "@type": "BlogPosting", "@id": SITE + "/ideas/" + n.slug, url: SITE + "/ideas/" + n.slug, headline: n.title.replace(/\.$/, ""), description, datePublished: n.iso, image: absolute(n.image), author: org, publisher: org, articleSection: n.topic, inLanguage: "es-ES" },
+        { "@type": "BlogPosting", "@id": SITE + "/ideas/" + n.slug, url: SITE + "/ideas/" + n.slug, headline: n.title.replace(/\.$/, ""), description, abstract: n.geoSummary || n.excerpt, datePublished: n.iso, image: absolute(n.image), author: org, publisher: org, articleSection: n.topic, inLanguage: "es-ES" },
         breadcrumb([{ name: "Ideas", path: "/ideas" }, { name: n.title.replace(/\.$/, ""), path: "/ideas/" + n.slug }]),
       ],
     };
