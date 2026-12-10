@@ -16,6 +16,7 @@ import { articleMetadata, projectMetadata } from "../src/data/pageSeo.js";
 import { serializePublicIdeas } from "../src/data/publicIdeasSeed.js";
 import { criticalResourceHints } from "./critical-resource-hints.mjs";
 import { makeBuildSnapshot } from "./indexnow-snapshot.mjs";
+import { findService } from "../src/data/servicePages.js";
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom", logLevel: "error" });
 
@@ -49,6 +50,7 @@ try {
       schema:
         p.path === "/"
           ? [organizationSchema(), { "@type": "WebSite", "@id": SITE + "/#web", url: SITE + "/", name: AGENCY.name, inLanguage: "es-ES", publisher: org }]
+          : findService(p.path) ? [{ "@type":"WebPage", "@id": SITE+p.path, url:SITE+p.path, name:p.title, description:p.description, inLanguage:"es-ES", mainEntity:{"@id":SITE+p.path+"#servicio"} }, {"@type":"Service", "@id":SITE+p.path+"#servicio",name:p.name,description:p.description,provider:org,areaServed:{"@type":"Country",name:"España"},url:SITE+p.path}, breadcrumb([{name:"Estudio",path:"/estudio"},{name:p.name,path:p.path}])]
           : [{ "@type": p.kind || "WebPage", "@id": SITE + p.path, url: SITE + p.path, name: p.title, description: p.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org }, breadcrumb([{ name: p.name, path: p.path }])],
     })),
     ...projects.map((p) => {

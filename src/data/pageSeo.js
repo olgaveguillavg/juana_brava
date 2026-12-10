@@ -1,4 +1,5 @@
 // Shared public metadata for prerender and browser; no private fields.
+import {servicePages} from "./servicePages.js";
 export const PAGES = [
   {
     "path": "/",
@@ -34,6 +35,7 @@ export const PAGES = [
     "title": "Contacto · Cuéntanos tu proyecto — Juana Brava",
     "description": "Habla con Juana Brava sobre tu próximo proyecto de branding, diseño web, dirección de arte, contenido o inteligencia artificial. Trabajamos desde Barcelona."
   }
+  ,...servicePages.map(({path,name,title,description})=>({path,name,title,description,kind:"WebPage"}))
 ];
 export function articleMetadata(note){
  const text=v=>typeof v==="string"?v.trim():"";

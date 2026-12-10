@@ -1,6 +1,6 @@
 // Pure planning only: no HTTP, credentials, timers, database or deployment writes.
 const origin = "https://www.juanabrava.com";
-const allowed = /^(\/|\/(?:proyectos|estudio|ideas|contacto)|\/(?:ideas|proyectos)\/[a-z0-9-]+)$/;
+const allowed = /^(\/|\/(?:proyectos|estudio|ideas|contacto)|\/(?:ideas|proyectos)\/[a-z0-9-]+|\/servicios\/(?:branding|diseno-web|produccion-creativa-ia))$/;
 function validate(snapshot) {
   if (!snapshot || snapshot.complete !== true || snapshot.origin !== origin || !Array.isArray(snapshot.pages)) throw new TypeError("Expected complete verified production snapshot");
   const map = new Map();

@@ -3,6 +3,7 @@ import { FooterBar } from "../components/FooterBar.jsx";
 import { SlideText } from "../components/SlideText.jsx";
 import { useEffect, useRef, useState } from "react";
 import { services } from "../data/projects.js";
+import {servicePages} from "../data/servicePages.js";
 
 /* Studio-only editorial motion. All effects use existing assets and respect reduced motion. */
 function JBStudioMotion() {
@@ -467,6 +468,7 @@ export function JBStudioPage() {
                           <p>{item.detail}</p>
                         </div>
                       </div>
+                      {servicePages.filter(s=>s.studioIndex===j).map(s=><a key={s.path} className="jb-service-studio-link" href={s.path}>Conoce nuestro servicio de {s.name.toLowerCase()} <Arrow/></a>)}
                       <div className="jbv2-service-bottom">
                         <span>LO QUE EXPLORAMOS</span>
                         <div>

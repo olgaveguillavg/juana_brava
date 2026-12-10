@@ -18,6 +18,8 @@ import { JBContactPage } from "./pages/ContactPage.jsx";
 import { HomePage } from "./pages/HomePage.jsx";
 import { ProjectsPage } from "./pages/ProjectsPage.jsx";
 import { JBStudioPage } from "./pages/StudioPage.jsx";
+import { ServicePage } from "./pages/ServicePage.jsx";
+import { findService } from "./data/servicePages.js";
 import { NotePage } from "./pages/NotePage.jsx";
 import { JBThinkingPage } from "./pages/ThinkingPage.jsx";
 
@@ -27,7 +29,7 @@ const PAGE_METADATA = new Map(PAGES.map(page => [page.path, page]));
 // ni se anima al cambiar de página (como en basicagency.com).
 function headerFor(path) {
   if (path === "/") return { tone: "light", active: "home" };
-  if (path === "/estudio") return { tone: "dark", active: "studio" };
+  if (path === "/estudio" || path.startsWith("/servicios/")) return { tone: "dark", active: "studio" };
   if (path === "/ideas") return { tone: "light", active: "thinking" };
   if (path.startsWith("/ideas/")) return { tone: "light", active: "thinking" };
   if (path === "/contacto") return { tone: "dark", active: "contact" };
@@ -197,6 +199,8 @@ export function App({ initialRoute }) {
       <JBStudioPage />
     ) : route.path === "/contacto" ? (
       <JBContactPage />
+    ) : findService(route.path) ? (
+      <ServicePage service={findService(route.path)} />
     ) : ficha ? (
       <>
         <main id="contenido" className="case-page case-ficha" data-tone={ficha.header} style={{ "--case-accent": project.accent }}>

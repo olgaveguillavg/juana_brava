@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {PAGES,articleMetadata,projectMetadata} from "../src/data/pageSeo.js";
 import {PAGES as buildPages} from "../scripts/seo-data.mjs";
-test("prerender and client share the exact same five page definitions",()=>{
- assert.strictEqual(buildPages,PAGES);assert.equal(PAGES.length,5);
- assert.equal(new Set(PAGES.map(x=>x.title)).size,5);
- assert.equal(new Set(PAGES.map(x=>x.description)).size,5);
+test("prerender and client share the exact same eight page definitions",()=>{
+ assert.strictEqual(buildPages,PAGES);assert.equal(PAGES.length,8);
+ assert.equal(new Set(PAGES.map(x=>x.title)).size,8);
+ assert.equal(new Set(PAGES.map(x=>x.description)).size,8);
  assert(PAGES.every(x=>x.title.length<=75&&x.description.length<=170&&x.description.length>0));
 });
 test("published article SEO fields override display title and excerpt with safe fallbacks",()=>{

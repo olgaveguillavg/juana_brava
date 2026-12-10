@@ -1,0 +1,26 @@
+/* Scoped to new service pages. Existing global typography, spacing and colours. */
+.jb-service-page{background:#fff;color:var(--ink);padding:clamp(125px,14vw,200px) 0 var(--space-section);}
+.jb-service-page h1,.jb-service-page h2,.jb-service-page h3{margin:0;overflow-wrap:break-word}
+.jb-service-back{display:inline-flex;align-items:center;gap:12px;margin-bottom:clamp(36px,6vw,80px);color:inherit;text-decoration:none}
+.jb-service-kicker{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.jb-service-hero h1{font-size:clamp(52px,8.5vw,142px);letter-spacing:-.055em;line-height:.98;font-weight:400;max-width:15ch;margin:24px 0 42px}
+.jb-service-intro{font-size:clamp(29px,4vw,60px);line-height:1.08;letter-spacing:-.04em;max-width:23ch;margin-bottom:24px}
+.jb-service-summary{font-size:clamp(18px,2vw,26px);line-height:1.45;max-width:39ch}
+.jb-service-method,.jb-service-work,.jb-service-faq,.jb-service-next{padding-top:var(--space-section)}
+.jb-service-page h2{font-size:clamp(36px,5vw,74px);line-height:1.05;letter-spacing:-.04em;font-weight:400;max-width:18ch;margin-bottom:32px}
+.jb-service-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,5vw,80px);margin-top:50px}
+.jb-service-steps article{border-top:1px solid currentColor;padding-top:24px}
+.jb-service-steps h3,.jb-service-case h3{font-size:clamp(24px,3vw,42px);line-height:1.12;letter-spacing:-.035em;font-weight:400;margin-bottom:16px}
+.jb-service-steps p,.jb-service-case p,.jb-service-faq p{font-size:18px;line-height:1.55}
+.jb-service-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,80px)}
+.jb-service-case{display:block;color:inherit;text-decoration:none;min-width:0}
+.jb-service-case figure{margin:0 0 20px;aspect-ratio:4/3;overflow:hidden;background:var(--mist)}
+.jb-service-case img{width:100%;height:100%;object-fit:cover;display:block}
+.jb-service-case h3{margin:10px 0;display:flex;align-items:center;gap:14px}
+.jb-service-faq details{border-top:1px solid currentColor;padding:22px 0;max-width:800px}
+.jb-service-faq summary{font-size:clamp(20px,2vw,27px);cursor:pointer}
+.jb-service-faq p{padding:20px 0 0;max-width:62ch}
+.jb-service-related{display:flex;flex-wrap:wrap;gap:24px;margin-top:55px}
+.jb-service-related a,.jb-service-studio-link{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.jb-service-studio-link{margin:20px 0}
+@media(max-width:760px){.jb-service-steps,.jb-service-cases{grid-template-columns:1fr}.jb-service-page h2{margin-bottom:24px}.jb-service-related{flex-direction:column}.jb-service-hero h1{font-size:clamp(45px,11vw,74px)}}
