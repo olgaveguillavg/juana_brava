@@ -12,6 +12,7 @@
 - El prerender toma del CMS los títulos, descripciones y resúmenes GEO publicados, y los incorpora a los metadatos, `llms.txt` y schema.org.
 - Descripciones de servicios coherentes con el catálogo confirmado por Juana Brava; datos de servicio y autoría para facilitar atribución.
 - Cobertura textual de Barcelona, España y proyectos internacionales.
+- El HTML del listado de Ideas incluye una semilla mínima de contenido para que React muestre las entradas en el primer render mientras actualiza el CMS en segundo plano; en las fichas solo incluye el artículo correspondiente.
 
 ## Borrador preparado en el CMS
 
@@ -26,7 +27,8 @@ La vista previa del CMS muestra los cambios y la etiqueta **“Vista previa del 
 
 ## Mediciones y tareas que requieren acceso o consumo adicional
 
-- La auditoría Lighthouse disponible es del 9 de diciembre de 2026. Marcó estabilidad visual (CLS 0,595) y recursos JavaScript, CSS e imágenes en “Ideas”. No se han dado por corregidos esos problemas ni se ha vuelto a medir en una preview.
+- La última auditoría Lighthouse con métricas es del 9 de diciembre de 2026: en móvil, Inicio obtuvo rendimiento 85 y LCP 4,17 s; Ideas obtuvo rendimiento 60, LCP 4,53 s y CLS 0,595. Señaló JavaScript y CSS no usados, descarga de imágenes y recursos que bloquean el render. La semilla de Ideas está preparada para reducir el estado vacío inicial, pero el CLS posterior aún no se ha medido; optimización de imágenes, división de JavaScript y CSS siguen pendientes.
+- La preview Vercel del último commit está en estado READY. El endpoint de Ideas responde 200 y contiene el título y la semilla. Los proyectos Mara, Pulso y Nácar no figuran en sitemap y devuelven 404 con `noindex` en la preview.
 - No se ha conectado GA4 ni se han instalado etiquetas; la configuración de privacidad y consentimiento está pendiente.
 - No se han lanzado investigaciones de keywords, seguimiento de posiciones ni mediciones de visibilidad IA de OpenSEO porque consumen créditos. No se han activado campañas SEM.
 - Las solicitudes de indexación en Google deben hacerse solo después de aprobar, publicar y comprobar las páginas públicas.
