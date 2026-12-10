@@ -9,17 +9,20 @@
 - Títulos y descripciones concisos para las páginas con metadatos extensos detectados en la auditoría existente.
 - Enlaces contextuales entre Estudio, las páginas de servicio, proyectos y artículos de Ideas.
 - Inclusión de las nuevas páginas en el prerender estático, el sitemap y `llms.txt`.
+- El prerender toma del CMS los títulos, descripciones y resúmenes GEO publicados, y los incorpora a los metadatos, `llms.txt` y schema.org.
 - Descripciones de servicios coherentes con el catálogo confirmado por Juana Brava; datos de servicio y autoría para facilitar atribución.
 - Cobertura textual de Barcelona, España y proyectos internacionales.
 
-## Revisión pendiente en el CMS
+## Borrador preparado en el CMS
 
-La auditoría encontró una errata en la entradilla de **“Webs que cuentan antes de vender”**. El texto se obtiene del CMS conectado y no se cambia desde esta rama. Propuesta de corrección:
+Se corrigió la errata de la entradilla de **“Webs que cuentan antes de vender”** y se guardaron en borrador el título SEO, la respuesta GEO, la fuente del caso Segundo Telón y la fecha de revisión.
 
-- **Actual:** “Las estructuras, el ritmo y las jerarquías sin importantes para que una web se sienta como una publicación y no como un catálogo sin intención.”
-- **Sugerido:** “Las estructuras, el ritmo y las jerarquías son importantes para que una web se sienta como una publicación y no como un catálogo sin intención.”
+- **Entradilla:** “Las estructuras, el ritmo y las jerarquías son importantes para que una web se sienta como una publicación y no como un catálogo sin intención.”
+- **Título SEO:** “Diseño web para tiendas online | Juana Brava”
+- **Respuesta GEO:** explica cómo jerarquizar contenido y combinar ritmo e imágenes; enlaza el ejemplo publicado de Segundo Telón.
+- **Fecha de revisión:** 10/12/2026.
 
-La descripción SEO de esa URL en el código queda corregida, pero para que el texto visible también cambie hay que actualizar la entradilla del artículo en el CMS.
+La vista previa del CMS muestra los cambios y la etiqueta **“Vista previa del borrador”**. No se pulsó “Publicar cambios ahora”; el artículo público conserva su snapshot hasta que se apruebe y publique el borrador.
 
 ## Mediciones y tareas que requieren acceso o consumo adicional
 
@@ -30,4 +33,4 @@ La descripción SEO de esa URL en el código queda corregida, pero para que el t
 
 ## Límites de esta entrega
 
-No se ha cambiado producción, CMS, Search Console ni configuración de analítica. La auditoría y los datos de Search Console consultados son una línea base existente, no una prueba del rendimiento posterior a estos cambios. No se garantiza indexación, posición ni citación por asistentes de IA.
+Los cambios de código están en una rama de revisión; no se ha cambiado producción ni Search Console. El único cambio de CMS es el borrador descrito arriba; no cambia el snapshot publicado. La auditoría y los datos de Search Console consultados son una línea base existente, no una prueba del rendimiento posterior a estos cambios. No se garantiza indexación, posición ni citación por asistentes de IA.
