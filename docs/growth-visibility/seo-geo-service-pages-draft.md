@@ -44,10 +44,10 @@ Una identidad no termina en el logo. Tipografía, color, imagen, tono y direcci�
 Puede incluir concepto, identidad visual, dirección de arte y aplicaciones de marca. El alcance se define según el proyecto.
 
 **¿Trabajáis solo el logo?**  
-El servicio documentado abarca concepto e identidad visual. La marca se plantea como un lenguaje que se aplica en sus puntos de contacto.
+Diseñamos el logo y, además, desarrollamos la identidad visual que lo acompaña: concepto, tipografía, color, recursos gráficos y aplicaciones para que la marca se exprese con coherencia en sus distintos puntos de contacto.
 
 **¿Juana Brava trabaja desde Barcelona?**  
-Sí. Juana Brava es un estudio creativo independiente de Barcelona que trabaja con marcas y empresas en Barcelona y España.
+Sí. Juana Brava es un estudio creativo independiente de Barcelona que trabaja con marcas y empresas en Barcelona, España y de forma internacional.
 
 **CTA:** Cuéntanos qué estás construyendo.
 
@@ -71,7 +71,7 @@ Cada proyecto se plantea según su objetivo y contenido. La estructura, las jera
 **Preguntas frecuentes**
 
 **¿Diseñáis y desarrolláis la web?**  
-El servicio documentado incluye arquitectura, diseño y desarrollo de webs, tiendas online y experiencias digitales.
+Sí. Definimos la arquitectura, diseñamos la experiencia UX/UI y desarrollamos webs, tiendas online y experiencias digitales. Cuidamos que sean fáciles de recorrer y que su expresión visual mantenga la coherencia con la marca.
 
 **¿Hacéis e-commerce?**  
 Sí. El catálogo de servicios de Juana Brava incluye tiendas online. La solución y el alcance se concretan para cada proyecto.
@@ -104,10 +104,13 @@ No prometemos posiciones ni citas. Trabajamos sobre contenido útil, informació
 **Preguntas frecuentes**
 
 **¿Qué incluye el servicio de contenido?**  
-La oferta documentada incluye estrategia editorial, textos y producción audiovisual. El alcance se concreta para cada marca.
+Trabajamos la estrategia editorial y creamos contenidos para webs, redes sociales y campañas, además de textos y producción audiovisual. Definimos los formatos y el alcance según cada marca y canal.
 
 **¿Juana Brava ofrece SEO?**  
-El catálogo de servicios incluye posicionamiento SEO y contenidos conectados con búsqueda y campañas.
+Sí. Ofrecemos estrategia de contenidos y posicionamiento SEO para buscadores como Google y Bing, conectando los contenidos de la web con las búsquedas y campañas de cada marca.
+
+**¿Juana Brava ofrece GEO?**  
+Sí. Ofrecemos posicionamiento GEO para mejorar cómo se entiende y se puede encontrar el contenido de una marca en buscadores y asistentes de IA como ChatGPT, Claude y Gemini. Lo conectamos con la estrategia SEO y de contenidos. La visibilidad depende de cada plataforma y no se puede garantizar.
 
 **¿El SEO garantiza aparecer en una posición concreta?**  
 No. El trabajo puede mejorar la claridad, utilidad y capacidad de descubrimiento del contenido, pero ningún proveedor puede garantizar una posición.
