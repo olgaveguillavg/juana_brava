@@ -7,9 +7,9 @@ export const SITE = "https://www.juanabrava.com";
 export const AGENCY = {
   name: "Juana Brava",
   summary:
-    "Juana Brava es una agencia creativa en Barcelona especializada en identidad de marca, dirección de arte, diseño web, contenido e inteligencia artificial.",
+    "Juana Brava es un estudio creativo independiente de Barcelona que trabaja con marcas y empresas en Barcelona, España y de forma internacional.",
   about:
-    "Estudio creativo formado por Olga Veguilla y Saray Cruz. Creamos marcas con carácter y las llevamos a todos sus puntos de contacto: identidad visual, webs y tiendas online, campañas, contenidos y herramientas con IA.",
+    "Estudio creativo de Olga Veguilla y Saray Cruz. Desarrollamos branding, diseño de logotipo e identidad visual, dirección de arte, campañas, webs, tiendas online, aplicaciones y herramientas a medida como CMS, CRM y gestores de redes sociales; contenidos, SEO, GEO, IA generativa y automatización.",
   city: "Barcelona",
   email: "hola@juanabrava.com",
   phones: ["+34 635 706 837", "+34 696 859 131"],
@@ -19,10 +19,10 @@ export const AGENCY = {
     { name: "Saray Cruz", role: "Estrategia editorial y contenido" },
   ],
   services: [
-    { name: "Identidad y dirección de arte", text: "Concepto, identidad visual, branding y campañas." },
-    { name: "Diseño web y producto digital", text: "Arquitectura, diseño y desarrollo de webs, tiendas online y experiencias digitales." },
-    { name: "Contenido y posicionamiento", text: "Estrategia editorial, textos, producción audiovisual y SEO." },
-    { name: "IA y automatización", text: "Imagen generativa, personajes virtuales y asistentes con inteligencia artificial." },
+    { name: "Identidad y dirección de arte", text: "Diseño de logo e identidad visual: concepto, tipografía, color, recursos gráficos y aplicaciones; dirección de arte y campañas." },
+    { name: "Web, aplicaciones y producto digital", text: "Diseño y desarrollo de webs, tiendas online, aplicaciones y herramientas digitales. Arquitectura de información, UX/UI y soluciones a medida como CMS, CRM o gestores de redes sociales." },
+    { name: "Contenido y posicionamiento", text: "Estrategia editorial y contenido para webs, redes sociales y campañas, con textos y producción audiovisual; SEO en buscadores como Google y Bing, y GEO para respuestas de IA como ChatGPT, Claude, Gemini y otras herramientas." },
+    { name: "IA y automatización", text: "Imagen generativa, personajes virtuales y asistentes de IA; automatizaciones para reducir tareas repetitivas, conectar herramientas y agilizar procesos." },
   ],
 };
 
@@ -32,7 +32,7 @@ export const PAGES = [
     name: "Inicio",
     title: "Juana Brava · Agencia creativa en Barcelona",
     description:
-      "Juana Brava es una agencia creativa en Barcelona: identidad de marca, dirección de arte, diseño web, contenido e IA para marcas que quieren diferenciarse.",
+      "Estudio creativo independiente de Barcelona: branding, identidad visual, dirección de arte, diseño web, contenidos, SEO, GEO e IA para marcas.",
   },
   {
     path: "/proyectos",
@@ -46,9 +46,9 @@ export const PAGES = [
     path: "/estudio",
     name: "Estudio",
     kind: "AboutPage",
-    title: "Estudio — Juana Brava",
+    title: "Estudio creativo en Barcelona | Juana Brava",
     description:
-      "Conoce Juana Brava, estudio creativo en Barcelona formado por Olga Veguilla y Saray Cruz: identidad, diseño web, contenido e IA.",
+      "Somos Juana Brava, un estudio creativo de Barcelona. Branding y dirección de arte, diseño web, contenido, SEO, GEO e inteligencia artificial.",
   },
   {
     path: "/ideas",
@@ -95,6 +95,8 @@ export function organizationSchema() {
       "E-commerce",
       "Contenido de marca",
       "SEO",
+      "GEO (optimización para motores generativos)",
+      "UX/UI",
       "Inteligencia artificial generativa",
     ],
     hasOfferCatalog: {

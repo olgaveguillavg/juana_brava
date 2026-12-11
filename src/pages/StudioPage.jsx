@@ -2,7 +2,6 @@ import { Arrow } from "../components/Arrow.jsx";
 import { FooterBar } from "../components/FooterBar.jsx";
 import { SlideText } from "../components/SlideText.jsx";
 import { useEffect, useRef, useState } from "react";
-import { services } from "../data/projects.js";
 
 /* Studio-only editorial motion. All effects use existing assets and respect reduced motion. */
 function JBStudioMotion() {
@@ -288,37 +287,41 @@ export function JBStudioPage() {
   const serviceData = [
     {
       number: "01",
+      href: "/estudio#servicio-0",
       name: "Identidad y dirección de arte",
       short: "Que tu marca tenga algo propio que decir. Y una manera inconfundible de decirlo.",
-      detail: services[0].text,
-      labels: ["Concepto", "Identidad visual", "Dirección de arte", "Campañas"],
+      detail: "Diseñamos el logo y desarrollamos la identidad visual que lo acompaña: concepto, tipografía, color, recursos gráficos y aplicaciones. También trabajamos dirección de arte y campañas para expresar la marca con coherencia en sus distintos puntos de contacto.",
+      labels: ["Diseño de logo", "Identidad visual", "Dirección de arte", "Campañas"],
       image: "/brand/extra/lab-art.webp",
       alt: "Una mujer con abrigo rojo pasa junto a carteles rojos y en blanco y negro pegados en una pared",
     },
     {
       number: "02",
-      name: "Web y producto digital",
+      href: "/estudio#servicio-1",
+      name: "Web, aplicaciones y producto digital",
       short: "Experiencias que se sienten tan bien como funcionan.",
-      detail: services[1].text,
-      labels: ["Diseño web", "Producto digital", "E-commerce", "Desarrollo"],
+      detail: "Diseñamos y desarrollamos webs, tiendas online, aplicaciones y herramientas digitales. Trabajamos la arquitectura de información y UX/UI —estructura, navegación e interfaces— y creamos soluciones a medida como CMS, CRM o gestores de redes sociales, adaptadas a las necesidades de cada proyecto.",
+      labels: ["Arquitectura", "UX/UI", "Diseño web", "E-commerce"],
       image: "/brand/sobremesa.webp",
       alt: "Interior cálido del proyecto Sobremesa",
     },
     {
       number: "03",
+      href: "/estudio#servicio-2",
       name: "Contenido y posicionamiento",
       short: "Ideas que toman forma en palabras, imágenes y movimiento.",
-      detail: services[2].text,
-      labels: ["Estrategia editorial", "Contenido", "Producción audiovisual", "SEO"],
+      detail: "Definimos estrategias editoriales y creamos contenido para webs, redes sociales y campañas, con textos y producción audiovisual. También trabajamos el posicionamiento SEO en buscadores como Google y Bing, y GEO para mejorar cómo se entiende la información de la marca en respuestas de inteligencia artificial como ChatGPT, Claude, Gemini y otras herramientas de IA.",
+      labels: ["Estrategia editorial", "Contenido", "SEO · Google y Bing", "GEO · IA"],
       image: "/brand/campaign-nacar.webp",
       alt: "Composición editorial de frascos sobre un fondo azul del proyecto Nácar",
     },
     {
       number: "04",
+      href: "/estudio#servicio-3",
       name: "IA y automatización",
       short: "Nuevas herramientas. El criterio sigue siendo nuestro.",
-      detail: services[3].text,
-      labels: ["Imagen generativa", "Experimentación", "Asistentes", "Automatización"],
+      detail: "Integramos inteligencia artificial en procesos creativos mediante imagen generativa, personajes virtuales y asistentes. También diseñamos automatizaciones para reducir tareas repetitivas, conectar herramientas y agilizar procesos. El alcance se define según las necesidades del proyecto.",
+      labels: ["Imagen generativa", "Personajes virtuales", "Asistentes", "Automatización"],
       image: "/brand/nacar.webp",
       alt: "Naturaleza muerta azul y violeta del proyecto Nácar",
     },
@@ -474,6 +477,7 @@ export function JBStudioPage() {
                             <span key={x}>{x}</span>
                           ))}
                         </div>
+                        <a className="jbv2-service-cta" href="/contacto">Hablemos de esto <Arrow /></a>
                       </div>
                     </div>
                   </div>

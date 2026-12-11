@@ -3831,3 +3831,11 @@ img[src*="marcen-gt/a06"] { object-position: 50% 64% !important; }
   .idx-row:hover .idx-row__media img, .idx-opinion:hover .idx-opinion__media img { transform: none; }
   [data-page-entry] .idx-filters { animation: none; }
 }
+
+
+.jb-related-service{padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line);}
+.jb-related-service .eyebrow{color:var(--muted);}
+.jb-related-service>a{display:inline-flex;align-items:center;gap:12px;margin-top:10px;font-size:clamp(20px,2vw,28px);}
+.jb-related-service>a:hover{color:var(--red);}
+.jbv2-service-cta{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 0;color:var(--red);font-size:13px;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;}
+

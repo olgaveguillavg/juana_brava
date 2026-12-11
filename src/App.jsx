@@ -7,8 +7,10 @@ import { flushSync } from "react-dom";
 import { PortfolioTransitions } from "./components/PortfolioTransitions.jsx";
 import { RevealMotion } from "./components/RevealMotion.jsx";
 import { SiteFooter } from "./components/SiteFooter.jsx";
+import { RelatedServiceLink } from "./components/RelatedServiceLink.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { findIdea } from "./data/ideas.js";
+import { PAGE_META_OVERRIDES } from "./data/pageMetadata.js";
 import { loadCloudIdeas } from "./data/cloudIdeas.js";
 import { projects } from "./data/projects.js";
 import { activateEntry, onRouteChange, parseRoute, rememberScroll, rememberedScroll } from "./lib/router.js";
@@ -24,7 +26,7 @@ import { JBThinkingPage } from "./pages/ThinkingPage.jsx";
 const PAGE_TITLES = {
   "/proyectos": "Proyectos — Juana Brava",
   "/ideas": "Ideas — Juana Brava",
-  "/estudio": "Estudio — Juana Brava",
+  "/estudio": "Estudio creativo en Barcelona | Juana Brava",
   "/contacto": "Contacto — Juana Brava",
 };
 
@@ -142,11 +144,13 @@ export function App({ initialRoute }) {
   useEffect(() => {
     const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
     const idea = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
-    document.title = project
-      ? project.name + " — Juana Brava"
-      : idea
-        ? idea.title.replace(/\.$/, "") + " — Juana Brava"
-        : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona");
+    document.title =
+      PAGE_META_OVERRIDES[route.path]?.title ??
+      (project
+        ? project.name + " — Juana Brava"
+        : idea
+          ? (idea.seoTitle || idea.title.replace(/\.$/, "") + " — Juana Brava")
+          : (PAGE_TITLES[route.path] ?? "Juana Brava · Agencia creativa en Barcelona"));
 
     // Carga inicial con /pagina#apartado: coloca la página en su sección.
     if (shown.current === null) {
@@ -181,6 +185,7 @@ export function App({ initialRoute }) {
             {project.challenge ? (
               <div slot="dossier" className="ficha-dossier">
                 <CaseStory project={project} />
+                <RelatedServiceLink path={project.serviceHref} />
                 <CaseDecisions project={project} />
               </div>
             ) : null}

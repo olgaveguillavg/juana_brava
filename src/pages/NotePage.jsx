@@ -3,6 +3,8 @@ import { Arrow } from "../components/Arrow.jsx";
 import { SiteFooter } from "../components/SiteFooter.jsx";
 import { SlideText } from "../components/SlideText.jsx";
 import { ideaPath, ideas, readingMinutes } from "../data/ideas.js";
+import { IDEA_SERVICE_LINKS } from "../data/pageMetadata.js";
+import { RelatedServiceLink } from "../components/RelatedServiceLink.jsx";
 
 /*
  * Ficha de una nota de «Ideas».
@@ -160,6 +162,7 @@ export function NotePage({ note }) {
   const type = TYPES[note.type] ?? TYPES.note;
   const title = note.title.replace(/\.$/, "");
   const others = ideas.filter((n) => n.slug !== note.slug).slice(0, 3);
+  const serviceHref = IDEA_SERVICE_LINKS[note.slug];
   const groups = groupBlocks(note.body, note.type);
   // Sin texto en el cuerpo, la entradilla necesita igualmente su bloque.
   if (!groups.some((g) => g.text)) groups.unshift({ text: [] });
@@ -255,6 +258,8 @@ export function NotePage({ note }) {
             Escrito por <strong>Juana Brava</strong>. Olga Veguilla y Saray Cruz, estudio creativo en Barcelona.
           </p>
         </article>
+
+        {serviceHref && <RelatedServiceLink path={serviceHref} />}
 
         {others.length > 0 && (
         <section className="note-more wrap" aria-labelledby="note-more-title">

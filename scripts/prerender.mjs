@@ -26,7 +26,28 @@ try {
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
+  const { PAGE_META_OVERRIDES } = await vite.ssrLoadModule("/src/data/pageMetadata.js");
   await addPublishedIdeas();
+
+  // Semilla mínima para que React muestre desde el primer render lo que ya ha servido el prerender.
+  // En el listado solo viajan los campos visibles; en una ficha, solo el artículo correspondiente.
+  const clientIdeaSeed = (page) => {
+    if (page.path === "/ideas") {
+      return ideas.map((n) => ({
+        slug: n.slug,
+        type: n.type,
+        title: n.title,
+        excerpt: n.excerpt,
+        image: n.image,
+        body: (n.body || []).filter((block) => block.type === "quote").slice(0, 1),
+      }));
+    }
+    if (page.path.startsWith("/ideas/")) {
+      const slug = page.path.slice("/ideas/".length);
+      return ideas.filter((n) => n.slug === slug);
+    }
+    return [];
+  };
 
   const org = { "@id": SITE + "/#organizacion" };
   const breadcrumb = (items) => ({
@@ -48,10 +69,11 @@ try {
           : [{ "@type": p.kind || "WebPage", "@id": SITE + p.path, url: SITE + p.path, name: p.title, description: p.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org }, breadcrumb([{ name: p.name, path: p.path }])],
     })),
     ...projects.map((p) => {
-      const description = (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
+      const path = "/proyectos/" + p.slug;
+      const description = PAGE_META_OVERRIDES[path]?.description || (p.lead + " " + p.sector + ": " + p.discipline.replace(/ \/ /g, ", ") + ". " + projectTypeLabel(p) + " de Juana Brava, agencia creativa en Barcelona.").replace(/\s+/g, " ");
       return {
-        path: "/proyectos/" + p.slug,
-        title: p.name + " — Juana Brava",
+        path,
+        title: PAGE_META_OVERRIDES[path]?.title || p.name + " — Juana Brava",
         description,
         image: p.image,
         llms: p.sector + " · " + p.discipline + ". " + p.lead,
@@ -61,18 +83,23 @@ try {
         ],
       };
     }),
-    ...ideas.map((n) => ({
-      path: "/ideas/" + n.slug,
-      title: n.title.replace(/\.$/, "") + " — Juana Brava",
-      description: n.excerpt,
+    ...ideas.map((n) => {
+      const path = "/ideas/" + n.slug;
+      const title = PAGE_META_OVERRIDES[path]?.title || n.seoTitle || n.title.replace(/\.$/, "") + " — Juana Brava";
+      const description = PAGE_META_OVERRIDES[path]?.description || n.seoDescription || n.excerpt;
+      return {
+      path,
+      title,
+      description,
       image: n.image,
       type: "article",
-      llms: n.excerpt,
+      llms: n.geoSummary || n.excerpt,
       schema: [
-        { "@type": "BlogPosting", "@id": SITE + "/ideas/" + n.slug, url: SITE + "/ideas/" + n.slug, headline: n.title.replace(/\.$/, ""), description: n.excerpt, datePublished: n.iso, image: absolute(n.image), author: org, publisher: org, articleSection: n.topic, inLanguage: "es-ES" },
+        { "@type": "BlogPosting", "@id": SITE + "/ideas/" + n.slug, url: SITE + "/ideas/" + n.slug, headline: n.title.replace(/\.$/, ""), description, abstract: n.geoSummary || n.excerpt, datePublished: n.iso, image: absolute(n.image), author: org, publisher: org, articleSection: n.topic, inLanguage: "es-ES" },
         breadcrumb([{ name: "Ideas", path: "/ideas" }, { name: n.title.replace(/\.$/, ""), path: "/ideas/" + n.slug }]),
       ],
-    })),
+    };
+    }),
   ];
 
   const template = await readFile("dist/index.html", "utf8");
@@ -82,6 +109,10 @@ try {
     "</ul></nav>";
 
   for (const page of pages) {
+    const ideaSeedScript =
+      '<script>window.__JB_IDEAS_SEED__ = ' +
+      JSON.stringify(clientIdeaSeed(page)).replace(/</g, "\\u003c") +
+      ';</script>';
     const markup = renderToStaticMarkup(createElement(App, { initialRoute: { path: page.path, section: "" } }))
       // Las fotos de esta copia no deben descargarse para quien sí ve la web.
       .replace(/<video[\s\S]*?<\/video>/g, "")
@@ -90,6 +121,7 @@ try {
       .replace(/<link rel="preload"[^>]*>/g, "");
     const url = SITE + page.path;
     const head = [
+      ideaSeedScript,
       "<script>document.documentElement.classList.add('js')</script>",
       "<style>.js #app>.static{display:none}</style>",
       '<link rel="canonical" href="' + url + '" />',
@@ -133,12 +165,12 @@ try {
     "dist/llms.txt",
     "# " + AGENCY.name + "\n\n> " + AGENCY.summary + "\n\n" + AGENCY.about + "\n" +
       "\n## Datos\n\n" +
-      "- Ubicación: " + AGENCY.city + ", España. Trabajamos con marcas de toda España y en remoto.\n" +
+      "- Ubicación: " + AGENCY.city + ", España. Trabajamos con marcas en Barcelona, en toda España y también en proyectos internacionales.\n" +
       "- Equipo: " + AGENCY.founders.map((f) => f.name + " (" + f.role.toLowerCase() + ")").join(" y ") + ".\n" +
       "- Contacto: " + AGENCY.email + " · " + AGENCY.phones.join(" · ") + " · " + SITE + "/contacto\n" +
       "- Redes: " + AGENCY.sameAs.join(" · ") + "\n" +
       "\n## Servicios\n\n" + AGENCY.services.map((s) => "- " + s.name + ": " + s.text).join("\n") + "\n" +
-      "\n## Páginas\n\n" + PAGES.map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
+      PAGES.map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
       section("Proyectos", pages.filter((p) => p.path.startsWith("/proyectos/"))) +
       section("Ideas (artículos)", pages.filter((p) => p.path.startsWith("/ideas/"))),
   );
