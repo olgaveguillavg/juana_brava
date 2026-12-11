@@ -6,8 +6,8 @@
 ## Mejoras preparadas en la rama
 
 - Títulos y descripciones concisos para las páginas con metadatos extensos detectados en la auditoría existente.
-- Enlaces contextuales entre Estudio, las páginas de servicio, proyectos y artículos de Ideas.
-- Inclusión de las nuevas páginas en el prerender estático, el sitemap y `llms.txt`.
+- Enlaces desde proyectos y artículos de Ideas a la sección correspondiente dentro de Estudio.
+- Inclusión de Estudio en el prerender estático, el sitemap y `llms.txt`; no se generan fichas de servicio separadas.
 - El prerender toma del CMS los títulos, descripciones y resúmenes GEO publicados, y los incorpora a los metadatos, `llms.txt` y schema.org.
 - Descripciones de servicios coherentes con el catálogo confirmado por Juana Brava; datos de servicio y autoría para facilitar atribución.
 - Cobertura textual de Barcelona, España y proyectos internacionales.
