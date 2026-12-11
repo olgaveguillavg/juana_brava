@@ -144,10 +144,9 @@ export function App({ initialRoute }) {
   useEffect(() => {
     const project = projects.find((item) => route.path === "/proyectos/" + item.slug);
     const idea = route.path.startsWith("/ideas/") ? findIdea(route.path.slice(7)) : null;
-    const service = findServicePage(route.path);
-    document.title = PAGE_META_OVERRIDES[route.path]?.title ?? (service
-      ? service.title
-      : project
+    document.title =
+      PAGE_META_OVERRIDES[route.path]?.title ??
+      (project
         ? project.name + " — Juana Brava"
         : idea
           ? (idea.seoTitle || idea.title.replace(/\.$/, "") + " — Juana Brava")
