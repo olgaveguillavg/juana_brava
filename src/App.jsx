@@ -26,7 +26,7 @@ import { JBThinkingPage } from "./pages/ThinkingPage.jsx";
 const PAGE_TITLES = {
   "/proyectos": "Proyectos — Juana Brava",
   "/ideas": "Ideas — Juana Brava",
-  "/estudio": "Estudio — Juana Brava",
+  "/estudio": "Estudio creativo en Barcelona | Juana Brava",
   "/contacto": "Contacto — Juana Brava",
 };
 
