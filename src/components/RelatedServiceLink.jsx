@@ -1,14 +1,19 @@
 import { Arrow } from "./Arrow.jsx";
-import { findServicePage } from "../data/servicePages.js";
+
+const RELATED_SERVICES = {
+  "/estudio#servicio-0": "Identidad y dirección de arte",
+  "/estudio#servicio-1": "Web y producto digital",
+  "/estudio#servicio-2": "Contenido y posicionamiento",
+  "/estudio#servicio-3": "IA y automatización",
+};
 
 export function RelatedServiceLink({ path }) {
-  const page = findServicePage(path);
-  if (!page) return null;
-  const name = page.title.split(" | ")[0];
+  const name = RELATED_SERVICES[path];
+  if (!name) return null;
   return (
     <aside className="jb-related-service wrap">
       <p className="eyebrow">Servicio relacionado</p>
-      <a href={page.path}>{name} <Arrow /></a>
+      <a href={path}>{name} <Arrow /></a>
     </aside>
   );
 }

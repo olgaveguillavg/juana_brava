@@ -26,7 +26,6 @@ try {
   const { ideas } = await vite.ssrLoadModule("/src/data/ideas.js");
   const { projects, projectTypeLabel } = await vite.ssrLoadModule("/src/data/projects.js");
   const { addPublishedIdeas } = await vite.ssrLoadModule("/src/data/cloudIdeas.js");
-  const { servicePages } = await vite.ssrLoadModule("/src/data/servicePages.js");
   const { PAGE_META_OVERRIDES } = await vite.ssrLoadModule("/src/data/pageMetadata.js");
   await addPublishedIdeas();
 
@@ -103,17 +102,6 @@ try {
     }),
   ];
 
-  pages.push(...servicePages.map((page) => ({
-    ...page,
-    name: page.title.split(" | ")[0],
-    llms: page.intro,
-    schema: [
-      { "@type": "WebPage", "@id": SITE + page.path, url: SITE + page.path, name: page.title, description: page.description, inLanguage: "es-ES", isPartOf: { "@id": SITE + "/#web" }, about: org },
-      { "@type": "Service", name: page.title.split(" | ")[0], description: page.description, serviceType: page.h1, provider: org, areaServed: [{ "@type": "City", name: "Barcelona" }, { "@type": "Country", name: "España" }] },
-      breadcrumb([{ name: "Servicios", path: "/estudio" }, { name: page.title.split(" | ")[0], path: page.path }]),
-    ],
-  })));
-
   const template = await readFile("dist/index.html", "utf8");
   const nav =
     '<nav aria-label="Mapa de la web"><ul>' +
@@ -182,7 +170,6 @@ try {
       "- Contacto: " + AGENCY.email + " · " + AGENCY.phones.join(" · ") + " · " + SITE + "/contacto\n" +
       "- Redes: " + AGENCY.sameAs.join(" · ") + "\n" +
       "\n## Servicios\n\n" + AGENCY.services.map((s) => "- " + s.name + ": " + s.text).join("\n") + "\n" +
-      "\n## Páginas\n\n" + pages.filter((p) => p.path.startsWith("/servicios/")).map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
       PAGES.map((p) => "- [" + p.name + "](" + SITE + p.path + "): " + p.description).join("\n") + "\n" +
       section("Proyectos", pages.filter((p) => p.path.startsWith("/proyectos/"))) +
       section("Ideas (artículos)", pages.filter((p) => p.path.startsWith("/ideas/"))),

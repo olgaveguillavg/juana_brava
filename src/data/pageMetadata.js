@@ -1,10 +1,10 @@
 export const IDEA_SERVICE_LINKS = {
-  "diferenciacion-de-marca-todas-iguales": "/servicios/branding",
-  "ia-criterio-y-direccion-de-arte": "/servicios/ia-automatizacion",
-  "juana-brava-nuestro-primer-cliente-dificil": "/servicios/branding",
-  "la-ia-no-nos-ha-quitado-el-trabajo-nos-ha-vuelto-mas-exigentes": "/servicios/ia-automatizacion",
-  "la-identidad-no-termina-en-el-logo": "/servicios/branding",
-  "webs-que-cuentan-antes-de-vender": "/servicios/diseno-web",
+  "diferenciacion-de-marca-todas-iguales": "/estudio#servicio-0",
+  "ia-criterio-y-direccion-de-arte": "/estudio#servicio-3",
+  "juana-brava-nuestro-primer-cliente-dificil": "/estudio#servicio-0",
+  "la-ia-no-nos-ha-quitado-el-trabajo-nos-ha-vuelto-mas-exigentes": "/estudio#servicio-3",
+  "la-identidad-no-termina-en-el-logo": "/estudio#servicio-0",
+  "webs-que-cuentan-antes-de-vender": "/estudio#servicio-1",
 };
 
 export const PAGE_META_OVERRIDES = {

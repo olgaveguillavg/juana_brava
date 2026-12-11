@@ -5,7 +5,6 @@
 
 ## Mejoras preparadas en la rama
 
-- Cuatro páginas de servicio: branding e identidad visual, diseño web y e-commerce, contenido/SEO/GEO, e IA y automatización.
 - Títulos y descripciones concisos para las páginas con metadatos extensos detectados en la auditoría existente.
 - Enlaces contextuales entre Estudio, las páginas de servicio, proyectos y artículos de Ideas.
 - Inclusión de las nuevas páginas en el prerender estático, el sitemap y `llms.txt`.
@@ -36,3 +35,7 @@ La vista previa del CMS muestra los cambios y la etiqueta **“Vista previa del 
 ## Límites de esta entrega
 
 Los cambios de código están en una rama de revisión; no se ha cambiado producción ni Search Console. El único cambio de CMS es el borrador descrito arriba; no cambia el snapshot publicado. La auditoría y los datos de Search Console consultados son una línea base existente, no una prueba del rendimiento posterior a estos cambios. No se garantiza indexación, posición ni citación por asistentes de IA.
+
+
+## Decisión de arquitectura: página Estudio
+La optimización de servicios se concentra en `/estudio`, donde ya se presentan las capacidades de Juana Brava. No se crean fichas independientes de servicios. La sección de Estudio explica identidad y dirección de arte, web y producto digital, contenido y posicionamiento (SEO/GEO) e IA/automatización; los enlaces internos usan anclas `#servicio-0` a `#servicio-3`. Los enlaces de artículos y proyectos apuntan a esas anclas. El prerender y el sitemap dejan de tratar rutas `/servicios/*` como páginas públicas.

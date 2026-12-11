@@ -21,7 +21,7 @@ const ARCHIVE_FILTERS = [
 const allProjects = [
   {
     slug: "juana-brava",
-    serviceHref: "/servicios/branding",
+    serviceHref: "/estudio#servicio-0",
     name: "Juana Brava",
     sector: "Agencia creativa",
     discipline: "Identidad / Web / Campañas / Contenido / Dirección de arte",
@@ -54,7 +54,7 @@ const allProjects = [
   },
   {
     slug: "vyrk-r01",
-    serviceHref: "/servicios/branding",
+    serviceHref: "/estudio#servicio-0",
     name: "VYRK R01",
     sector: "Calzado deportivo",
     discipline: "Estrategia / Dirección de arte / Campaña / IA",
@@ -88,7 +88,7 @@ const allProjects = [
   },
   {
     slug: "marcen-gt",
-    serviceHref: "/servicios/branding",
+    serviceHref: "/estudio#servicio-0",
     name: "MARCÉN GT",
     sector: "Automoción",
     discipline: "Estrategia / Copy / Dirección de arte / Campaña",
@@ -121,7 +121,7 @@ const allProjects = [
   },
   {
     slug: "soy-de-moto",
-    serviceHref: "/servicios/diseno-web",
+    serviceHref: "/estudio#servicio-1",
     name: "Soy de Moto",
     sector: "Taller de motos",
     discipline: "Diseño web / Dirección de arte / Desarrollo digital / IA",
@@ -152,7 +152,7 @@ const allProjects = [
   },
   {
     slug: "segundo-telon",
-    serviceHref: "/servicios/diseno-web",
+    serviceHref: "/estudio#servicio-1",
     name: "Segundo Telón",
     sector: "Alquiler de atrezo",
     discipline: "Identidad / Web / Catálogo con reserva / Dosier",
@@ -186,7 +186,7 @@ const allProjects = [
   },
   {
     slug: "yara",
-    serviceHref: "/servicios/ia-automatizacion",
+    serviceHref: "/estudio#servicio-3",
     name: "YARA",
     sector: "Moda, belleza y lifestyle",
     discipline: "Avatar IA",

@@ -46,9 +46,9 @@ export const PAGES = [
     path: "/estudio",
     name: "Estudio",
     kind: "AboutPage",
-    title: "Estudio — Juana Brava",
+    title: "Estudio creativo en Barcelona | Juana Brava",
     description:
-      "Conoce Juana Brava, estudio creativo en Barcelona formado por Olga Veguilla y Saray Cruz: identidad, diseño web, contenido e IA.",
+      "Conoce Juana Brava, estudio creativo independiente de Barcelona: identidad y dirección de arte, diseño web, contenido, SEO, GEO e inteligencia artificial.",
   },
   {
     path: "/ideas",
