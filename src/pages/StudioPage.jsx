@@ -298,7 +298,7 @@ export function JBStudioPage() {
     {
       number: "02",
       href: "/estudio#servicio-1",
-      name: "Web y producto digital",
+      name: "Web, aplicaciones y producto digital",
       short: "Experiencias que se sienten tan bien como funcionan.",
       detail: "Diseñamos y desarrollamos webs, tiendas online, aplicaciones y herramientas digitales. Trabajamos la arquitectura de información y UX/UI —estructura, navegación e interfaces— y creamos soluciones a medida como CMS, CRM o gestores de redes sociales, adaptadas a las necesidades de cada proyecto.",
       labels: ["Arquitectura", "UX/UI", "Diseño web", "E-commerce"],
@@ -320,7 +320,7 @@ export function JBStudioPage() {
       href: "/estudio#servicio-3",
       name: "IA y automatización",
       short: "Nuevas herramientas. El criterio sigue siendo nuestro.",
-      detail: "Integramos inteligencia artificial en procesos creativos mediante imagen generativa, personajes virtuales, asistentes y automatizaciones. El alcance se define según las necesidades del proyecto y las herramientas adecuadas para cada caso.",
+      detail: "Integramos inteligencia artificial en procesos creativos mediante imagen generativa, personajes virtuales y asistentes. También diseñamos automatizaciones para reducir tareas repetitivas, conectar herramientas y agilizar procesos. El alcance se define según las necesidades del proyecto.",
       labels: ["Imagen generativa", "Personajes virtuales", "Asistentes", "Automatización"],
       image: "/brand/nacar.webp",
       alt: "Naturaleza muerta azul y violeta del proyecto Nácar",
