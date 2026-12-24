@@ -195,6 +195,10 @@ export function JBContactPage() {
                       ? "* Campos obligatorios. Se abrirá tu correo con el mensaje listo para enviar."
                       : "* Campos obligatorios. El envío directo estará disponible al configurar nuestro correo de contacto."}
                   </p>
+                  <p className="jbce-privacy">
+                    <strong>Privacidad:</strong> Juana Brava usará los datos que nos envíes solo para responder a tu consulta. El formulario funciona a través de Web3Forms, que nos hace llegar tu mensaje por correo. Puedes pedirnos ver, corregir o borrar tus datos escribiendo a{" "}
+                    <a href={"mailto:" + JB_CONTACT_DETAILS.email}>{JB_CONTACT_DETAILS.email}</a>.
+                  </p>
                   <button type="submit" disabled={sending} aria-busy={sending}>
                     {sending ? "Enviando…" : "Enviar formulario"}
                   </button>
