@@ -44,6 +44,11 @@ export function FooterBar() {
           </a>
         </span>
       </nav>
+      <nav className="footer-bar__nav" aria-label="Información legal">
+        <a href="/legal/aviso-legal.html">Aviso legal</a>
+        <a href="/legal/privacidad.html">Privacidad</a>
+        <a href="/legal/cookies.html">Cookies</a>
+      </nav>
       <a className="footer-bar__top" href="#inicio">
         {"Volver arriba "}
         <Arrow dir="n" />

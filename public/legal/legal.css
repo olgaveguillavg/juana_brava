@@ -1,0 +1,11 @@
+@font-face{font-family:'Anton';src:url('/fonts/anton-latin.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/fonts/spacegrotesk-latin.woff2') format('woff2');font-weight:300 700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#181413;font:400 16px/1.6 'Space Grotesk',Arial,sans-serif}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:2px solid #9c2425;outline-offset:3px}
+header,footer{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,80px)}
+header img{height:40px;display:block}nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}nav a[aria-current]{color:#9c2425}
+main{max-width:860px;margin:0 auto;padding:clamp(36px,7vw,90px) 22px 80px}
+h1{font:400 clamp(42px,8vw,92px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;color:#9c2425;margin:0 0 36px;overflow-wrap:anywhere}
+h2{font:400 24px/1.2 'Anton',Impact,sans-serif;text-transform:uppercase;margin:40px 0 10px}
+.tabla{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid #ddd}
+mark{background:#ffe27a;padding:0 3px}footer{background:#9c2425;color:#fff}.fecha{margin-top:48px;font-size:14px;opacity:.7}
