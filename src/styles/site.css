@@ -2980,7 +2980,7 @@ span.jbv3-text-reveal { font-weight: 500 !important; }
 .note-more__list { list-style: none; margin: var(--space-block) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
 .note-card { display: block; color: inherit; }
 .note-card__media { display: block; overflow: hidden; background: var(--mist); }
-.note-card__media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: opacity .35s; }
+.note-card__media img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; transition: opacity .35s; }
 .note-card__meta { display: block; margin-top: 16px; font-size: 12px; font-weight: 500; letter-spacing: .055em; text-transform: uppercase; color: var(--muted); }
 .note-card__title { display: block; margin-top: 10px; font-size: clamp(21px, 1.7vw, 24px); line-height: 1.2; letter-spacing: -.025em; transition: color .3s; }
 .note-card:hover .note-card__title, .note-card:focus-visible .note-card__title { color: var(--red); }
@@ -3629,7 +3629,7 @@ h1 { font-family: var(--font-display); font-weight: 400 !important; font-synthes
 .idx-list { padding-bottom: clamp(34px, 6vw, 88px); }
 .idx-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr) minmax(0, .92fr); gap: clamp(18px, 3vw, 48px); align-items: start; padding-block: clamp(20px, 2.6vw, 38px); border-bottom: 1px solid rgb(255 255 255 / 22%); color: #fff; }
 .idx-row__media, .idx-opinion__media { display: block; overflow: hidden; background: var(--mist); aspect-ratio: 1.48; }
-.idx-row__media img, .idx-opinion__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.idx-row__media img, .idx-opinion__media img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .idx-opinion__media { aspect-ratio: 1.62; }
 .idx-title { display: block; font: 650 clamp(24px, 2.6vw, 40px) / 1.06 "Syne", "Space Grotesk", sans-serif; letter-spacing: -.025em; text-wrap: pretty; }
 .idx-title--big { font-size: clamp(29px, 3.7vw, 57px); margin-top: 10px; }
@@ -3685,10 +3685,10 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
 .nf-cover { padding-top: clamp(34px, 5vw, 70px); }
 .nf-figure { margin: 0; min-width: 0; }
 .nf-photo { overflow: hidden; }
-.nf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-photo img { display: block; object-fit: contain; }
 .nf-figure figcaption { margin-top: 10px; font-size: 12px; text-transform: uppercase; color: var(--note-muted); transition: color .65s cubic-bezier(.72, 0, .28, 1); }
 /* Portada y fotos a todo el ancho: proporción original, sin recortes (las verticales se limitan en alto) */
-.nf-cover .nf-photo img, .nf-full .nf-photo img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin-inline: auto; }
+.nf-photo img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin-inline: auto; }
 .nf-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5.5vw, 84px); padding-block: clamp(70px, 10vw, 140px) clamp(30px, 4vw, 60px); }
 .nf-side { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
 .nf-lead { max-width: 17ch; font: 500 clamp(26px, 2.9vw, 46px) / 1.15 "Syne", "Space Grotesk", sans-serif; letter-spacing: -.025em; }
@@ -3705,9 +3705,7 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
 .nf-quote { margin: 0; padding: clamp(60px, 9vw, 130px) var(--gutter); font: 400 clamp(40px, 6.6vw, 112px) / 1.08 var(--font-display); letter-spacing: .02em; text-transform: uppercase; }
 .nf-full { padding-block: clamp(30px, 4vw, 60px); }
 .nf-duo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(12px, 2vw, 30px); align-items: start; padding-block: clamp(30px, 4vw, 60px); }
-.nf-duo .nf-photo { aspect-ratio: 4 / 3; }
 .nf-duo > :nth-child(2) { margin-top: clamp(40px, 9vw, 140px); }
-.nf-duo > :nth-child(2) .nf-photo { aspect-ratio: 4 / 5; }
 .nf-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding-block: clamp(30px, 4vw, 60px); padding-inline: 0; }
 .nf-swatches li { display: flex; flex-direction: column; justify-content: flex-end; height: clamp(170px, 26vw, 340px); padding: 14px; font-size: 12px; text-transform: uppercase; }
 .nf-steps { list-style: none; padding-inline: 0; }
@@ -3715,7 +3713,6 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
 .nf-step b { display: block; font: 400 clamp(80px, 12vw, 190px) / 1.05 var(--font-display); }
 .note-page .nf-step h3 { margin: 14px 0 10px; font: 600 clamp(24px, 2.4vw, 36px) / 1.15 "Syne", "Space Grotesk", sans-serif; }
 .nf-step p { max-width: 34ch; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; }
-.nf-step .nf-photo { aspect-ratio: 4 / 3; }
 @media (max-width: 760px) {
   .nf-hero { min-height: 62vh; padding-top: 110px; }
   .nf-rule { grid-template-columns: 1fr 1fr; }
