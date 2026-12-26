@@ -3687,7 +3687,8 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
 .nf-photo { overflow: hidden; }
 .nf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .nf-figure figcaption { margin-top: 10px; font-size: 12px; text-transform: uppercase; color: var(--note-muted); transition: color .65s cubic-bezier(.72, 0, .28, 1); }
-.nf-cover .nf-photo, .nf-full .nf-photo { aspect-ratio: 16 / 9; }
+/* Portada y fotos a todo el ancho: proporción original, sin recortes (las verticales se limitan en alto) */
+.nf-cover .nf-photo img, .nf-full .nf-photo img { width: auto; max-width: 100%; height: auto; max-height: 85vh; margin-inline: auto; }
 .nf-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5.5vw, 84px); padding-block: clamp(70px, 10vw, 140px) clamp(30px, 4vw, 60px); }
 .nf-side { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
 .nf-lead { max-width: 17ch; font: 500 clamp(26px, 2.9vw, 46px) / 1.15 "Syne", "Space Grotesk", sans-serif; letter-spacing: -.025em; }
@@ -3731,7 +3732,6 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
   .nf-photo img { height: auto; }
 }
 .nf-sign { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--note-line); font-size: 14px; color: var(--note-muted); }
-@media (min-width: 761px) { .nf-cover .nf-photo img { object-position: 50% 30%; } }
 
 /* Texto para lectores de pantalla y buscadores, sin presencia visual */
 .hero-copy h1.sr-only, .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
