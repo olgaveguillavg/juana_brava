@@ -1358,7 +1358,16 @@ async function enter(){
   login.hidden=true;document.querySelector('.layout').hidden=false;
   // Tras volver a entrar con una publicación a medias, se conserva lo escrito.
   render();
+  openFromLink();
 }
+// Enlace directo a una publicación: cms.html#editar/<id>
+function openFromLink(){
+  const match=location.hash.match(/^#editar\/(.+)$/);
+  if(!match||dirty||!login.hidden)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  openEditor(decodeURIComponent(match[1]));
+}
+window.addEventListener('hashchange',openFromLink);
 login.addEventListener('submit',async event=>{
   event.preventDefault();event.stopPropagation();
   const button=login.querySelector('button');button.disabled=true;
