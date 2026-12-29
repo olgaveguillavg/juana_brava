@@ -3689,10 +3689,11 @@ html[data-note-head="ink"] .site-header:not(.menu-is-open) .menu-toggle > span {
 .nf-figure figcaption { margin-top: 10px; font-size: 12px; text-transform: uppercase; color: var(--note-muted); transition: color .65s cubic-bezier(.72, 0, .28, 1); }
 /* Portada y fotos a todo el ancho: proporción original, sin recortes (las verticales se limitan en alto) */
 .nf-photo img { width: auto; max-width: 100%; height: auto; max-height: 85vh; }
-/* Escritorio: portada y fotos a lo ancho van en la columna del texto, alineadas con su pie. */
+/* El pie mide lo mismo que su foto. Verticales y cuadradas van, en escritorio, en la columna del texto. */
+.nf-cover > .nf-figure, div.nf-full > .nf-figure { max-width: min(var(--nw, 100%), calc(85vh * var(--r, 100))); margin-inline: auto; }
 @media (min-width: 761px) {
-  .nf-cover, div.nf-full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 5.5vw, 84px); }
-  .nf-cover > .nf-figure, div.nf-full > .nf-figure { grid-column: 2; width: 100%; max-width: 620px; }
+  .nf-cover:has(> [data-tall]), div.nf-full:has(> [data-tall]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(28px, 5.5vw, 84px); }
+  .nf-cover > [data-tall].nf-figure, div.nf-full > [data-tall].nf-figure { grid-column: 2; justify-self: start; width: 100%; max-width: min(620px, var(--nw), calc(85vh * var(--r))); margin-inline: 0; }
 }
 .nf-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5.5vw, 84px); padding-block: clamp(70px, 10vw, 140px) clamp(30px, 4vw, 60px); }
 .nf-side { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }

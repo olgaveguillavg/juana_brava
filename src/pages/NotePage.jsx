@@ -40,10 +40,19 @@ function groupBlocks(body, type) {
 }
 
 function Photo({ src, alt = "", caption, eager = false }) {
+  // La forma de la foto decide la maqueta. Va en atributos para no pisar la clase que añade "reveal".
+  const measure = (img) => {
+    if (!img?.naturalWidth) return;
+    const figure = img.closest("figure");
+    const ratio = img.naturalWidth / img.naturalHeight;
+    figure.style.setProperty("--nw", `${img.naturalWidth}px`);
+    figure.style.setProperty("--r", ratio);
+    figure.toggleAttribute("data-tall", ratio < 1.15);
+  };
   return (
     <figure className="nf-figure reveal">
       <div className="nf-photo">
-        <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} />
+        <img ref={measure} onLoad={(e) => measure(e.currentTarget)} src={src} alt={alt} loading={eager ? "eager" : "lazy"} />
       </div>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
